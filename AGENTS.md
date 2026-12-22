@@ -1,12 +1,17 @@
 ## Projeto
 
-Portfolio pessoal do Allan Ramos (Astro, estático, pt-BR). Leia o `README.md` antes de mudar algo.
+Portfolio pessoal do Allan Ramos (Astro, estático, em pt-BR e inglês). Leia o `README.md` antes de mudar algo.
 
 - **Conteúdo é dado, não código:**
   - Projetos ficam em `src/content/projetos/*.md`.
   - Posts ficam em `src/content/posts/<slug>/index.mdx`, com as imagens em `<slug>/imagens/` (veja "Novo post" no README).
   - Experiências em `src/content/experiencias.yaml`, o storyboard em `src/content/storyboard.yaml` e a bio em `src/content/sobre.md`.
   - Contagens, números de episódio e cargo atual saem desses dados, em `src/lib/conteudo.ts`. Não escreva esses valores à mão nos componentes.
+- **Dois idiomas (veja "Idiomas" no README):** pt-BR na raiz (`/`, `/blog`) e inglês em `/en`. Tudo que entra no site entra nos dois.
+  - Texto fixo de interface vai em `src/i18n/textos.ts`, nas duas línguas. Não escreva texto visível direto no componente; leia com `t(idiomaAtual(Astro))`.
+  - Links internos passam por `caminho(idioma, '/rota')`, de `src/i18n/idiomas.ts`.
+  - Conteúdo novo ganha a versão em inglês: post em `<slug>/index.en.mdx` (com `endereco` e os diagramas em `.en.svg`), projeto em `src/content/projetos/en/`, bio em `sobre.en.md` e o bloco `en:` nos YAML.
+  - As páginas ficam em `src/paginas/`; as rotas de `src/pages/` e `src/pages/en/` só as chamam.
 - **Pilares:** performance, acessibilidade, mobile first, HTML semântico e SEO. Antes de entregar uma mudança visual, rode as skills de `.claude/skills/` (`accessibility`, `performance`, `seo`, `web-design-guidelines`).
 - **CSS com Tailwind v4:**
   - Estilo é classe utilitária no próprio markup. Não crie `<style>` em componente.
@@ -24,7 +29,7 @@ Portfolio pessoal do Allan Ramos (Astro, estático, pt-BR). Leia o `README.md` a
   - Importe o SVG no post e coloque dentro de `<Figura>`.
   - Na `diagram-design`, o projeto usa o perfil `allan-ramos` (marcador `.diagram-design`; cópia em `.claude/diagram-design-profile.md`; se faltar em `~/.diagram-design/profiles/`, copie de lá).
   - No SVG final, troque cada `font-family` por `style="font-family:var(--fonte-letreiro | --fonte-mono | --fonte-texto)"` e prefixe os ids com o nome do arquivo, porque vários SVGs dividem a mesma página.
-- **Copy:** em português, voz ativa e sem jargão.
+- **Copy:** voz ativa e sem jargão, em português e em inglês. Código e comentários do projeto continuam em português.
 
 ## Development
 

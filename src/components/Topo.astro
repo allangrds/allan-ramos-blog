@@ -1,26 +1,37 @@
 ---
-/** O cabeçalho das páginas internas (blog e posts): a marca quadriculada e o menu. */
+/** O cabeçalho das páginas internas (blog e posts): a marca quadriculada, o menu e o idioma. */
+import TrocaIdioma from './TrocaIdioma.astro';
+import { alternativasDe, caminho, idiomaAtual, semIdioma, type Alternativas } from '../i18n/idiomas';
+import { t } from '../i18n/textos';
+
 interface Props {
   /** A seção do site em que a página está, para marcar o item do menu. */
   atual?: 'blog';
+  /** A mesma página em cada idioma, para o seletor. Sem ele, troca só o prefixo /en. */
+  alternativas?: Alternativas;
 }
 
-const { atual } = Astro.props;
-const naListaDoBlog = Astro.url.pathname.replace(/\/$/, '') === '/blog';
+const { atual, alternativas = alternativasDe(Astro.url.pathname) } = Astro.props;
+const idioma = idiomaAtual(Astro);
+const { menu: rotulos, geral } = t(idioma);
+const naListaDoBlog = semIdioma(Astro.url.pathname).replace(/\/$/, '') === '/blog';
 
 const menu = [
-  { rotulo: 'Trabalhos', href: '/#trabalhos' },
-  { rotulo: 'Blog', href: '/blog', secao: 'blog' },
-  { rotulo: 'Sobre', href: '/#sobre' },
-  { rotulo: 'Contato', href: '/#contato' },
+  { rotulo: rotulos.trabalhos, href: caminho(idioma, '/#trabalhos') },
+  { rotulo: rotulos.blog, href: caminho(idioma, '/blog'), secao: 'blog' },
+  { rotulo: rotulos.sobre, href: caminho(idioma, '/#sobre') },
+  { rotulo: rotulos.contato, href: caminho(idioma, '/#contato') },
 ];
+
+const item =
+  'inline-flex min-h-11 items-center border-b-3 font-mono text-[0.8125rem] font-semibold tracking-[0.08em] uppercase no-underline transition-colors duration-200 ease-corte hover:border-laranja md:text-[0.9375rem]';
 ---
 
 <header class="border-b-3 border-tinta bg-papel">
   <div class="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2 md:py-4.5">
     <a
       class="inline-flex min-h-11 items-center gap-3 font-letreiro text-[1.1875rem] font-bold no-underline md:text-[1.3125rem]"
-      href="/"
+      href={caminho(idioma, '/')}
     >
       <span
         class="size-6.5 border-2 border-tinta bg-[repeating-conic-gradient(var(--color-tinta)_0_25%,var(--color-papel)_0_50%)] bg-size-[13px_13px]"
@@ -28,17 +39,14 @@ const menu = [
       ></span>
       Allan Ramos
     </a>
-    <nav aria-label="Principal">
+    <nav aria-label={geral.menuPrincipal}>
       <ul class="flex flex-wrap gap-x-4.5 md:gap-x-8">
         {menu.map(({ rotulo, href, secao }) => {
           const ativo = secao !== undefined && secao === atual;
           return (
             <li>
               <a
-                class:list={[
-                  'inline-flex min-h-11 items-center border-b-3 font-mono text-[0.8125rem] font-semibold tracking-[0.08em] uppercase no-underline transition-colors duration-200 ease-corte hover:border-laranja md:text-[0.9375rem]',
-                  ativo ? 'border-tinta' : 'border-transparent',
-                ]}
+                class:list={[item, ativo ? 'border-tinta' : 'border-transparent']}
                 href={href}
                 aria-current={ativo && naListaDoBlog ? 'page' : undefined}
               >
@@ -47,6 +55,9 @@ const menu = [
             </li>
           );
         })}
+        <li>
+          <TrocaIdioma alternativas={alternativas} class={`${item} border-transparent`} />
+        </li>
       </ul>
     </nav>
   </div>

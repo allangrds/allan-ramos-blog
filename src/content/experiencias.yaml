@@ -1,6 +1,7 @@
 # Experiências profissionais. Para adicionar uma nova, copie um bloco e ajuste.
 # - id: identificador único, sem espaços
 # - inicio / fim: AAAA-MM. Na experiência atual, não preencha o fim.
+# - en: os campos em inglês (cargo, detalhe); o que faltar usa o pt-BR.
 # A ordem aqui não importa: o site ordena da mais recente para a mais antiga.
 
 - id: mercado-livre
@@ -36,6 +37,8 @@
 - id: digital-house
   empresa: Digital House
   cargo: Professor de Laravel e React
+  en:
+    cargo: Laravel and React instructor
   inicio: '2018-10'
   fim: '2020-01'
 
@@ -60,5 +63,7 @@
 - id: eximia
   empresa: Exímia Informática
   cargo: Suporte e sistemas em PHP/Laravel
+  en:
+    cargo: Support and PHP/Laravel systems
   inicio: '2014-09'
   fim: '2015-09'

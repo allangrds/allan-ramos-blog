@@ -1,0 +1,19 @@
+---
+/** Os posts em inglês. A página fica em src/paginas/Post.astro. */
+import Post from '../../../paginas/Post.astro';
+import { getPosts, slugDoPost, type Post as Entrada } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('en');
+  return posts.map((post) => ({ params: { slug: slugDoPost(post) }, props: { post, posts } }));
+}
+
+interface Props {
+  post: Entrada;
+  posts: Entrada[];
+}
+
+const { post, posts } = Astro.props;
+---
+
+<Post post={post} posts={posts} />

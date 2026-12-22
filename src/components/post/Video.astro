@@ -4,6 +4,9 @@
  * A página carrega só a miniatura. O player (youtube-nocookie) entra quando a pessoa clica.
  * Sem JavaScript, o clique abre o vídeo no YouTube.
  */
+import { idiomaAtual } from '../../i18n/idiomas';
+import { t } from '../../i18n/textos';
+
 interface Props {
   id: string;
   titulo: string;
@@ -11,6 +14,7 @@ interface Props {
 }
 
 const { id, titulo, legenda } = Astro.props;
+const textos = t(idiomaAtual(Astro)).post;
 const assistir = `https://www.youtube.com/watch?v=${id}`;
 ---
 
@@ -24,7 +28,7 @@ const assistir = `https://www.youtube.com/watch?v=${id}`;
       class="group absolute inset-0 flex items-center justify-center no-underline"
       href={assistir}
       data-video-play
-      aria-label={`Assistir ao vídeo “${titulo}”`}
+      aria-label={textos.assistir(titulo)}
     >
       <img
         class="absolute inset-0 size-full object-cover opacity-85"
@@ -47,7 +51,7 @@ const assistir = `https://www.youtube.com/watch?v=${id}`;
     </a>
   </div>
   <figcaption class="mt-4 text-[1rem] leading-[1.45] text-cinza">
-    <span class="mono mr-2 text-ferrugem">Vídeo</span>
+    <span class="mono mr-2 text-ferrugem">{textos.video}</span>
     {legenda ?? titulo}
   </figcaption>
 </figure>

@@ -3,15 +3,24 @@ import { Picture } from 'astro:assets';
 import ceu from '../assets/pinturas/ceu.jpg';
 import Xadrez from './Xadrez.astro';
 import { perfil } from '../data/perfil';
+import TrocaIdioma from './TrocaIdioma.astro';
 import { anosDeCarreira } from '../lib/conteudo';
+import { alternativasDe, caminho, idiomaAtual } from '../i18n/idiomas';
+import { t } from '../i18n/textos';
+
+const idioma = idiomaAtual(Astro);
+const textos = t(idioma);
 
 const menu = [
-  { rotulo: 'Trabalhos', href: '#trabalhos' },
-  { rotulo: 'Blog', href: '/blog' },
-  { rotulo: 'Sobre', href: '#sobre' },
-  { rotulo: 'Contato', href: '#contato' },
-  { rotulo: 'LinkedIn', href: perfil.linkedin.url, externo: true },
+  { rotulo: textos.menu.trabalhos, href: '#trabalhos' },
+  { rotulo: textos.menu.blog, href: caminho(idioma, '/blog') },
+  { rotulo: textos.menu.sobre, href: '#sobre' },
+  { rotulo: textos.menu.contato, href: '#contato' },
+  { rotulo: textos.menu.linkedin, href: perfil.linkedin.url, externo: true },
 ];
+
+const itemMenu =
+  'inline-flex min-h-11 items-center border-b-3 border-transparent font-mono text-[0.6875rem] font-semibold tracking-[0.08em] uppercase no-underline transition-colors duration-200 ease-corte hover:border-laranja md:text-[0.8125rem]';
 
 const botao =
   'inline-flex min-h-13.5 items-center gap-3 border-3 border-tinta px-6 font-letreiro text-[1.125rem] font-bold no-underline transition-[translate,box-shadow] duration-250 ease-corte hover:-translate-0.75 md:min-h-14 md:text-[1.1875rem]';
@@ -28,7 +37,7 @@ const botao =
     formats={['avif', 'webp']}
     widths={[480, 768, 1080, 1600]}
     sizes="(orientation: portrait) 185vh, 100vw"
-    alt="Gravura de colinas do interior com estrada de terra vermelha, eucaliptos e nuvens grandes"
+    alt={textos.pinturas.ceu}
     loading="eager"
     fetchpriority="high"
     decoding="async"
@@ -39,26 +48,26 @@ const botao =
     aria-hidden="true"
   ></div>
 
-  <nav class="wrap z-10 pt-3 md:pt-6" aria-label="Principal">
+  <nav class="wrap z-10 pt-3 md:pt-6" aria-label={textos.geral.menuPrincipal}>
     <ul class="flex flex-wrap justify-end gap-x-4 md:gap-x-10">
       {menu.map(({ rotulo, href, externo }) => (
         <li>
-          <a
-            class="inline-flex min-h-11 items-center border-b-3 border-transparent font-mono text-[0.6875rem] font-semibold tracking-[0.08em] uppercase no-underline transition-colors duration-200 ease-corte hover:border-laranja md:text-[0.8125rem]"
-            href={href}
-          >
+          <a class={itemMenu} href={href}>
             {rotulo}
             {externo && <span aria-hidden="true">&nbsp;↗</span>}
           </a>
         </li>
       ))}
+      <li>
+        <TrocaIdioma alternativas={alternativasDe(Astro.url.pathname)} class={itemMenu} />
+      </li>
     </ul>
   </nav>
 
   <div class="wrap z-5 pt-6 md:pt-18">
     <p class="mono inline-flex items-center gap-2 bg-tinta px-2.5 py-1.5 text-papel">
-      <span class="size-2 animate-pisca rounded-full bg-laranja" aria-hidden="true"></span>Portfolio ·
-      Temporada 2026
+      <span class="size-2 animate-pisca rounded-full bg-laranja" aria-hidden="true"></span>
+      {textos.hero.selo}
     </p>
     <h1
       id="hero-titulo"
@@ -74,8 +83,7 @@ const botao =
     <!-- Legenda em tarja preta: legível sobre qualquer parte da pintura. -->
     <p class="mt-5 max-w-88 text-[1.1875rem] leading-[1.65] italic md:mt-7.5 md:max-w-155 md:text-[1.5625rem] md:leading-[1.6]">
       <span class="bg-tinta px-2.5 py-0.75 text-papel box-decoration-clone md:px-3">
-        Full stack engineer há mais de {anosDeCarreira()} anos. Do banco de dados ao último
-        pixel, com o cuidado de quem cresceu vendo desenho animado.
+        {textos.hero.legenda(anosDeCarreira())}
       </span>
     </p>
     <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-5 md:mt-9">
@@ -86,7 +94,7 @@ const botao =
         ]}
         href="#trabalhos"
       >
-        Ver os trabalhos
+        {textos.hero.verTrabalhos}
         <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">
           <path
             d="M12 4v15M6 13l6 6 6-6"
@@ -104,7 +112,7 @@ const botao =
         ]}
         href="#contato"
       >
-        ou me chama pra conversar
+        {textos.hero.conversar}
       </a>
     </div>
   </div>

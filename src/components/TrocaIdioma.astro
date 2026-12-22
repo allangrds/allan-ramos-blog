@@ -1,0 +1,25 @@
+---
+/**
+ * O link para a mesma página no outro idioma, no fim do menu. Mostra a sigla ("EN", "PT") e,
+ * para o leitor de tela, o nome do idioma, lido com a pronúncia certa por causa do `lang`.
+ * Sem tradução da página (um post ainda não traduzido), leva ao início do outro idioma.
+ */
+import { caminho, idiomaAtual, infoIdioma, outroIdioma, type Alternativas } from '../i18n/idiomas';
+
+interface Props {
+  /** A mesma página em cada idioma. */
+  alternativas: Alternativas;
+  /** As classes do link, iguais às dos outros itens do menu. */
+  class: string;
+}
+
+const { alternativas, class: classe } = Astro.props;
+const destino = outroIdioma(idiomaAtual(Astro));
+const { lang, sigla, nome } = infoIdioma[destino];
+const href = alternativas[destino] ?? caminho(destino, '/');
+---
+
+<a class={classe} href={href} hreflang={lang} lang={lang} rel="alternate">
+  <span aria-hidden="true">{sigla}</span>
+  <span class="sr-only">{nome}</span>
+</a>

@@ -1,140 +1,19 @@
 ---
-import { render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Topo from '../../components/Topo.astro';
-import Footer from '../../components/Footer.astro';
-import Sumario from '../../components/post/Sumario.astro';
-import Compartilhar from '../../components/post/Compartilhar.astro';
-import Referencias from '../../components/post/Referencias.astro';
-import PostVizinho from '../../components/post/PostVizinho.astro';
-import Comentarios from '../../components/post/Comentarios.astro';
-import { componentesMdx } from '../../components/post/mdx';
-import { perfil } from '../../data/perfil';
-import { dataIso, dataLonga, getPosts, tempoDeLeitura, vizinhos, type Post } from '../../lib/posts';
+/** Os posts em pt-BR. A página fica em src/paginas/Post.astro. */
+import Post from '../../paginas/Post.astro';
+import { getPosts, slugDoPost, type Post as Entrada } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await getPosts();
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+  const posts = await getPosts('pt-br');
+  return posts.map((post) => ({ params: { slug: slugDoPost(post) }, props: { post, posts } }));
 }
 
 interface Props {
-  post: Post;
-  posts: Post[];
+  post: Entrada;
+  posts: Entrada[];
 }
 
 const { post, posts } = Astro.props;
-const { Content, headings } = await render(post);
-const { titulo, subtitulo, descricao, data, atualizado, tags, referencias, capa, capaAlt, disqusId } =
-  post.data;
-const { anterior } = vizinhos(posts, post.id);
-const minutos = tempoDeLeitura(post.body);
-const url = new URL(Astro.url.pathname, Astro.site).href;
-
-/*
- * A tipografia do texto do post. Títulos `##` ganham o número da seção por contador de CSS,
- * o mesmo que o sumário mostra; o resto segue o design (Post.dc.html no canvas).
- */
-const prosa = [
-  'text-[1.125rem] leading-[1.7] md:text-[1.25rem] [counter-reset:secao]',
-  '[&>p]:mt-6 [&>p:first-child]:mt-0 [&>p:first-child]:text-[1.3125rem] [&>p:first-child]:leading-[1.55] md:[&>p:first-child]:text-[1.5rem]',
-  '[&_strong]:font-semibold',
-  '[&>h2]:grot [&>h2]:mt-16 [&>h2]:flex [&>h2]:scroll-mt-6 [&>h2]:items-baseline [&>h2]:gap-3.5 [&>h2]:text-[clamp(2.25rem,9vw,2.75rem)] [&>h2]:leading-[0.95] [&>h2]:[counter-increment:secao] md:[&>h2]:mt-18',
-  '[&>h2]:before:flex-none [&>h2]:before:font-mono [&>h2]:before:text-[0.875rem] [&>h2]:before:font-semibold [&>h2]:before:tracking-[0.06em] [&>h2]:before:text-ferrugem [&>h2]:before:[content:counter(secao,decimal-leading-zero)]',
-  '[&>h3]:mt-11 [&>h3]:scroll-mt-6 [&>h3]:font-letreiro [&>h3]:text-[1.5rem] [&>h3]:leading-[1.1] [&>h3]:font-bold md:[&>h3]:text-[1.75rem]',
-  '[&>h4]:mt-8 [&>h4]:scroll-mt-6 [&>h4]:font-letreiro [&>h4]:text-[1.1875rem] [&>h4]:leading-[1.2] [&>h4]:font-bold md:[&>h4]:text-[1.3125rem]',
-  '[&>h3+p]:mt-3 [&>h4+p]:mt-2',
-  '[&>ol]:mt-6 [&>ol]:list-decimal [&>ol]:pl-9 [&>ul]:mt-6 [&>ul]:list-disc [&>ul]:pl-7 [&_li]:mt-2 [&_li]:pl-1 [&_li::marker]:font-mono [&_li::marker]:text-ferrugem',
-  '[&_a:not([class])]:underline [&_a:not([class])]:decoration-laranja [&_a:not([class])]:decoration-3 [&_a:not([class])]:underline-offset-4 [&_a:not([class])]:hover:text-ferrugem',
-  '[&_:not(pre)>code]:bg-tinta [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.78em] [&_:not(pre)>code]:text-papel',
-  '[&>hr]:my-12 [&>hr]:border-t-3 [&>hr]:border-dashed [&>hr]:border-tinta/40',
-  '[&_p>img]:my-4 [&_p>img]:h-auto [&_p>img]:w-full [&_p>img]:border-3 [&_p>img]:border-tinta',
-].join(' ');
 ---
 
-<Base
-  titulo={`${titulo} · Allan Ramos`}
-  descricao={descricao}
-  tipo="article"
-  imagem={capa}
-  imagemAlt={capaAlt}
-  artigo={{ publicado: data, atualizado, tags }}
->
-  <Topo atual="blog" />
-  <main id="conteudo" tabindex="-1" class="papel">
-    <div class="wrap grid gap-6 pt-8 pb-16 md:pt-16 md:pb-30 lg:grid-cols-[18.75rem_minmax(0,1fr)] lg:gap-18">
-      <aside class="flex flex-col gap-7 lg:sticky lg:top-6 lg:max-h-[calc(100svh-3rem)] lg:self-start lg:-mx-1.5 lg:overflow-y-auto lg:p-1.5 lg:pr-3">
-        <a
-          class="inline-flex min-h-11 items-center gap-2.5 self-start border-b-3 border-tinta font-letreiro text-[1.0625rem] font-bold no-underline hover:border-laranja md:text-[1.125rem]"
-          href="/blog"
-        >
-          <svg class="size-4.5" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M20 12H5M11 6l-6 6 6 6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.6"
-              stroke-linecap="square"
-            ></path>
-          </svg>
-          Todas as postagens
-        </a>
-        <Sumario titulos={headings} temReferencias={referencias.length > 0} />
-      </aside>
-
-      <article class="min-w-0" aria-labelledby="post-titulo">
-        <header class="border-b-3 border-tinta pb-8 md:pb-9">
-          <p class="mono flex flex-wrap gap-x-4 gap-y-1.5 text-cinza">
-            <time class="text-ferrugem" datetime={dataIso(data)}>
-              {dataLonga(data)}
-            </time>
-            <span>{minutos} min de leitura</span>
-            {tags.map((tag) => (
-              <span>{tag}</span>
-            ))}
-          </p>
-          <h1
-            id="post-titulo"
-            class="grot mt-4 text-[clamp(3.25rem,14vw,6.25rem)] leading-[0.86] md:mt-4.5 md:text-[clamp(3.75rem,7vw,6.25rem)]"
-          >
-            {titulo}
-          </h1>
-          <p class="mt-5 text-[1.375rem] leading-[1.35] text-marrom italic md:mt-5.5 md:text-[1.75rem]">
-            {subtitulo}
-          </p>
-          <div class="mt-7 flex flex-wrap items-center justify-between gap-4 md:mt-8">
-            <p class="flex items-center gap-3.5 text-[1rem] leading-[1.35] md:text-[1.0625rem]">
-              <span
-                class="size-11 flex-none border-3 border-tinta bg-[repeating-conic-gradient(var(--color-tinta)_0_25%,var(--color-papel)_0_50%)] bg-size-[22px_22px]"
-                aria-hidden="true"
-              ></span>
-              <span>
-                <span class="block font-letreiro text-[1.1875rem] font-bold">{perfil.nome}</span>
-                {atualizado ? (
-                  <>
-                    Atualizado em <time datetime={dataIso(atualizado)}>{dataLonga(atualizado)}</time>
-                  </>
-                ) : (
-                  'Engenheiro de software'
-                )}
-              </span>
-            </p>
-            <Compartilhar titulo={titulo} url={url} />
-          </div>
-        </header>
-
-        <div class:list={['pt-9 md:pt-10', prosa]}>
-          <Content components={componentesMdx} />
-        </div>
-
-        <Referencias referencias={referencias} />
-        {anterior && <PostVizinho post={anterior} sentido="anterior" />}
-        <Comentarios url={url} identificador={disqusId ?? url} titulo={titulo} />
-      </article>
-    </div>
-  </main>
-  <Footer />
-</Base>
-
-<script>
-  import '../../scripts/post';
-</script>
+<Post post={post} posts={posts} />

@@ -5,6 +5,15 @@ import ceu from '../assets/pinturas/ceu.jpg';
 import { perfil } from '../data/perfil';
 import { getExperienciaAtual } from '../lib/conteudo';
 import type { Artigo } from '../lib/posts';
+import {
+  alternativasDe,
+  idiomaAtual,
+  idiomaPadrao,
+  idiomas,
+  infoIdioma,
+  type Alternativas,
+} from '../i18n/idiomas';
+import { t } from '../i18n/textos';
 
 interface Props {
   titulo: string;
@@ -18,7 +27,12 @@ interface Props {
   imagemAlt?: string;
   /** Só nos posts: datas e tags para o Open Graph e o JSON-LD. */
   artigo?: Artigo;
+  /** A mesma página em cada idioma, para o `hreflang`. Sem ele, troca só o prefixo /en. */
+  alternativas?: Alternativas;
 }
+
+const idioma = idiomaAtual(Astro);
+const textos = t(idioma);
 
 const {
   titulo,
@@ -26,17 +40,25 @@ const {
   semIndice = false,
   tipo = 'profile',
   imagem = ceu,
-  imagemAlt = 'Gravura de colinas do interior com estrada de terra vermelha e nuvens grandes',
+  imagemAlt = textos.pinturas.ceuCompartilhar,
   artigo,
+  alternativas = alternativasDe(Astro.url.pathname),
 } = Astro.props;
 
 const canonica = new URL(Astro.url.pathname, Astro.site);
+
+// As versões desta página em cada idioma; o pt-BR é o padrão (x-default).
+const versoes = idiomas.flatMap((outro) => {
+  const trilha = alternativas[outro];
+  return trilha ? [{ idioma: outro, href: new URL(trilha, Astro.site).href }] : [];
+});
+const padrao = versoes.find((versao) => versao.idioma === idiomaPadrao);
 
 // Imagem de compartilhamento gerada no build.
 const og = await getImage({ src: imagem, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
 
-const atual = await getExperienciaAtual();
+const atual = await getExperienciaAtual(idioma);
 
 const autor = { '@type': 'Person', name: perfil.nome, url: Astro.site?.href };
 
@@ -50,7 +72,7 @@ const dadosEstruturados =
         image: ogUrl.href,
         datePublished: artigo.publicado.toISOString(),
         dateModified: (artigo.atualizado ?? artigo.publicado).toISOString(),
-        inLanguage: 'pt-BR',
+        inLanguage: infoIdioma[idioma].lang,
         keywords: artigo.tags?.join(', '),
         author: autor,
         mainEntityOfPage: canonica.href,
@@ -64,16 +86,7 @@ const dadosEstruturados =
           email: `mailto:${perfil.email}`,
           jobTitle: atual?.cargo,
           worksFor: atual && { '@type': 'Organization', name: atual.empresa },
-          knowsAbout: [
-            'TypeScript',
-            'React',
-            'React Native',
-            'Go',
-            'Node.js',
-            'GraphQL',
-            'Acessibilidade',
-            'Performance web',
-          ],
+          knowsAbout: textos.seo.conhecimentos,
           sameAs: [perfil.github.url, perfil.linkedin.url, perfil.blog.url],
         }
       : undefined;
@@ -83,9 +96,22 @@ const dadosEstruturados =
 <meta name="description" content={descricao} />
 <link rel="canonical" href={canonica} />
 {semIndice && <meta name="robots" content="noindex" />}
+{!semIndice && versoes.length > 1 && (
+  <>
+    {versoes.map((versao) => (
+      <link rel="alternate" hreflang={infoIdioma[versao.idioma].lang} href={versao.href} />
+    ))}
+    {padrao && <link rel="alternate" hreflang="x-default" href={padrao.href} />}
+  </>
+)}
 
 <meta property="og:type" content={tipo} />
-<meta property="og:locale" content="pt_BR" />
+<meta property="og:locale" content={infoIdioma[idioma].og} />
+{versoes
+  .filter((versao) => versao.idioma !== idioma)
+  .map((versao) => (
+    <meta property="og:locale:alternate" content={infoIdioma[versao.idioma].og} />
+  ))}
 <meta property="og:site_name" content={perfil.nome} />
 <meta property="og:title" content={titulo} />
 <meta property="og:description" content={descricao} />

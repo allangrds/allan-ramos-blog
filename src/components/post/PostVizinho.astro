@@ -1,6 +1,8 @@
 ---
 /** O cartão para o post anterior ou o próximo, no fim do post. */
 import { dataCurta, urlDoPost, type Post } from '../../lib/posts';
+import { idiomaAtual } from '../../i18n/idiomas';
+import { t } from '../../i18n/textos';
 
 interface Props {
   post: Post;
@@ -8,7 +10,9 @@ interface Props {
 }
 
 const { post, sentido } = Astro.props;
-const rotulo = sentido === 'anterior' ? 'Post anterior' : 'Próximo post';
+const idioma = idiomaAtual(Astro);
+const textos = t(idioma).post;
+const rotulo = sentido === 'anterior' ? textos.anterior : textos.proximo;
 ---
 
 <a
@@ -18,7 +22,7 @@ const rotulo = sentido === 'anterior' ? 'Post anterior' : 'Próximo post';
 >
   <span>
     <span class="mono block">
-      {rotulo} · {dataCurta(post.data.data)}
+      {rotulo} · {dataCurta(post.data.data, idioma)}
     </span>
     <span class="grot mt-1.5 block text-[clamp(1.75rem,7vw,2.5rem)] leading-[0.95] [paint-order:stroke_fill] [text-shadow:4px_4px_0_var(--color-tinta)] [-webkit-text-stroke:2px_var(--color-tinta)]">
       {post.data.titulo}

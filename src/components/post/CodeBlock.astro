@@ -3,6 +3,9 @@
  * Substitui o `<pre>` dos blocos de código no MDX: barra com a linguagem e o nome do arquivo
  * (```sql title="reserva.sql"), números de linha e o botão "Copiar", que só aparece com JavaScript.
  */
+import { idiomaAtual } from '../../i18n/idiomas';
+import { t } from '../../i18n/textos';
+
 interface Props {
   'data-language'?: string;
   'data-titulo'?: string;
@@ -12,6 +15,7 @@ interface Props {
 
 const { 'data-language': lingua = 'texto', 'data-titulo': titulo, class: classe, style } = Astro.props;
 
+const textos = t(idiomaAtual(Astro)).post;
 const nomes: Record<string, string> = {
   sql: 'SQL',
   go: 'Go',
@@ -28,8 +32,8 @@ const nomes: Record<string, string> = {
   yaml: 'YAML',
   html: 'HTML',
   css: 'CSS',
-  plaintext: 'Texto',
-  texto: 'Texto',
+  plaintext: textos.texto,
+  texto: textos.texto,
 };
 const rotulo = nomes[lingua] ?? lingua.toUpperCase();
 ---
@@ -47,6 +51,9 @@ const rotulo = nomes[lingua] ?? lingua.toUpperCase();
       class="mono inline-flex min-h-11 flex-none cursor-pointer items-center gap-2 px-3.5 text-papel transition-colors duration-200 hover:text-laranja data-[copiado]:bg-laranja data-[copiado]:text-tinta"
       type="button"
       data-copiar
+      data-copiado-rotulo={textos.copiado}
+      data-copiado-aviso={textos.copiadoAviso}
+      data-falhou-rotulo={textos.naoCopiou}
       hidden
     >
       <svg class="size-4.5" viewBox="0 0 24 24" aria-hidden="true">
@@ -58,7 +65,7 @@ const rotulo = nomes[lingua] ?? lingua.toUpperCase();
           stroke-linecap="square"
         ></path>
       </svg>
-      <span data-copiar-rotulo>Copiar</span>
+      <span data-copiar-rotulo>{textos.copiar}</span>
     </button>
   </figcaption>
   <pre

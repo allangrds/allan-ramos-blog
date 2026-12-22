@@ -1,6 +1,8 @@
 ---
 import Xadrez from './Xadrez.astro';
 import { perfil } from '../data/perfil';
+import { idiomaAtual } from '../i18n/idiomas';
+import { t } from '../i18n/textos';
 
 const ano = new Date().getFullYear();
 ---
@@ -12,7 +14,7 @@ const ano = new Date().getFullYear();
       <p class="mono">
         © {ano} {perfil.nome}
       </p>
-      <p class="mono">Fim da temporada · Até o próximo episódio</p>
+      <p class="mono">{t(idiomaAtual(Astro)).rodape}</p>
     </div>
   </div>
 </footer>

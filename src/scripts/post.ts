@@ -24,12 +24,16 @@ async function copiar(texto: string): Promise<boolean> {
   }
 }
 
-/** Mostra "Copiado!" por 2 segundos e avisa o leitor de tela. */
+/**
+ * Mostra "Copiado!" por 2 segundos e avisa o leitor de tela. Os textos vêm do próprio botão
+ * (`data-copiado-rotulo`, `data-copiado-aviso`, `data-falhou-rotulo`), já no idioma da página.
+ */
 function confirmar(botao: HTMLElement, rotulo: HTMLElement, aviso: HTMLElement | null, ok: boolean) {
   const original = rotulo.dataset.original ?? rotulo.textContent ?? '';
+  const { copiadoRotulo = '✓', copiadoAviso = copiadoRotulo, falhouRotulo = '×' } = botao.dataset;
   rotulo.dataset.original = original;
-  rotulo.textContent = ok ? 'Copiado!' : 'Não deu para copiar';
-  if (aviso) aviso.textContent = ok ? 'Copiado para a área de transferência' : 'Não deu para copiar';
+  rotulo.textContent = ok ? copiadoRotulo : falhouRotulo;
+  if (aviso) aviso.textContent = ok ? copiadoAviso : falhouRotulo;
   botao.toggleAttribute('data-copiado', ok);
   window.setTimeout(() => {
     rotulo.textContent = original;
@@ -111,7 +115,7 @@ function sumario() {
 function videos() {
   for (const moldura of document.querySelectorAll<HTMLElement>('[data-video]')) {
     const link = moldura.querySelector<HTMLAnchorElement>('[data-video-play]');
-    const { video: id, videoTitulo: titulo = 'Vídeo' } = moldura.dataset;
+    const { video: id, videoTitulo: titulo = 'YouTube' } = moldura.dataset;
     if (!link || !id) continue;
     link.addEventListener('click', (evento) => {
       evento.preventDefault();
@@ -133,14 +137,20 @@ function disqus() {
   const fio = document.getElementById('disqus_thread');
   const shortname = fio?.dataset.disqus;
   if (!fio || !shortname) return;
-  const { disqusUrl = location.href, disqusId = location.href, disqusTitulo = document.title } = fio.dataset;
+  const {
+    disqusUrl = location.href,
+    disqusId = location.href,
+    disqusTitulo = document.title,
+    disqusIdioma = 'pt_BR',
+    disqusErro,
+  } = fio.dataset;
 
   const carregar = () => {
     window.disqus_config = function () {
       this.page.url = disqusUrl;
       this.page.identifier = disqusId;
       this.page.title = disqusTitulo;
-      this.language = 'pt_BR';
+      this.language = disqusIdioma;
     };
     const script = document.createElement('script');
     script.src = `https://${shortname}.disqus.com/embed.js`;
@@ -148,7 +158,7 @@ function disqus() {
     script.dataset.timestamp = String(Date.now());
     script.addEventListener('error', () => {
       const aviso = fio.querySelector('[data-disqus-aviso]');
-      if (aviso) aviso.textContent = 'Não deu para carregar os comentários agora.';
+      if (aviso && disqusErro) aviso.textContent = disqusErro;
     });
     document.body.append(script);
   };

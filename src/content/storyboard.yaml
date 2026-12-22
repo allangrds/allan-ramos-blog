@@ -1,6 +1,7 @@
 # Os quadros do storyboard na seção Sobre.
 # O site ordena pelo ano; um ano que não é número (como "Hoje") vai para o fim
 # e o último quadro é destacado em laranja como o momento atual.
+# O bloco `en` traz os campos em inglês; o que faltar nele usa o pt-BR.
 
 - id: cargobr
   ano: '2015'
@@ -8,6 +9,9 @@
   plano: Plano aberto
   papel: Frontend Engineer
   texto: 'Redesenhei o fluxo de contratação de frete do site: +11% nas vendas.'
+  en:
+    plano: Wide shot
+    texto: 'I redesigned the freight booking flow on the website: +11% in sales.'
 
 - id: pagarme
   ano: '2017'
@@ -15,6 +19,9 @@
   plano: Corta para
   papel: Full Stack Engineer
   texto: Checkout usado por dezenas de milhares de pessoas por mês e o Link.me, um PWA feito do zero na pandemia, com algumas centenas de clientes.
+  en:
+    plano: Cut to
+    texto: A checkout used by tens of thousands of people a month and Link.me, a PWA built from scratch during the pandemic, with a few hundred customers.
 
 - id: fintechs
   ano: '2021'
@@ -22,6 +29,9 @@
   plano: Montagem
   papel: Caju · Rain · Daisychain · Z1
   texto: Padrões de código e CI na Caju, micro-frontends na Rain, Shopify nos EUA e o app React Native da Z1 carregando 17% mais rápido.
+  en:
+    plano: Montage
+    texto: Code standards and CI at Caju, micro-frontends at Rain, Shopify in the US and the Z1 React Native app loading 17% faster.
 
 - id: mercado-livre
   ano: Hoje
@@ -29,3 +39,7 @@
   plano: Close
   papel: Software Engineer
   texto: React, TypeScript e Go em escala de América Latina, com IA no fluxo de engenharia.
+  en:
+    ano: Now
+    plano: Close-up
+    texto: React, TypeScript and Go at Latin American scale, with AI in the engineering workflow.

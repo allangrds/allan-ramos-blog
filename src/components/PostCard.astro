@@ -5,6 +5,8 @@
  */
 import { capaDoPost } from '../lib/cartelas';
 import { dataCurta, dataIso, urlDoPost, type Post } from '../lib/posts';
+import { idiomaAtual } from '../i18n/idiomas';
+import { t } from '../i18n/textos';
 
 interface Props {
   post: Post;
@@ -17,6 +19,8 @@ interface Props {
 
 const { post, indice, novo = false, nivel: Titulo = 'h3' } = Astro.props;
 const capa = capaDoPost(indice);
+const idioma = idiomaAtual(Astro);
+const textos = t(idioma).cartao;
 const { titulo, subtitulo, data, tags } = post.data;
 ---
 
@@ -28,7 +32,7 @@ const { titulo, subtitulo, data, tags } = post.data;
     ]}
   >
     <div class:list={['absolute inset-0', capa.textura]} aria-hidden="true"></div>
-    {novo && <span class="mono absolute top-3.5 left-4 bg-tinta px-2 py-1 text-papel">Novo</span>}
+    {novo && <span class="mono absolute top-3.5 left-4 bg-tinta px-2 py-1 text-papel">{textos.novo}</span>}
     <Titulo class="grot relative text-[clamp(2.25rem,10vw,2.875rem)] leading-[0.86] text-papel [paint-order:stroke_fill] [text-shadow:4px_4px_0_var(--color-tinta)] [-webkit-text-stroke:2.5px_var(--color-tinta)]">
       <a
         class="no-underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-laranja"
@@ -40,7 +44,7 @@ const { titulo, subtitulo, data, tags } = post.data;
   </div>
   <div class="flex flex-1 flex-col items-start gap-2.5 px-5 pt-4.5 pb-5 md:px-5.5 md:pt-5 md:pb-5.5">
     <p class="mono text-ferrugem">
-      <time datetime={dataIso(data)}>{dataCurta(data)}</time>
+      <time datetime={dataIso(data)}>{dataCurta(data, idioma)}</time>
       {tags[0] && <span> · {tags[0]}</span>}
     </p>
     <p class="flex-1 text-[1.125rem] leading-[1.4] italic md:text-[1.1875rem]">{subtitulo}</p>
@@ -48,7 +52,7 @@ const { titulo, subtitulo, data, tags } = post.data;
       class="inline-flex min-h-8 items-center gap-2 border-b-3 border-tinta font-letreiro text-[1.0625rem] font-bold group-hover:border-laranja md:text-[1.125rem]"
       aria-hidden="true"
     >
-      Ler o post
+      {textos.lerPost}
       <svg class="size-4" viewBox="0 0 24 24">
         <path
           d="M7 17L17 7M9 7h8v8"

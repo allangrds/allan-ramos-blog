@@ -4,6 +4,8 @@ import Seo from '../components/Seo.astro';
 import type { Artigo } from '../lib/posts';
 import type { ImageMetadata } from 'astro';
 import textura from '../assets/pinturas/textura.jpg';
+import { idiomaAtual, infoIdioma, type Alternativas } from '../i18n/idiomas';
+import { t } from '../i18n/textos';
 import '../styles/global.css';
 
 interface Props {
@@ -14,15 +16,18 @@ interface Props {
   imagem?: ImageMetadata;
   imagemAlt?: string;
   artigo?: Artigo;
+  /** A mesma página em cada idioma. Sem ele, troca só o prefixo /en do endereço atual. */
+  alternativas?: Alternativas;
 }
 
-const { titulo, descricao, semIndice, tipo, imagem, imagemAlt, artigo } = Astro.props;
+const { titulo, descricao, semIndice, tipo, imagem, imagemAlt, artigo, alternativas } = Astro.props;
+const idioma = idiomaAtual(Astro);
 
 const papel = await getImage({ src: textura, width: 700, format: 'webp', quality: 70 });
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={infoIdioma[idioma].lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,6 +51,7 @@ const papel = await getImage({ src: textura, width: 700, format: 'webp', quality
       imagem={imagem}
       imagemAlt={imagemAlt}
       artigo={artigo}
+      alternativas={alternativas}
     />
   </head>
   <body>
@@ -53,7 +59,7 @@ const papel = await getImage({ src: textura, width: 700, format: 'webp', quality
       class="absolute top-3 left-3 z-100 -translate-y-[200%] bg-tinta px-4 py-3 font-letreiro font-bold text-papel no-underline focus-visible:translate-y-0"
       href="#conteudo"
     >
-      Pular para o conteúdo
+      {t(idioma).geral.pularParaConteudo}
     </a>
     <slot />
   </body>

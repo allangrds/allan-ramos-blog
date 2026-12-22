@@ -3,13 +3,17 @@ import { Picture } from 'astro:assets';
 import noite from '../assets/pinturas/noite.jpg';
 import { perfil } from '../data/perfil';
 import { getProjetos } from '../lib/conteudo';
+import { idiomaAtual } from '../i18n/idiomas';
+import { t } from '../i18n/textos';
 
-const episodio = String((await getProjetos()).length + 2).padStart(2, '0');
+const idioma = idiomaAtual(Astro);
+const textos = t(idioma).contato;
+const episodio = String((await getProjetos(idioma)).length + 2).padStart(2, '0');
 
 const canais = [
   { nome: 'GitHub', detalhe: perfil.github.usuario, href: perfil.github.url, rel: 'me' },
   { nome: 'LinkedIn', detalhe: perfil.linkedin.usuario, href: perfil.linkedin.url, rel: 'me' },
-  { nome: 'E-mail', detalhe: perfil.email, href: `mailto:${perfil.email}` },
+  { nome: textos.email, detalhe: perfil.email, href: `mailto:${perfil.email}` },
 ];
 ---
 
@@ -26,14 +30,16 @@ const canais = [
   />
   <div class="wrap z-2 pt-16 pb-14 md:py-30">
     <!-- Tarja escura: a lua passa por trás desse rótulo. -->
-    <p class="mono inline-block bg-tinta px-2.5 py-1.5 text-pessego">EP. {episodio} · Final de temporada</p>
+    <p class="mono inline-block bg-tinta px-2.5 py-1.5 text-pessego">
+      EP. {episodio} · {textos.final}
+    </p>
     <h2
       id="contato-titulo"
       class="grot mt-2.5 mb-7 text-[clamp(3.5rem,17vw,10.625rem)] leading-[0.82] md:mt-3.5 md:mb-14 md:text-[clamp(5.25rem,11vw,10.625rem)]"
     >
-      Vamos
+      {textos.titulo[0]}
       <br />
-      conversar?
+      {textos.titulo[1]}
     </h2>
     <ul class="max-w-225 border-t-2 border-papel/50">
       {canais.map((canal) => (

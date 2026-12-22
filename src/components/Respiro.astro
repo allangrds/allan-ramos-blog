@@ -1,6 +1,10 @@
 ---
 import { Picture } from 'astro:assets';
 import campo from '../assets/pinturas/campo.jpg';
+import { idiomaAtual } from '../i18n/idiomas';
+import { t } from '../i18n/textos';
+
+const textos = t(idiomaAtual(Astro));
 ---
 
 <div class="relative h-[26.25rem] overflow-clip border-y-3 border-tinta md:h-[38.75rem]">
@@ -10,14 +14,14 @@ import campo from '../assets/pinturas/campo.jpg';
     formats={['avif', 'webp']}
     widths={[640, 1080, 1600, 1914]}
     sizes="(max-width: 47.99rem) 980px, 100vw"
-    alt="Pintura de um pasto seco com cerca de arame farpado, postes e uma capela branca no alto do morro"
+    alt={textos.pinturas.campo}
     loading="lazy"
     decoding="async"
   />
   <div class="absolute inset-x-0 bottom-7 md:bottom-7.5">
     <div class="wrap flex md:justify-end">
       <p class="border-3 border-tinta bg-papel px-5 py-4 text-[1.1875rem] leading-[1.3] italic shadow-[6px_6px_0_var(--color-tinta)] md:max-w-105 md:px-5.5 md:py-4.5 md:text-[1.375rem]">
-        Interface boa é igual cenário bem pintado: ninguém repara, mas todo mundo sente.
+        {textos.respiro}
       </p>
     </div>
   </div>

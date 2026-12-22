@@ -2,8 +2,12 @@
 /** Os três posts mais recentes, na home. Sem posts, a seção não aparece. */
 import PostCard from './PostCard.astro';
 import { getPosts } from '../lib/posts';
+import { caminho, idiomaAtual } from '../i18n/idiomas';
+import { t } from '../i18n/textos';
 
-const recentes = (await getPosts()).slice(0, 3);
+const idioma = idiomaAtual(Astro);
+const textos = t(idioma).ultimosPosts;
+const recentes = (await getPosts(idioma)).slice(0, 3);
 ---
 
 {recentes.length > 0 && (
@@ -11,21 +15,21 @@ const recentes = (await getPosts()).slice(0, 3);
     <div class="wrap">
       <div class="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14">
         <div>
-          <p class="mono text-laranja">Extra · Direto do caderno</p>
+          <p class="mono text-laranja">{textos.selo}</p>
           <h2
             id="posts-titulo"
             class="grot mt-4 text-[clamp(4.5rem,20vw,9.375rem)] leading-[0.8] md:mt-5 md:text-[clamp(5.25rem,10vw,9.375rem)]"
           >
-            <span class="rola-corta -mt-[0.16em] inline-block pt-[0.16em]">Últimos</span>
+            <span class="rola-corta -mt-[0.16em] inline-block pt-[0.16em]">{textos.titulo[0]}</span>
             <br />
-            <span class="rola-corta inline-block">posts</span>
+            <span class="rola-corta inline-block">{textos.titulo[1]}</span>
           </h2>
         </div>
         <a
           class="inline-flex min-h-13.5 items-center gap-3 border-3 border-papel bg-papel px-6 font-letreiro text-[1.125rem] font-bold text-tinta no-underline shadow-[5px_5px_0_var(--color-laranja)] transition-[translate,box-shadow] duration-250 ease-corte hover:-translate-0.75 hover:shadow-[8px_8px_0_var(--color-laranja)] md:min-h-14 md:text-[1.1875rem] md:shadow-[6px_6px_0_var(--color-laranja)]"
-          href="/blog"
+          href={caminho(idioma, '/blog')}
         >
-          Todas as postagens
+          {textos.todas}
           <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M4 12h15M13 6l6 6-6 6"

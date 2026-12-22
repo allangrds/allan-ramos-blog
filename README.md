@@ -1,7 +1,7 @@
 # Allan Ramos · portfolio
 
 Portfolio em [Astro](https://astro.build), publicado em https://portfolio.allanramos.com.br.
-Site estático, mobile first, sem JavaScript no navegador.
+Site estático, mobile first, sem JavaScript no navegador, em português e inglês.
 
 ## Rodando
 
@@ -25,6 +25,8 @@ npm run dev        # http://localhost:4321
 ## Atualizando o conteúdo
 
 Tudo que muda com o tempo fica em `src/content/`. Não precisa mexer em componente.
+
+Todo conteúdo tem a versão em inglês ao lado. Veja [Idiomas](#idiomas).
 
 ### Novo projeto
 
@@ -57,6 +59,18 @@ Descrição do projeto em Markdown.
 
 A contagem de episódios, os totais por categoria e os números de "Bastidores" e "Final de temporada" se ajustam sozinhos. O projeto ganha uma aba no guia de episódios e um cartão no trilho do celular, e a página não fica mais comprida.
 
+Depois, crie a tradução em `src/content/projetos/en/nome-do-projeto.md`, com o mesmo nome de arquivo. Ela guarda só o que muda de idioma; o resto vem do original:
+
+```md
+---
+formato: Web app
+telaAlt: Home page of Exemplo
+# opcionais: titulo, letreiro, landings, telasAtrasAlt (os alts das telas extras, na ordem)
+---
+
+Project description in Markdown.
+```
+
 ### Nova experiência
 
 Adicione um bloco em `src/content/experiencias.yaml`. A ordem no arquivo não importa: o site ordena da mais recente para a mais antiga.
@@ -64,11 +78,16 @@ Adicione um bloco em `src/content/experiencias.yaml`. A ordem no arquivo não im
 ```yaml
 - id: empresa-nova
   empresa: Empresa Nova
-  cargo: Software Engineer
+  cargo: Engenheiro de software
   detalhe: Time de pagamentos # opcional
   inicio: '2026-01'
   # fim: '2026-12'  ← deixe sem "fim" se for o emprego atual
+  en: # opcional: o que faltar aqui usa o pt-BR
+    cargo: Software engineer
+    detalhe: Payments team
 ```
+
+O storyboard (`src/content/storyboard.yaml`) segue a mesma ideia: cada quadro tem um bloco `en:` com `ano`, `titulo`, `plano`, `papel` e `texto`.
 
 A experiência sem `fim` vira o cargo atual no SEO (JSON-LD e título da página).
 Lembre de mover o `fim` para a experiência anterior.
@@ -124,6 +143,23 @@ COMMIT;
 ![Também funciona](./imagens/foto.jpg)
 ````
 
+A versão em inglês fica na mesma pasta, em `index.en.mdx`, e usa as mesmas imagens. Ela ganha o campo `endereco`, o slug em inglês, e os diagramas traduzidos em `imagens/<nome>.en.svg`:
+
+```mdx
+---
+titulo: Databases and ACID
+endereco: databases-and-acid # vira /en/blog/databases-and-acid
+subtitulo: …
+descricao: …
+data: 2022-09-06
+tags: [Databases, Back end]
+---
+
+import Diagrama from './imagens/diagrama.en.svg';
+```
+
+- Sem `disqusId`, o post em inglês tem a própria conversa no Disqus.
+- Um post sem `index.en.mdx` só aparece em pt-BR. O seletor de idioma dele leva ao início em inglês.
 - `<Video>`, `<Figura>` e `<Citacao>` não precisam de import.
 - O bloco de código mostra a linguagem, o `title` e o botão "Copiar".
 - As datas, o tempo de leitura, o sumário e o post anterior saem do próprio arquivo.
@@ -132,14 +168,33 @@ COMMIT;
 
 ### Outras partes
 
-| O quê                                | Onde                          |
-| ------------------------------------ | ----------------------------- |
-| Texto do "Sobre"                     | `src/content/sobre.md`        |
-| Quadros do storyboard                | `src/content/storyboard.yaml` |
-| Ficha técnica, e-mail, redes sociais | `src/data/perfil.ts`          |
-| Pinturas (hero, campo, noite, papel) | `src/assets/pinturas/`        |
+| O quê                                | Onde                                   |
+| ------------------------------------ | -------------------------------------- |
+| Texto do "Sobre"                     | `src/content/sobre.md` e `sobre.en.md` |
+| Quadros do storyboard                | `src/content/storyboard.yaml`          |
+| Ficha técnica, e-mail, redes sociais | `src/data/perfil.ts`                   |
+| Textos fixos da interface            | `src/i18n/textos.ts`                   |
+| Pinturas (hero, campo, noite, papel) | `src/assets/pinturas/`                 |
 
 O esquema de cada coleção está em `src/content.config.ts`. Se faltar um campo ou uma data estiver no formato errado, o build avisa.
+
+## Idiomas
+
+O site existe em português (padrão, na raiz) e em inglês (em `/en`):
+
+| pt-BR                         | Inglês                        |
+| ----------------------------- | ----------------------------- |
+| `/`                           | `/en`                         |
+| `/blog`                       | `/en/blog`                    |
+| `/blog/banco-de-dados-e-acid` | `/en/blog/databases-and-acid` |
+
+- **Rotas:** o `i18n` do `astro.config.mjs` define os idiomas. As páginas ficam em `src/paginas/` (`Inicio`, `Blog`, `Post`), e as rotas de `src/pages/` e `src/pages/en/` só as chamam. Cada componente descobre o idioma pelo endereço, com `idiomaAtual(Astro)`.
+- **Textos da interface:** `src/i18n/textos.ts`. O pt-BR define as chaves, e o `npm run check` acusa a que faltar no inglês. Frases com números (contagens, "5 min de leitura") são funções.
+- **Ajudantes:** `src/i18n/idiomas.ts` tem `caminho(idioma, rota)` para links internos, `alternativasDe` para a mesma página no outro idioma e os códigos de cada idioma (`lang`, `og:locale`, datas, Disqus).
+- **Conteúdo:** cada post tem `index.en.mdx`, cada projeto tem `src/content/projetos/en/`, a bio tem `sobre.en.md` e os YAML têm o bloco `en:`.
+- **Seletor de idioma:** o último item do menu ("EN" ou "PT") leva para a mesma página no outro idioma. É um link comum, sem JavaScript e sem redirecionar pelo idioma do navegador.
+- **SEO:** cada página tem `lang`, `canonical` próprio, `og:locale` e `<link rel="alternate" hreflang>` para as duas versões, com o pt-BR como `x-default`.
+- **404:** uma só para o site todo, nos dois idiomas.
 
 ## Decisões
 

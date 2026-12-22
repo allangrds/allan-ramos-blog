@@ -34,6 +34,25 @@ const projetos = defineCollection({
   },
 });
 
+/**
+ * Projetos em inglês: um .md por projeto em src/content/projetos/en/, com o mesmo nome do
+ * arquivo em pt-BR. Guarda só o que muda de idioma; o resto (ordem, url, prints) vem do original.
+ * O texto do arquivo vira a descrição do episódio.
+ */
+const projetosEn = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/projetos/en' }),
+  schema: z.object({
+    titulo: z.string().optional(),
+    letreiro: z.array(z.string()).min(1).optional(),
+    formato: z.string().optional(),
+    landings: z.array(z.string()).optional(),
+    /** O alt da tela principal. */
+    telaAlt: z.string().optional(),
+    /** Os alts das telas extras, na mesma ordem do original. */
+    telasAtrasAlt: z.array(z.string()).max(2).optional(),
+  }),
+});
+
 const mes = z.string().regex(/^\d{4}-\d{2}$/, 'Use o formato AAAA-MM');
 
 /** Experiências: todas no arquivo src/content/experiencias.yaml. */
@@ -46,6 +65,8 @@ const experiencias = defineCollection({
     /** Deixe vazio na experiência atual. */
     fim: mes.optional(),
     detalhe: z.string().optional(),
+    /** Os campos em inglês. O que faltar usa o pt-BR. */
+    en: z.object({ cargo: z.string().optional(), detalhe: z.string().optional() }).optional(),
   }),
 });
 
@@ -58,22 +79,42 @@ const storyboard = defineCollection({
     plano: z.string(),
     papel: z.string(),
     texto: z.string(),
+    /** Os campos em inglês. O que faltar usa o pt-BR. */
+    en: z
+      .object({
+        ano: z.string().optional(),
+        titulo: z.string().optional(),
+        plano: z.string().optional(),
+        papel: z.string().optional(),
+        texto: z.string().optional(),
+      })
+      .optional(),
   }),
 });
 
 /**
  * Posts do blog: um .mdx por post em src/content/posts/, solto (`slug.mdx`) ou numa pasta
  * com as imagens ao lado (`slug/index.mdx` + `slug/imagens/`). O endereço vem do nome.
+ * A versão em inglês fica ao lado, com `.en` antes do `.mdx` (`slug/index.en.mdx`).
+ * O id junta idioma e nome: `pt-br/slug` e `en/slug` (ver src/lib/posts.ts).
  */
 const posts = defineCollection({
   loader: glob({
     pattern: '**/*.mdx',
     base: './src/content/posts',
-    generateId: ({ entry }) => entry.replace(/(\/index)?\.mdx$/, ''),
+    generateId: ({ entry }) => {
+      const [, nome, idioma = 'pt-br'] = /^(.+?)(?:\/index)?(?:\.(en))?\.mdx$/.exec(entry) ?? [];
+      return `${idioma}/${nome ?? entry}`;
+    },
   }),
   schema: ({ image }) =>
     z.object({
       titulo: z.string(),
+      /** Só na tradução: o endereço no idioma dela (`/en/blog/<endereco>`). Sem ele, usa o nome da pasta. */
+      endereco: z
+        .string()
+        .regex(/^[a-z0-9-]+$/, 'Use só letras minúsculas, números e hífen')
+        .optional(),
       subtitulo: z.string(),
       /** Resumo para buscadores e redes sociais, em uma frase. */
       descricao: z.string().max(180),
@@ -94,4 +135,4 @@ const posts = defineCollection({
     }),
 });
 
-export const collections = { projetos, experiencias, storyboard, posts };
+export const collections = { projetos, projetosEn, experiencias, storyboard, posts };

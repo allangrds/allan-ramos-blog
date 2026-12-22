@@ -1,10 +1,14 @@
 ---
 /** A lista numerada de referências, vinda do campo `referencias` do frontmatter. */
+import { idiomaAtual } from '../../i18n/idiomas';
+import { t } from '../../i18n/textos';
+
 interface Props {
   referencias: { titulo: string; url: string; fonte?: string }[];
 }
 
 const { referencias } = Astro.props;
+const textos = t(idiomaAtual(Astro)).post;
 const dominio = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 ---
 
@@ -15,7 +19,7 @@ const dominio = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     aria-labelledby="referencias-titulo"
   >
     <h2 id="referencias-titulo" class="grot text-[clamp(2.25rem,9vw,2.75rem)] leading-[0.95]">
-      Referências
+      {textos.referencias}
     </h2>
     <ol class="mt-4.5">
       {referencias.map(({ titulo, url, fonte }, indice) => (

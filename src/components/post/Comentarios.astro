@@ -3,6 +3,9 @@
  * Comentários pelo Disqus. O script do Disqus só carrega quando a seção chega perto da tela
  * (src/scripts/post.ts). O identificador segue o do blog antigo quando o post tem `disqusId`.
  */
+import { idiomaAtual, infoIdioma } from '../../i18n/idiomas';
+import { t } from '../../i18n/textos';
+
 interface Props {
   url: string;
   identificador: string;
@@ -11,6 +14,8 @@ interface Props {
 
 const { url, identificador, titulo } = Astro.props;
 const SHORTNAME = 'allan-ramos-blog';
+const idioma = idiomaAtual(Astro);
+const textos = t(idioma).post;
 ---
 
 <section
@@ -20,7 +25,7 @@ const SHORTNAME = 'allan-ramos-blog';
 >
   <div class="flex flex-wrap items-baseline justify-between gap-3">
     <h2 id="comentarios-titulo" class="grot text-[clamp(2.25rem,9vw,2.75rem)] leading-[0.95]">
-      Comentários
+      {textos.comentarios}
     </h2>
     <p class="mono text-cinza">via Disqus</p>
   </div>
@@ -31,15 +36,15 @@ const SHORTNAME = 'allan-ramos-blog';
       data-disqus-url={url}
       data-disqus-id={identificador}
       data-disqus-titulo={titulo}
+      data-disqus-idioma={infoIdioma[idioma].disqus}
+      data-disqus-erro={textos.disqusErro}
     >
       <p class="py-10 text-center text-[1.0625rem] text-cinza italic" data-disqus-aviso>
-        Os comentários carregam quando você chega aqui.
+        {textos.disqusCarrega}
       </p>
     </div>
     <noscript>
-      <p class="py-10 text-center text-[1.0625rem] text-cinza italic">
-        Os comentários usam o Disqus, que precisa de JavaScript. Ative o JavaScript para ler e comentar.
-      </p>
+      <p class="py-10 text-center text-[1.0625rem] text-cinza italic">{textos.disqusSemJs}</p>
     </noscript>
   </div>
 </section>

@@ -4,19 +4,24 @@
  * Com JavaScript, ganha o "Copiar link"; em telas de toque com compartilhamento nativo,
  * o botão abre a folha de compartilhar do sistema.
  */
+import { idiomaAtual } from '../../i18n/idiomas';
+import { t } from '../../i18n/textos';
+
 interface Props {
   titulo: string;
   url: string;
 }
 
+const textos = t(idiomaAtual(Astro));
+
 const { titulo, url } = Astro.props;
 const u = encodeURIComponent(url);
-const t = encodeURIComponent(titulo);
+const tituloUrl = encodeURIComponent(titulo);
 
 const redes = [
   { nome: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
-  { nome: 'X', href: `https://x.com/intent/post?url=${u}&text=${t}` },
-  { nome: 'WhatsApp', href: `https://wa.me/?text=${t}%20${u}` },
+  { nome: 'X', href: `https://x.com/intent/post?url=${u}&text=${tituloUrl}` },
+  { nome: 'WhatsApp', href: `https://wa.me/?text=${tituloUrl}%20${u}` },
 ];
 
 const item =
@@ -39,7 +44,7 @@ const item =
         stroke-linecap="square"
       ></path>
     </svg>
-    Compartilhar
+    {textos.post.compartilhar}
   </button>
   <div
     id="compartilhar-menu"
@@ -48,8 +53,15 @@ const item =
   >
     <ul>
       <li hidden data-copiar-link-item>
-        <button class={item} type="button" data-copiar-link>
-          <span data-copiar-link-rotulo>Copiar link</span>
+        <button
+          class={item}
+          type="button"
+          data-copiar-link
+          data-copiado-rotulo={textos.post.copiado}
+          data-copiado-aviso={textos.post.copiadoAviso}
+          data-falhou-rotulo={textos.post.naoCopiou}
+        >
+          <span data-copiar-link-rotulo>{textos.post.copiarLink}</span>
           <span class="mono" aria-hidden="true">
             URL
           </span>
@@ -62,7 +74,7 @@ const item =
             <span class="mono" aria-hidden="true">
               ↗
             </span>
-            <span class="sr-only">(abre em nova aba)</span>
+            <span class="sr-only">{textos.geral.abreEmNovaAba}</span>
           </a>
         </li>
       ))}

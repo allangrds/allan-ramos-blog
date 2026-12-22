@@ -4,6 +4,8 @@
  * Só aparece a partir do desktop (`lg`), na coluna lateral; no celular e no tablet, o post vai direto ao texto. Com JavaScript, o item da seção visível fica marcado.
  */
 import type { MarkdownHeading } from 'astro';
+import { idiomaAtual } from '../../i18n/idiomas';
+import { t } from '../../i18n/textos';
 
 interface Props {
   titulos: MarkdownHeading[];
@@ -11,6 +13,7 @@ interface Props {
 }
 
 const { titulos, temReferencias } = Astro.props;
+const textos = t(idiomaAtual(Astro)).post;
 
 let secao = 0;
 const itens = titulos
@@ -23,8 +26,8 @@ const itens = titulos
   }));
 
 const extras = [
-  ...(temReferencias ? [{ slug: 'referencias', texto: 'Referências', numero: '[ ]' }] : []),
-  { slug: 'comentarios', texto: 'Comentários', numero: '··' },
+  ...(temReferencias ? [{ slug: 'referencias', texto: textos.referencias, numero: '[ ]' }] : []),
+  { slug: 'comentarios', texto: textos.comentarios, numero: '··' },
 ];
 
 const link =
@@ -37,7 +40,7 @@ const link =
   data-sumario
 >
   <h2 id="sumario-titulo" class="mono mb-2.5">
-    Neste post
+    {textos.sumario}
   </h2>
   <ol class="text-[1rem] md:text-[1.0625rem] [&>li:first-child>a]:border-t-0">
     {itens.map(({ slug, texto, sub, numero }) => (

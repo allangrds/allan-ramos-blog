@@ -1,31 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Trabalhos from '../components/Trabalhos.astro';
-import Respiro from '../components/Respiro.astro';
-import Sobre from '../components/Sobre.astro';
-import UltimosPosts from '../components/UltimosPosts.astro';
-import Ticker from '../components/Ticker.astro';
-import Contato from '../components/Contato.astro';
-import Footer from '../components/Footer.astro';
-import { anosDeCarreira, getExperienciaAtual } from '../lib/conteudo';
-
-const atual = await getExperienciaAtual();
-const titulo = `Allan Ramos · ${atual?.cargo ?? 'Engenheiro de software'} full stack`;
-const descricao = `Full stack Engineer há mais de ${anosDeCarreira()} anos${
-  atual ? `, hoje no ${atual.empresa}` : ''
-}. Páginas de venda, aplicativos, apps e projetos pessoais feitos de ponta a ponta.`;
+/** O início em pt-BR. A página fica em src/paginas/Inicio.astro. */
+import Inicio from '../paginas/Inicio.astro';
 ---
 
-<Base titulo={titulo} descricao={descricao}>
-  <main id="conteudo" tabindex="-1">
-    <Hero />
-    <Trabalhos />
-    <Respiro />
-    <UltimosPosts />
-    <Sobre />
-    <Ticker />
-    <Contato />
-  </main>
-  <Footer />
-</Base>
+<Inicio />

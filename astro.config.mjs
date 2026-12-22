@@ -18,6 +18,12 @@ export default defineConfig({
   // lastmod: a data do build, para os buscadores saberem quando o site mudou.
   integrations: [sitemap({ lastmod: new Date() }), mdx()],
   vite: { plugins: [tailwindcss()] },
+  // Dois idiomas: pt-BR na raiz (/, /blog) e inglês em /en (ver src/i18n/).
+  i18n: {
+    locales: ['pt-br', 'en'],
+    defaultLocale: 'pt-br',
+    routing: { prefixDefaultLocale: false },
+  },
   // Endereços do blog antigo que viraram posts novos.
   redirects: {
     '/diario-full-stack-3': '/blog/banco-de-dados-e-acid',

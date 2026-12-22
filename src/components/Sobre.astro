@@ -1,14 +1,21 @@
 ---
-import { Content as Bio } from '../content/sobre.md';
+import { Content as BioPt } from '../content/sobre.md';
+import { Content as BioEn } from '../content/sobre.en.md';
 import LinkVer from './LinkVer.astro';
 import { fichaTecnica, perfil } from '../data/perfil';
 import { getExperiencias, getProjetos, getStoryboard } from '../lib/conteudo';
+import { idiomaAtual } from '../i18n/idiomas';
+import { t } from '../i18n/textos';
 
-const storyboard = await getStoryboard();
-const experiencias = await getExperiencias();
+const idioma = idiomaAtual(Astro);
+const textos = t(idioma).sobre;
+const Bio = idioma === 'en' ? BioEn : BioPt;
+const ficha = fichaTecnica[idioma];
+const storyboard = await getStoryboard(idioma);
+const experiencias = await getExperiencias(idioma);
 const ultimoQuadro = storyboard.length - 1;
 // Os bastidores são o episódio logo depois dos trabalhos.
-const episodio = String((await getProjetos()).length + 1).padStart(2, '0');
+const episodio = String((await getProjetos(idioma)).length + 1).padStart(2, '0');
 
 const blocoCreditos = 'grid gap-x-12 gap-y-6 border-t-3 border-tinta pt-10 mt-18 md:grid-cols-12';
 const tituloCreditos = 'grot text-[clamp(2.5rem,10vw,3.25rem)] leading-[0.9] md:col-span-4';
@@ -22,18 +29,20 @@ const tituloCreditos = 'grot text-[clamp(2.5rem,10vw,3.25rem)] leading-[0.9] md:
   <div class="wrap">
     <div class="grid items-start gap-x-12 gap-y-4 md:grid-cols-12">
       <div class="md:col-span-5">
-        <p class="mono text-ferrugem">EP. {episodio} · Bastidores</p>
+        <p class="mono text-ferrugem">
+          EP. {episodio} · {textos.bastidores}
+        </p>
         <h2
           id="sobre-titulo"
           class="grot mt-1.5 text-[clamp(5.25rem,21vw,9.375rem)] leading-[0.8] md:mt-2.5 md:text-[clamp(5.25rem,10vw,9.375rem)]"
         >
-          Sobre
+          {textos.titulo}
         </h2>
       </div>
       <div class="md:col-span-7 [&_p]:mb-4.5 [&_p:first-child]:text-[1.375rem] [&_p:first-child]:leading-[1.3] md:[&_p:first-child]:text-[1.875rem] md:[&_p:first-child]:leading-[1.28]">
         <Bio />
         <LinkVer href={perfil.linkedin.url} rel="me">
-          Perfil completo no LinkedIn
+          {textos.linkedin}
         </LinkVer>
       </div>
     </div>
@@ -74,9 +83,9 @@ const tituloCreditos = 'grot text-[clamp(2.5rem,10vw,3.25rem)] leading-[0.9] md:
 
     <div class:list={[blocoCreditos, 'md:mt-27.5']}>
       <h3 class={tituloCreditos}>
-        Elenco
+        {textos.elenco[0]}
         <br />
-        completo
+        {textos.elenco[1]}
       </h3>
       <ol class="border-t-2 border-tinta md:col-span-8">
         {experiencias.map((experiencia) => (
@@ -103,12 +112,12 @@ const tituloCreditos = 'grot text-[clamp(2.5rem,10vw,3.25rem)] leading-[0.9] md:
 
     <div class:list={[blocoCreditos, 'md:mt-18']}>
       <h3 class={tituloCreditos}>
-        Ficha
+        {textos.ficha[0]}
         <br />
-        técnica
+        {textos.ficha[1]}
       </h3>
       <dl class="md:col-span-8">
-        {fichaTecnica.map(([funcao, nomes]) => (
+        {ficha.map(([funcao, nomes]) => (
           <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2.5 md:flex-nowrap">
             {/* Pontilhado de créditos entre a função e os nomes. */}
             <dt class="flex flex-1 items-baseline gap-3 font-mono text-[0.8125rem] font-semibold tracking-[0.08em] whitespace-nowrap uppercase after:min-w-6 after:flex-1 after:border-b-2 after:border-dotted after:border-tinta after:content-['']">

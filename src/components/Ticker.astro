@@ -1,5 +1,8 @@
 ---
-const frases = ['Fale comigo', 'Vamos conversar'];
+import { idiomaAtual } from '../i18n/idiomas';
+import { t } from '../i18n/textos';
+
+const frases = t(idiomaAtual(Astro)).ticker;
 // Repetido para o trilho cobrir telas largas e a volta ficar contínua.
 const trilho = Array.from({ length: 4 }, () => frases).flat();
 ---

@@ -3,17 +3,19 @@ import { Picture } from 'astro:assets';
 import { render } from 'astro:content';
 import LinkVer from './LinkVer.astro';
 import { cartelas } from '../lib/cartelas';
-import { rotuloCategoria, type Projeto } from '../lib/conteudo';
+import type { Projeto } from '../lib/conteudo';
+import { idiomaAtual } from '../i18n/idiomas';
+import { t } from '../i18n/textos';
 
 interface Props {
   projeto: Projeto;
 }
 
 const { projeto } = Astro.props;
-const { entrada, numero, cartela, letreiro, mancha } = projeto;
-const dados = entrada.data;
+const { dados, descricao, numero, cartela, letreiro, mancha } = projeto;
+const textos = t(idiomaAtual(Astro)).trabalhos;
 const estilo = cartelas[cartela]!;
-const { Content: Descricao } = await render(entrada);
+const { Content: Descricao } = await render(descricao);
 const idTitulo = `ep-${numero}`;
 
 const tamanhosTela = '(min-width: 72rem) 400px, (min-width: 48rem) 34vw, min(53vw, 220px)';
@@ -102,7 +104,7 @@ const posicaoAtras = [
         <div class={barra}>
           <span class="truncate">{dados.tela.endereco}</span>
           <b class="hidden flex-none bg-laranja px-1.5 py-px text-[0.625rem] tracking-[0.06em] uppercase md:inline">
-            No ar
+            {textos.noAr}
           </b>
         </div>
         <div class="relative min-h-0 flex-1 overflow-hidden bg-white">
@@ -134,7 +136,7 @@ const posicaoAtras = [
   <div class="md:col-span-5">
     <p class="mono flex flex-wrap gap-x-4 gap-y-2 text-cinza">
       <span class="text-ferrugem">EP. {numero}</span>
-      <span>{rotuloCategoria[dados.categoria]}</span>
+      <span>{textos.categoria[dados.categoria]}</span>
       <span>{dados.formato}</span>
     </p>
     <h3
@@ -156,7 +158,8 @@ const posicaoAtras = [
       </ol>
     )}
     <LinkVer href={dados.url}>
-      Ver no ar<span class="sr-only">: {dados.titulo}</span>
+      {textos.verNoAr}
+      <span class="sr-only">: {dados.titulo}</span>
     </LinkVer>
   </div>
 </article>

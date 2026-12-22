@@ -1,0 +1,58 @@
+<svg viewBox="0 0 720 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="anomalia-serializacao-title anomalia-serializacao-desc">
+        <title id="anomalia-serializacao-title">Serialization anomaly</title>
+        <desc id="anomalia-serializacao-desc">Ana and Bia count two people on call at the same time, each one leaves and commits, and nobody is left on call.</desc>
+        <defs>
+      <marker id="anomalia-serializacao-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#55504a"/></marker>
+          <marker id="anomalia-serializacao-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c2410c"/></marker>
+          <marker id="anomalia-serializacao-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#111111"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fbf8f2"/>
+        <text x="36" y="100" fill="#55504a" font-size="10" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">TIME</text>
+        <line x1="36" y1="112" x2="36" y2="526" stroke="#6b655d" stroke-width="1" marker-end="url(#anomalia-serializacao-arrow)"/>
+        <line x1="148" y1="76" x2="148" y2="528" stroke="#111111" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.28"/>
+        <line x1="360" y1="76" x2="360" y2="528" stroke="#111111" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.28"/>
+        <line x1="572" y1="76" x2="572" y2="528" stroke="#111111" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.28"/>
+        <line x1="148" y1="152" x2="358" y2="152" stroke="#55504a" stroke-width="1.2" marker-end="url(#anomalia-serializacao-arrow)"/>
+        <rect x="198" y="130" width="112" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="254" y="142" fill="#6b655d" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">COUNT ON CALL</text>
+        <line x1="360" y1="192" x2="150" y2="192" stroke="#55504a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#anomalia-serializacao-arrow)"/>
+        <rect x="220.5" y="170" width="67" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="254" y="182" fill="#6b655d" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">READS 2</text>
+        <line x1="572" y1="240" x2="362" y2="240" stroke="#55504a" stroke-width="1.2" marker-end="url(#anomalia-serializacao-arrow)"/>
+        <rect x="410" y="218" width="112" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="466" y="230" fill="#6b655d" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">COUNT ON CALL</text>
+        <line x1="360" y1="280" x2="570" y2="280" stroke="#55504a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#anomalia-serializacao-arrow)"/>
+        <rect x="432.5" y="258" width="67" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="466" y="270" fill="#6b655d" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">READS 2</text>
+        <line x1="148" y1="328" x2="358" y2="328" stroke="#55504a" stroke-width="1.2" marker-end="url(#anomalia-serializacao-arrow)"/>
+        <rect x="209.5" y="306" width="89" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="254" y="318" fill="#6b655d" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ANA LEAVES</text>
+        <line x1="572" y1="368" x2="362" y2="368" stroke="#55504a" stroke-width="1.2" marker-end="url(#anomalia-serializacao-arrow)"/>
+        <rect x="421.5" y="346" width="89" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="466" y="358" fill="#6b655d" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">BIA LEAVES</text>
+        <line x1="148" y1="408" x2="358" y2="408" stroke="#55504a" stroke-width="1.2" marker-end="url(#anomalia-serializacao-arrow)"/>
+        <rect x="224" y="386" width="60" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="254" y="398" fill="#6b655d" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">COMMIT</text>
+        <line x1="572" y1="448" x2="362" y2="448" stroke="#55504a" stroke-width="1.2" marker-end="url(#anomalia-serializacao-arrow)"/>
+        <rect x="436" y="426" width="60" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="466" y="438" fill="#6b655d" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">COMMIT</text>
+        <rect x="292" y="92" width="136" height="24" rx="4" fill="#fbf8f2"/>
+        <rect x="292" y="92" width="136" height="24" rx="4" fill="#111111" stroke="#55504a" stroke-width="1" fill-opacity="0.05"/>
+        <text x="360" y="108" fill="#111111" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle">on call: Ana, Bia</text>
+        <rect x="294" y="484" width="132" height="24" rx="4" fill="#fbf8f2"/>
+        <rect x="294" y="484" width="132" height="24" rx="4" fill="#ff6a13" stroke="#c2410c" stroke-width="1" fill-opacity="0.18"/>
+        <text x="360" y="500" fill="#111111" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle">on call: nobody</text>
+        <rect x="72" y="24" width="152" height="52" rx="6" fill="#fbf8f2"/>
+        <rect x="72" y="24" width="152" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+        <text x="148" y="48" fill="#111111" font-size="15" font-weight="600" style="font-family:var(--fonte-letreiro), system-ui, sans-serif" text-anchor="middle">Ana</text>
+        <text x="148" y="65" fill="#55504a" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle">T1</text>
+        <rect x="284" y="24" width="152" height="52" rx="6" fill="#fbf8f2"/>
+        <rect x="284" y="24" width="152" height="52" rx="6" fill="#111111" stroke="#55504a" stroke-width="1.2" fill-opacity="0.05"/>
+        <text x="360" y="48" fill="#111111" font-size="15" font-weight="600" style="font-family:var(--fonte-letreiro), system-ui, sans-serif" text-anchor="middle">Database</text>
+        <text x="360" y="65" fill="#55504a" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle">on_call</text>
+        <rect x="496" y="24" width="152" height="52" rx="6" fill="#fbf8f2"/>
+        <rect x="496" y="24" width="152" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+        <text x="572" y="48" fill="#111111" font-size="15" font-weight="600" style="font-family:var(--fonte-letreiro), system-ui, sans-serif" text-anchor="middle">Bia</text>
+        <text x="572" y="65" fill="#55504a" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle">T2</text>
+        <text x="360" y="568" fill="#111111" font-size="17" font-style="italic" style="font-family:var(--fonte-texto), Georgia, serif" text-anchor="middle">Each one followed the rule alone. Together, they broke it.</text>
+      </svg>
