@@ -23,4 +23,4 @@ telasAtras:
     alt: Landing do curso Sola Scriptura e Dom Profético
 ---
 
-O site de um escritor e jornalista que escreve sobre teologia. A home reúne livros, cursos, artigos e vídeos, e cada obra ganhou uma landing própria:
+Site de um escritor e jornalista que escreve sobre teologia. A página reúne livros, cursos, artigos e vídeos, e cada obra ganhou uma landing própria:

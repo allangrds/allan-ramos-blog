@@ -11,10 +11,10 @@ import Footer from '../components/Footer.astro';
 import { anosDeCarreira, getExperienciaAtual } from '../lib/conteudo';
 
 const atual = await getExperienciaAtual();
-const titulo = `Allan Ramos · ${atual?.cargo ?? 'Engenheiro de software'} fullstack`;
-const descricao = `Portfolio de Allan Ramos, engenheiro de software fullstack há mais de ${anosDeCarreira()} anos${
+const titulo = `Allan Ramos · ${atual?.cargo ?? 'Engenheiro de software'} full stack`;
+const descricao = `Full stack Engineer há mais de ${anosDeCarreira()} anos${
   atual ? `, hoje no ${atual.empresa}` : ''
-}. Landing pages, projetos pessoais e blogs feitos de ponta a ponta.`;
+}. Páginas de venda, aplicativos, apps e projetos pessoais feitos de ponta a ponta.`;
 ---
 
 <Base titulo={titulo} descricao={descricao}>

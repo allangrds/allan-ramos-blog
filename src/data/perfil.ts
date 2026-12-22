@@ -1,7 +1,7 @@
 /** Dados pessoais e de contato. Cargo e empresa atuais vêm de src/content/experiencias.yaml. */
 export const perfil = {
   nome: 'Allan Ramos',
-  email: 'allangabrielrds@gmail.com',
+  email: 'allangrds@gmail.com',
   github: { usuario: '@allangrds', url: 'https://github.com/allangrds' },
   linkedin: { usuario: 'in/allangabrielrds', url: 'https://www.linkedin.com/in/allangabrielrds/' },
   blog: { endereco: 'allanramos.com.br', url: 'https://www.allanramos.com.br/' },

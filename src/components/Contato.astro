@@ -9,7 +9,6 @@ const episodio = String((await getProjetos()).length + 2).padStart(2, '0');
 const canais = [
   { nome: 'GitHub', detalhe: perfil.github.usuario, href: perfil.github.url, rel: 'me' },
   { nome: 'LinkedIn', detalhe: perfil.linkedin.usuario, href: perfil.linkedin.url, rel: 'me' },
-  { nome: 'Blog', detalhe: perfil.blog.endereco, href: perfil.blog.url, rel: 'me' },
   { nome: 'E-mail', detalhe: perfil.email, href: `mailto:${perfil.email}` },
 ];
 ---

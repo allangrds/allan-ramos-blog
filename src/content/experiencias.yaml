@@ -5,20 +5,19 @@
 
 - id: mercado-livre
   empresa: Mercado Livre
-  cargo: Software Engineer
+  cargo: Full Stack Engineer
   detalhe: Digital Goods
   inicio: '2024-07'
 
 - id: z1
   empresa: Z1
-  cargo: Full Stack Software Engineer
+  cargo: Full Stack Engineer
   inicio: '2023-03'
   fim: '2024-03'
 
 - id: daisychain
   empresa: Daisychain
   cargo: Frontend Engineer
-  detalhe: Los Angeles, remoto
   inicio: '2022-10'
   fim: '2023-01'
 
@@ -48,7 +47,7 @@
 
 - id: pagarme
   empresa: Pagar.me
-  cargo: Full Stack Software Engineer
+  cargo: Full Stack Engineer
   inicio: '2017-12'
   fim: '2021-06'
 
