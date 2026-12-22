@@ -1,0 +1,42 @@
+---
+/** A lista numerada de referências, vinda do campo `referencias` do frontmatter. */
+interface Props {
+  referencias: { titulo: string; url: string; fonte?: string }[];
+}
+
+const { referencias } = Astro.props;
+const dominio = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+---
+
+{referencias.length > 0 && (
+  <section
+    class="mt-18 border-t-3 border-tinta pt-7 md:mt-22"
+    id="referencias"
+    aria-labelledby="referencias-titulo"
+  >
+    <h2 id="referencias-titulo" class="grot text-[clamp(2.25rem,9vw,2.75rem)] leading-[0.95]">
+      Referências
+    </h2>
+    <ol class="mt-4.5">
+      {referencias.map(({ titulo, url, fonte }, indice) => (
+        <li class="grid grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-3 border-b border-tinta/25 py-3.5">
+          <span class="font-mono text-[0.8125rem] font-semibold text-ferrugem" aria-hidden="true">
+            [{indice + 1}]
+          </span>
+          <span>
+            <a
+              class="border-b-2 border-tinta font-letreiro text-[1.125rem] leading-[1.3] font-bold no-underline hover:border-laranja md:text-[1.1875rem]"
+              href={url}
+            >
+              {titulo}
+            </a>
+            <span class="mt-1 block text-[0.9375rem] text-cinza">
+              {fonte && <>{fonte} · </>}
+              {dominio(url)}
+            </span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}

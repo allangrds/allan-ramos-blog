@@ -1,0 +1,113 @@
+---
+import { Picture } from 'astro:assets';
+import ceu from '../assets/pinturas/ceu.jpg';
+import Xadrez from './Xadrez.astro';
+import { perfil } from '../data/perfil';
+import { anosDeCarreira } from '../lib/conteudo';
+
+const menu = [
+  { rotulo: 'Trabalhos', href: '#trabalhos' },
+  { rotulo: 'Blog', href: '/blog' },
+  { rotulo: 'Sobre', href: '#sobre' },
+  { rotulo: 'Contato', href: '#contato' },
+  { rotulo: 'LinkedIn', href: perfil.linkedin.url, externo: true },
+];
+
+const botao =
+  'inline-flex min-h-13.5 items-center gap-3 border-3 border-tinta px-6 font-letreiro text-[1.125rem] font-bold no-underline transition-[translate,box-shadow] duration-250 ease-corte hover:-translate-0.75 md:min-h-14 md:text-[1.1875rem]';
+---
+
+<section
+  class="relative min-h-[max(40rem,100svh)] overflow-hidden bg-ceu pb-20 md:min-h-[max(46rem,min(58.75rem,100svh))]"
+  id="topo"
+  aria-labelledby="hero-titulo"
+>
+  <Picture
+    class="rola-aproxima absolute inset-0 size-full origin-[60%_100%] object-cover object-[74%_100%] md:object-[60%_100%]"
+    src={ceu}
+    formats={['avif', 'webp']}
+    widths={[480, 768, 1080, 1600]}
+    sizes="(orientation: portrait) 185vh, 100vw"
+    alt="Gravura de colinas do interior com estrada de terra vermelha, eucaliptos e nuvens grandes"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <!-- A TV ligando: um único momento de abertura. -->
+  <div
+    class="pointer-events-none absolute inset-0 z-30 animate-tv-liga bg-tinta motion-reduce:hidden"
+    aria-hidden="true"
+  ></div>
+
+  <nav class="wrap z-10 pt-3 md:pt-6" aria-label="Principal">
+    <ul class="flex flex-wrap justify-end gap-x-4 md:gap-x-10">
+      {menu.map(({ rotulo, href, externo }) => (
+        <li>
+          <a
+            class="inline-flex min-h-11 items-center border-b-3 border-transparent font-mono text-[0.6875rem] font-semibold tracking-[0.08em] uppercase no-underline transition-colors duration-200 ease-corte hover:border-laranja md:text-[0.8125rem]"
+            href={href}
+          >
+            {rotulo}
+            {externo && <span aria-hidden="true">&nbsp;↗</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="wrap z-5 pt-6 md:pt-18">
+    <p class="mono inline-flex items-center gap-2 bg-tinta px-2.5 py-1.5 text-papel">
+      <span class="size-2 animate-pisca rounded-full bg-laranja" aria-hidden="true"></span>Portfolio ·
+      Temporada 2026
+    </p>
+    <h1
+      id="hero-titulo"
+      class="grot mt-4.5 text-[clamp(5.5rem,26vw,14.5rem)] leading-[0.82] md:mt-6.5 md:text-[clamp(5.25rem,14.5vw,14.5rem)]"
+    >
+      <span class="block overflow-hidden pb-[0.04em]">
+        <span class="block animate-sobe">Allan</span>
+      </span>
+      <span class="block overflow-hidden pb-[0.04em]">
+        <span class="block animate-sobe-depois">Ramos</span>
+      </span>
+    </h1>
+    <!-- Legenda em tarja preta: legível sobre qualquer parte da pintura. -->
+    <p class="mt-5 max-w-88 text-[1.1875rem] leading-[1.65] italic md:mt-7.5 md:max-w-155 md:text-[1.5625rem] md:leading-[1.6]">
+      <span class="bg-tinta px-2.5 py-0.75 text-papel box-decoration-clone md:px-3">
+        Engenheiro de software fullstack há mais de {anosDeCarreira()} anos. Do banco de dados ao último
+        pixel, com o cuidado de quem cresceu vendo desenho animado.
+      </span>
+    </p>
+    <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-5 md:mt-9">
+      <a
+        class:list={[
+          botao,
+          'bg-tinta text-papel shadow-[5px_5px_0_var(--color-laranja)] hover:shadow-[8px_8px_0_var(--color-laranja)] active:translate-0.75 active:shadow-[2px_2px_0_var(--color-laranja)] md:shadow-[6px_6px_0_var(--color-laranja)]',
+        ]}
+        href="#trabalhos"
+      >
+        Ver os trabalhos
+        <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 4v15M6 13l6 6 6-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linecap="square"
+          ></path>
+        </svg>
+      </a>
+      <a
+        class:list={[
+          botao,
+          'bg-papel shadow-[5px_5px_0_var(--color-tinta)] md:shadow-[6px_6px_0_var(--color-tinta)]',
+        ]}
+        href="#contato"
+      >
+        ou me chama pra conversar
+      </a>
+    </div>
+  </div>
+
+  <Xadrez class="absolute inset-x-0 bottom-0 z-6" />
+</section>

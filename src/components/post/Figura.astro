@@ -1,0 +1,71 @@
+---
+/**
+ * Imagem com legenda. Aceita três formas:
+ *  - imagem local importada no .mdx:  <Figura src={foto} alt="…" legenda="…" />  (otimizada)
+ *  - imagem da web:                   <Figura src="https://…" alt="…" largura={1200} altura={800} />
+ *  - um diagrama SVG como componente: <Figura legenda="…"><Diagrama /></Figura>
+ * Diagramas mantêm a largura mínima legível e rolam de lado no celular.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src?: ImageMetadata | string;
+  alt?: string;
+  legenda?: string;
+  /** Crédito da imagem, mostrado depois da legenda. */
+  credito?: string;
+  /** Tamanho de uma imagem da web, para reservar o espaço e evitar saltos. */
+  largura?: number;
+  altura?: number;
+  /** Largura mínima do diagrama antes de rolar de lado, em px: a largura do viewBox. */
+  larguraMinima?: number;
+}
+
+const { src, alt = '', legenda, credito, largura, altura, larguraMinima = 720 } = Astro.props;
+const moldura =
+  'border-3 border-tinta bg-papel-claro shadow-[6px_6px_0_var(--color-tinta)] md:shadow-[8px_8px_0_var(--color-tinta)]';
+---
+
+<figure class="my-10 md:my-11">
+  {src === undefined ? (
+    <div
+      class:list={[moldura, 'overflow-x-auto']}
+      style={`--largura-minima:${larguraMinima}px`}
+      tabindex="0"
+      role="group"
+      aria-label={legenda ?? 'Diagrama'}
+    >
+      <div class="min-w-(--largura-minima) [&>svg]:block [&>svg]:h-auto [&>svg]:w-full">
+        <slot />
+      </div>
+    </div>
+  ) : typeof src === 'string' ? (
+    <img
+      class:list={[moldura, 'h-auto w-full']}
+      src={src}
+      alt={alt}
+      width={largura}
+      height={altura}
+      loading="lazy"
+      decoding="async"
+    />
+  ) : (
+    <Image
+      class:list={[moldura, 'h-auto w-full']}
+      src={src}
+      alt={alt}
+      widths={[480, 780, 1200, 1560]}
+      sizes="(min-width: 72rem) 780px, calc(100vw - 2rem)"
+      loading="lazy"
+      decoding="async"
+    />
+  )}
+  {(legenda || credito) && (
+    <figcaption class="mt-4 text-[1rem] leading-[1.45] text-cinza">
+      <span class="mono mr-2 text-ferrugem">Figura</span>
+      {legenda}
+      {credito && <span class="block text-[0.9375rem] italic">{credito}</span>}
+    </figcaption>
+  )}
+</figure>

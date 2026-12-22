@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import LinkVer from '../components/LinkVer.astro';
+import Xadrez from '../components/Xadrez.astro';
+---
+
+<Base titulo="Fora do ar · Allan Ramos" descricao="Esta página não existe." semIndice>
+  <main id="conteudo" class="papel grid min-h-[calc(100svh-26px)] place-items-center p-(--gutter)">
+    <div class="w-[min(100%,36rem)] -rotate-[1.5deg] border-3 border-tinta bg-laranja p-8 shadow-[12px_12px_0_var(--color-tinta)]">
+      <p class="mono">EP. 404</p>
+      <h1 class="grot mt-2 mb-4 text-[clamp(4.5rem,20vw,8rem)] leading-[0.82] text-papel [paint-order:stroke_fill] [text-shadow:6px_6px_0_var(--color-tinta)] [-webkit-text-stroke:3px_var(--color-tinta)]">
+        Fora
+        <br />
+        do ar
+      </h1>
+      <p class="mb-4 text-[1.25rem]">Esse episódio não existe ou saiu da grade.</p>
+      <LinkVer href="/">Voltar para o início</LinkVer>
+    </div>
+  </main>
+  <Xadrez />
+</Base>

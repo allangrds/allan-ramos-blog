@@ -1,0 +1,16 @@
+---
+/** A faixa quadriculada de bandeira de chegada. Anda com a rolagem, nunca sozinha. */
+interface Props {
+  class?: string;
+}
+
+const { class: classe } = Astro.props;
+---
+
+<div
+  class:list={[
+    'rola-xadrez h-5 border-y-3 border-tinta bg-[repeating-conic-gradient(var(--color-tinta)_0_25%,var(--color-papel)_0_50%)] bg-size-[20px_20px] md:h-7 md:bg-size-[28px_28px]',
+    classe,
+  ]}
+  aria-hidden="true"
+></div>

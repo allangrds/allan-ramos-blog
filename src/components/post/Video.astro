@@ -1,0 +1,53 @@
+---
+/**
+ * Vídeo do YouTube: <Video id="P80Js_qClUE" titulo="Nome do vídeo" />.
+ * A página carrega só a miniatura. O player (youtube-nocookie) entra quando a pessoa clica.
+ * Sem JavaScript, o clique abre o vídeo no YouTube.
+ */
+interface Props {
+  id: string;
+  titulo: string;
+  legenda?: string;
+}
+
+const { id, titulo, legenda } = Astro.props;
+const assistir = `https://www.youtube.com/watch?v=${id}`;
+---
+
+<figure class="my-10 md:my-11">
+  <div
+    class="relative aspect-video overflow-hidden border-3 border-tinta bg-noite shadow-[6px_6px_0_var(--color-tinta)] md:shadow-[8px_8px_0_var(--color-tinta)]"
+    data-video={id}
+    data-video-titulo={titulo}
+  >
+    <a
+      class="group absolute inset-0 flex items-center justify-center no-underline"
+      href={assistir}
+      data-video-play
+      aria-label={`Assistir ao vídeo “${titulo}”`}
+    >
+      <img
+        class="absolute inset-0 size-full object-cover opacity-85"
+        src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+        alt=""
+        width="480"
+        height="360"
+        loading="lazy"
+        decoding="async"
+      />
+      <span
+        class="relative flex size-18 items-center justify-center border-3 border-tinta bg-laranja shadow-[5px_5px_0_var(--color-tinta)] transition-[translate,box-shadow] duration-200 ease-corte group-hover:-translate-0.75 group-hover:shadow-[8px_8px_0_var(--color-tinta)] md:size-26"
+        aria-hidden="true"
+      >
+        <svg class="ml-1.5 size-8 md:size-10" viewBox="0 0 24 24">
+          <path d="M6 4l14 8-14 8z" fill="currentColor"></path>
+        </svg>
+      </span>
+      <span class="mono absolute top-3 left-3 bg-tinta px-2 py-1 text-papel">YouTube</span>
+    </a>
+  </div>
+  <figcaption class="mt-4 text-[1rem] leading-[1.45] text-cinza">
+    <span class="mono mr-2 text-ferrugem">Vídeo</span>
+    {legenda ?? titulo}
+  </figcaption>
+</figure>

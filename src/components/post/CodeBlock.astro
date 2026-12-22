@@ -1,0 +1,74 @@
+---
+/**
+ * Substitui o `<pre>` dos blocos de código no MDX: barra com a linguagem e o nome do arquivo
+ * (```sql title="reserva.sql"), números de linha e o botão "Copiar", que só aparece com JavaScript.
+ */
+interface Props {
+  'data-language'?: string;
+  'data-titulo'?: string;
+  class?: string;
+  style?: string;
+}
+
+const { 'data-language': lingua = 'texto', 'data-titulo': titulo, class: classe, style } = Astro.props;
+
+const nomes: Record<string, string> = {
+  sql: 'SQL',
+  go: 'Go',
+  ts: 'TS',
+  typescript: 'TS',
+  js: 'JS',
+  javascript: 'JS',
+  jsx: 'JSX',
+  tsx: 'TSX',
+  bash: 'Shell',
+  sh: 'Shell',
+  shell: 'Shell',
+  json: 'JSON',
+  yaml: 'YAML',
+  html: 'HTML',
+  css: 'CSS',
+  plaintext: 'Texto',
+  texto: 'Texto',
+};
+const rotulo = nomes[lingua] ?? lingua.toUpperCase();
+---
+
+<figure
+  class="my-9 border-3 border-tinta bg-tinta text-papel shadow-[6px_6px_0_var(--color-laranja)] md:my-10 md:shadow-[8px_8px_0_var(--color-laranja)]"
+  data-codigo
+>
+  <figcaption class="flex min-h-11 items-center justify-between gap-3 border-b-2 border-papel/20 pl-4">
+    <span class="mono flex min-w-0 items-center gap-3">
+      <span class="bg-laranja px-1.5 py-0.5 text-tinta">{rotulo}</span>
+      {titulo && <span class="truncate normal-case">{titulo}</span>}
+    </span>
+    <button
+      class="mono inline-flex min-h-11 flex-none cursor-pointer items-center gap-2 px-3.5 text-papel transition-colors duration-200 hover:text-laranja data-[copiado]:bg-laranja data-[copiado]:text-tinta"
+      type="button"
+      data-copiar
+      hidden
+    >
+      <svg class="size-4.5" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M8 8h12v12H8zM4 16V4h12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="square"
+        ></path>
+      </svg>
+      <span data-copiar-rotulo>Copiar</span>
+    </button>
+  </figcaption>
+  <pre
+    class:list={[
+      classe,
+      'm-0 overflow-x-auto py-4.5 font-mono text-[0.8125rem] leading-[1.75] [font-variant-ligatures:none] [tab-size:4] [counter-reset:linha] md:text-[0.9375rem] [&_.line]:pr-6 [&_.line]:[counter-increment:linha] [&_.line]:before:inline-block [&_.line]:before:w-11 [&_.line]:before:pr-4.5 [&_.line]:before:text-right [&_.line]:before:text-[#8a847c] [&_.line]:before:[content:counter(linha)]',
+    ]}
+    style={style}
+    tabindex="0"
+    data-language={lingua}
+  ><slot /></pre>
+  <span class="sr-only" aria-live="polite" data-copiar-aviso></span>
+</figure>

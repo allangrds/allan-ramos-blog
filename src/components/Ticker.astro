@@ -1,0 +1,26 @@
+---
+const frases = ['Fale comigo', 'Vamos conversar'];
+// Repetido para o trilho cobrir telas largas e a volta ficar contínua.
+const trilho = Array.from({ length: 4 }, () => frases).flat();
+---
+
+<div class="relative z-1 bg-laranja pt-5 pb-10" aria-hidden="true">
+  <svg
+    class="absolute inset-x-0 -top-15 h-15.5 w-full fill-laranja"
+    viewBox="0 0 1440 62"
+    preserveAspectRatio="none"
+  >
+    <path d="M0 62 V40 C 60 40 80 26 130 26 C 176 26 184 52 206 52 C 228 52 224 18 268 16 C 330 14 360 44 420 44 C 470 44 476 8 520 8 C 566 8 560 58 590 58 C 616 58 610 30 660 28 C 740 26 780 46 850 46 C 900 46 910 20 958 20 C 1000 20 1004 56 1030 56 C 1058 56 1052 24 1100 22 C 1170 20 1196 40 1250 40 C 1300 40 1310 12 1352 12 C 1400 12 1410 36 1440 36 V62 Z"></path>
+  </svg>
+  <div class="overflow-clip whitespace-nowrap">
+    <!-- O letreiro anda com a rolagem, não sozinho. -->
+    <div class="rola-anda inline-flex w-max gap-10">
+      {trilho.map((frase) => (
+        <>
+          <span class="grot text-[4.5rem] leading-none md:text-[7.5rem]">{frase}</span>
+          <i class="size-11.5 self-center border-3 border-tinta bg-[repeating-conic-gradient(var(--color-tinta)_0_25%,var(--color-laranja)_0_50%)] bg-size-[23px_23px]" />
+        </>
+      ))}
+    </div>
+  </div>
+</div>

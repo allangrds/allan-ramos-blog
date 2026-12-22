@@ -1,0 +1,65 @@
+# Experiências profissionais. Para adicionar uma nova, copie um bloco e ajuste.
+# - id: identificador único, sem espaços
+# - inicio / fim: AAAA-MM. Na experiência atual, não preencha o fim.
+# A ordem aqui não importa: o site ordena da mais recente para a mais antiga.
+
+- id: mercado-livre
+  empresa: Mercado Livre
+  cargo: Software Engineer
+  detalhe: Digital Goods
+  inicio: '2024-07'
+
+- id: z1
+  empresa: Z1
+  cargo: Full Stack Software Engineer
+  inicio: '2023-03'
+  fim: '2024-03'
+
+- id: daisychain
+  empresa: Daisychain
+  cargo: Frontend Engineer
+  detalhe: Los Angeles, remoto
+  inicio: '2022-10'
+  fim: '2023-01'
+
+- id: rain
+  empresa: Rain
+  cargo: Frontend Engineer
+  inicio: '2022-03'
+  fim: '2022-08'
+
+- id: caju
+  empresa: Caju
+  cargo: Frontend Engineer
+  inicio: '2021-06'
+  fim: '2022-03'
+
+- id: digital-house
+  empresa: Digital House
+  cargo: Professor de Laravel e React
+  inicio: '2018-10'
+  fim: '2020-01'
+
+- id: cognitivo
+  empresa: Cognitivo.ai
+  cargo: Frontend Engineer
+  inicio: '2018-04'
+  fim: '2024-01'
+
+- id: pagarme
+  empresa: Pagar.me
+  cargo: Full Stack Software Engineer
+  inicio: '2017-12'
+  fim: '2021-06'
+
+- id: cargobr
+  empresa: CARGOBR
+  cargo: Frontend Engineer
+  inicio: '2015-09'
+  fim: '2017-11'
+
+- id: eximia
+  empresa: Exímia Informática
+  cargo: Suporte e sistemas em PHP/Laravel
+  inicio: '2014-09'
+  fim: '2015-09'

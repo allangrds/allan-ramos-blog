@@ -1,0 +1,14 @@
+---
+/** Substitui a `<table>` do Markdown: borda do site e rolagem lateral no celular. */
+---
+
+<div
+  class="my-9 overflow-x-auto border-3 border-tinta bg-papel-claro shadow-[6px_6px_0_var(--color-tinta)] md:my-10 md:shadow-[8px_8px_0_var(--color-tinta)]"
+  tabindex="0"
+  role="region"
+  aria-label="Tabela"
+>
+  <table class="w-full min-w-[38rem] border-collapse text-left text-[0.9375rem] leading-[1.35] md:text-[1rem] [&_td]:border-t [&_td]:border-tinta/20 [&_td]:px-4 [&_td]:py-3 [&_td:first-child]:font-letreiro [&_td:first-child]:font-bold [&_th]:bg-tinta [&_th]:px-4 [&_th]:py-3 [&_th]:align-bottom [&_th]:font-mono [&_th]:text-[0.75rem] [&_th]:font-semibold [&_th]:tracking-[0.06em] [&_th]:text-papel [&_th]:uppercase">
+    <slot />
+  </table>
+</div>

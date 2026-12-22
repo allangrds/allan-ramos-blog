@@ -1,0 +1,30 @@
+---
+/** Link de ação com sublinhado grosso e a seta que sobe no hover. */
+interface Props {
+  href: string;
+  rel?: string;
+}
+
+const { href, rel } = Astro.props;
+---
+
+<a
+  class="group/ver inline-flex min-h-11 items-center gap-2.5 border-b-3 border-tinta font-letreiro text-[1.125rem] font-bold no-underline hover:border-laranja md:text-[1.25rem]"
+  href={href}
+  rel={rel}
+>
+  <slot />
+  <svg
+    class="size-4.5 transition-transform duration-250 ease-corte group-hover/ver:translate-x-0.75 group-hover/ver:-translate-y-0.75"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <path
+      d="M7 17L17 7M9 7h8v8"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.6"
+      stroke-linecap="square"
+    ></path>
+  </svg>
+</a>
