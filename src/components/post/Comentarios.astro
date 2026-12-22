@@ -1,0 +1,45 @@
+---
+/**
+ * Comentários pelo Disqus. O script do Disqus só carrega quando a seção chega perto da tela
+ * (src/scripts/post.ts). O identificador segue o do blog antigo quando o post tem `disqusId`.
+ */
+interface Props {
+  url: string;
+  identificador: string;
+  titulo: string;
+}
+
+const { url, identificador, titulo } = Astro.props;
+const SHORTNAME = 'allan-ramos-blog';
+---
+
+<section
+  class="mt-18 border-t-3 border-tinta pt-7 md:mt-22"
+  id="comentarios"
+  aria-labelledby="comentarios-titulo"
+>
+  <div class="flex flex-wrap items-baseline justify-between gap-3">
+    <h2 id="comentarios-titulo" class="grot text-[clamp(2.25rem,9vw,2.75rem)] leading-[0.95]">
+      Comentários
+    </h2>
+    <p class="mono text-cinza">via Disqus</p>
+  </div>
+  <div class="mt-6 min-h-60 border-3 border-tinta bg-papel-claro p-4 shadow-[6px_6px_0_var(--color-tinta)] md:p-6 md:shadow-[8px_8px_0_var(--color-tinta)]">
+    <div
+      id="disqus_thread"
+      data-disqus={SHORTNAME}
+      data-disqus-url={url}
+      data-disqus-id={identificador}
+      data-disqus-titulo={titulo}
+    >
+      <p class="py-10 text-center text-[1.0625rem] text-cinza italic" data-disqus-aviso>
+        Os comentários carregam quando você chega aqui.
+      </p>
+    </div>
+    <noscript>
+      <p class="py-10 text-center text-[1.0625rem] text-cinza italic">
+        Os comentários usam o Disqus, que precisa de JavaScript. Ative o JavaScript para ler e comentar.
+      </p>
+    </noscript>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import Xadrez from './Xadrez.astro';
+import { perfil } from '../data/perfil';
+
+const ano = new Date().getFullYear();
+---
+
+<footer>
+  <Xadrez />
+  <div class="bg-tinta py-4.5 text-papel">
+    <div class="wrap flex flex-wrap justify-between gap-3">
+      <p class="mono">
+        © {ano} {perfil.nome}
+      </p>
+      <p class="mono">Fim da temporada · Até o próximo episódio</p>
+    </div>
+  </div>
+</footer>

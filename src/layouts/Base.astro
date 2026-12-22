@@ -1,0 +1,60 @@
+---
+import { Font, getImage } from 'astro:assets';
+import Seo from '../components/Seo.astro';
+import type { Artigo } from '../lib/posts';
+import type { ImageMetadata } from 'astro';
+import textura from '../assets/pinturas/textura.jpg';
+import '../styles/global.css';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  semIndice?: boolean;
+  tipo?: 'profile' | 'website' | 'article';
+  imagem?: ImageMetadata;
+  imagemAlt?: string;
+  artigo?: Artigo;
+}
+
+const { titulo, descricao, semIndice, tipo, imagem, imagemAlt, artigo } = Astro.props;
+
+const papel = await getImage({ src: textura, width: 700, format: 'webp', quality: 70 });
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111111" />
+    <meta name="color-scheme" content="light" />
+    <meta name="author" content="Allan Ramos" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <Font cssVariable="--fonte-letreiro" preload={[{ weight: 800 }]} />
+    <Font cssVariable="--fonte-texto" preload={[{ style: 'italic' }]} />
+    <Font cssVariable="--fonte-mono" />
+
+    <style is:inline set:html={`:root{--textura:url(${papel.src})}`}></style>
+
+    <Seo
+      titulo={titulo}
+      descricao={descricao}
+      semIndice={semIndice}
+      tipo={tipo}
+      imagem={imagem}
+      imagemAlt={imagemAlt}
+      artigo={artigo}
+    />
+  </head>
+  <body>
+    <a
+      class="absolute top-3 left-3 z-100 -translate-y-[200%] bg-tinta px-4 py-3 font-letreiro font-bold text-papel no-underline focus-visible:translate-y-0"
+      href="#conteudo"
+    >
+      Pular para o conteúdo
+    </a>
+    <slot />
+  </body>
+</html>

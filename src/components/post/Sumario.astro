@@ -1,0 +1,60 @@
+---
+/**
+ * O sumário do post, a partir dos títulos `##` e `###` do .mdx, mais Referências e Comentários.
+ * Só aparece a partir do desktop (`lg`), na coluna lateral; no celular e no tablet, o post vai direto ao texto. Com JavaScript, o item da seção visível fica marcado.
+ */
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  titulos: MarkdownHeading[];
+  temReferencias: boolean;
+}
+
+const { titulos, temReferencias } = Astro.props;
+
+let secao = 0;
+const itens = titulos
+  .filter(({ depth }) => depth === 2 || depth === 3)
+  .map(({ depth, slug, text }) => ({
+    slug,
+    texto: text,
+    sub: depth === 3,
+    numero: depth === 2 ? String(++secao).padStart(2, '0') : '',
+  }));
+
+const extras = [
+  ...(temReferencias ? [{ slug: 'referencias', texto: 'Referências', numero: '[ ]' }] : []),
+  { slug: 'comentarios', texto: 'Comentários', numero: '··' },
+];
+
+const link =
+  'grid min-h-11 grid-cols-[1.875rem_minmax(0,1fr)] items-baseline gap-2 border-t border-tinta/20 py-2 leading-[1.3] no-underline hover:text-ferrugem aria-[current=true]:font-semibold [&>span]:font-mono [&>span]:text-[0.75rem] [&>span]:font-semibold [&>span]:text-ferrugem aria-[current=true]:[&>span]:bg-tinta aria-[current=true]:[&>span]:text-center aria-[current=true]:[&>span]:text-laranja';
+---
+
+<nav
+  class="hidden border-3 border-tinta bg-papel-claro px-5 pt-5 pb-3 shadow-[6px_6px_0_var(--color-tinta)] lg:block"
+  aria-labelledby="sumario-titulo"
+  data-sumario
+>
+  <h2 id="sumario-titulo" class="mono mb-2.5">
+    Neste post
+  </h2>
+  <ol class="text-[1rem] md:text-[1.0625rem] [&>li:first-child>a]:border-t-0">
+    {itens.map(({ slug, texto, sub, numero }) => (
+      <li>
+        <a class:list={[link, sub && 'pl-7.5 text-[0.9375rem] text-marrom']} href={`#${slug}`}>
+          <span aria-hidden="true">{numero}</span>
+          {texto}
+        </a>
+      </li>
+    ))}
+    {extras.map(({ slug, texto, numero }) => (
+      <li>
+        <a class={link} href={`#${slug}`}>
+          <span aria-hidden="true">{numero}</span>
+          {texto}
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Trabalhos from '../components/Trabalhos.astro';
+import Respiro from '../components/Respiro.astro';
+import Sobre from '../components/Sobre.astro';
+import UltimosPosts from '../components/UltimosPosts.astro';
+import Ticker from '../components/Ticker.astro';
+import Contato from '../components/Contato.astro';
+import Footer from '../components/Footer.astro';
+import { anosDeCarreira, getExperienciaAtual } from '../lib/conteudo';
+
+const atual = await getExperienciaAtual();
+const titulo = `Allan Ramos · ${atual?.cargo ?? 'Engenheiro de software'} fullstack`;
+const descricao = `Portfolio de Allan Ramos, engenheiro de software fullstack há mais de ${anosDeCarreira()} anos${
+  atual ? `, hoje no ${atual.empresa}` : ''
+}. Landing pages, projetos pessoais e blogs feitos de ponta a ponta.`;
+---
+
+<Base titulo={titulo} descricao={descricao}>
+  <main id="conteudo" tabindex="-1">
+    <Hero />
+    <Trabalhos />
+    <Respiro />
+    <UltimosPosts />
+    <Sobre />
+    <Ticker />
+    <Contato />
+  </main>
+  <Footer />
+</Base>

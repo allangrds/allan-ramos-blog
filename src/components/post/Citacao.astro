@@ -1,0 +1,32 @@
+---
+/**
+ * A citação em destaque. Substitui o `>` do Markdown e também pode ser usada como componente
+ * para dar crédito: <Citacao fonte="Documentação do PostgreSQL" href="https://…">…</Citacao>.
+ */
+interface Props {
+  fonte?: string;
+  href?: string;
+}
+
+const { fonte, href } = Astro.props;
+---
+
+<figure class="relative my-11 md:my-12">
+  <blockquote
+    class="relative border-3 border-tinta bg-laranja px-6 pt-9 pb-7 text-[1.375rem] leading-[1.35] italic shadow-[6px_6px_0_var(--color-tinta)] before:absolute before:-top-10 before:left-4 before:font-letreiro before:text-[7.5rem] before:leading-none before:font-extrabold before:not-italic before:text-tinta before:content-['“'] md:px-9 md:pt-10 md:text-[1.75rem] md:shadow-[8px_8px_0_var(--color-tinta)] [&_p+p]:mt-4"
+    cite={href}
+  >
+    <slot />
+  </blockquote>
+  {fonte && (
+    <figcaption class="mono mt-4">
+      {href ? (
+        <a class="underline decoration-laranja decoration-2 underline-offset-4" href={href}>
+          {fonte}
+        </a>
+      ) : (
+        fonte
+      )}
+    </figcaption>
+  )}
+</figure>

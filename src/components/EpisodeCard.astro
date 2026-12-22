@@ -1,0 +1,162 @@
+---
+import { Picture } from 'astro:assets';
+import { render } from 'astro:content';
+import LinkVer from './LinkVer.astro';
+import { cartelas } from '../lib/cartelas';
+import { rotuloCategoria, type Projeto } from '../lib/conteudo';
+
+interface Props {
+  projeto: Projeto;
+}
+
+const { projeto } = Astro.props;
+const { entrada, numero, cartela, letreiro, mancha } = projeto;
+const dados = entrada.data;
+const estilo = cartelas[cartela]!;
+const { Content: Descricao } = await render(entrada);
+const idTitulo = `ep-${numero}`;
+
+const tamanhosTela = '(min-width: 72rem) 400px, (min-width: 48rem) 34vw, min(53vw, 220px)';
+
+/* As telas de navegador que mostram o print. */
+const tela =
+  'flex aspect-[16/10] flex-col border-3 border-tinta bg-white [&_img]:absolute [&_img]:inset-0 [&_img]:size-full [&_img]:object-cover [&_img]:object-[50%_0%] [&_img]:transition-[object-position] [&_img]:duration-4000 [&_img]:ease-[cubic-bezier(0.45,0,0.55,1)] group-hover:[&_img]:object-[50%_100%]';
+const barra =
+  'flex items-center justify-between gap-2 overflow-hidden border-b-2 border-tinta bg-white px-1.75 py-1 font-mono text-[0.5rem] font-semibold whitespace-nowrap md:border-b-3 md:px-2.5 md:py-1.75 md:text-[0.6875rem]';
+const posicaoAtras = [
+  'md:top-[9%] md:left-[5%] md:w-[36%] md:-rotate-7',
+  'md:top-[5%] md:left-[27%] md:w-[34%] md:-rotate-2',
+];
+---
+
+<!--
+  No celular, o episódio é um cartão do trilho lateral. No desktop, com :has(), todos ficam
+  na mesma célula do palco e só o escolhido no guia aparece (ver Trabalhos.astro).
+-->
+<article
+  class="ep group grid w-[min(85vw,22rem)] flex-none snap-start gap-6 md:w-auto md:grid-cols-12 md:items-center md:gap-x-12 md:gap-y-6 md:com-has:invisible md:com-has:col-start-1 md:com-has:row-start-1"
+  data-ep={numero}
+  aria-labelledby={idTitulo}
+>
+  <div class="relative isolate md:col-span-7">
+    <!-- A mancha que espirra no hover. -->
+    <svg
+      class:list={[
+        'absolute top-[-12%] left-[-6%] -z-1 h-[124%] w-[112%] scale-0 -rotate-20 overflow-visible transition-[scale,rotate] duration-550 ease-boing group-hover:scale-100 group-hover:rotate-0',
+        mancha === 'tinta' ? 'fill-tinta' : 'fill-laranja',
+      ]}
+      viewBox="0 0 200 200"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <path d="M100 14 C122 14 128 38 148 32 C172 26 190 50 178 74 C168 94 194 102 188 124 C182 148 156 148 148 166 C140 184 150 198 134 198 C118 198 124 176 108 172 C92 168 82 192 62 186 C42 180 52 158 38 150 C20 140 4 126 12 104 C18 86 38 88 36 70 C34 50 18 36 36 24 C54 12 70 32 82 22 C90 16 90 14 100 14 Z"></path>
+    </svg>
+
+    <div
+      class:list={[
+        'rola-cartela relative aspect-[16/11] overflow-hidden border-3 border-tinta shadow-[8px_8px_0_var(--color-tinta)] transition-[translate,rotate,box-shadow] duration-350 ease-corte group-hover:-translate-1 group-hover:-rotate-[0.8deg] group-hover:shadow-[16px_16px_0_var(--color-tinta)] md:aspect-[16/10] md:shadow-[12px_12px_0_var(--color-tinta)]',
+        estilo.fundo,
+      ]}
+    >
+      <div class:list={['pointer-events-none absolute', estilo.textura]}></div>
+      <div class:list={['pointer-events-none absolute', estilo.forma]}></div>
+      <span
+        class="mono absolute top-2.5 left-3 z-4 bg-tinta px-2 py-1 text-papel md:top-4.5 md:left-5 md:px-2.5 md:py-1.5"
+        aria-hidden="true"
+      >
+        EP. {numero}
+      </span>
+
+      {dados.telasAtras?.map((atras, indice) => (
+        <div
+          class:list={[
+            tela,
+            'absolute z-1 hidden md:flex md:shadow-[6px_6px_0_var(--color-tinta)]',
+            posicaoAtras[indice],
+          ]}
+        >
+          <div class={barra}>
+            <span class="truncate">{atras.endereco}</span>
+          </div>
+          <div class="relative min-h-0 flex-1 overflow-hidden bg-white">
+            <Picture
+              src={atras.imagem}
+              formats={['avif', 'webp']}
+              fallbackFormat="jpg"
+              widths={[240, 480]}
+              sizes="(min-width: 72rem) 260px, 26vw"
+              alt={atras.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      ))}
+
+      <div
+        class:list={[
+          tela,
+          'absolute top-[16%] right-[5%] z-2 w-[62%] rotate-2 shadow-[5px_5px_0_var(--color-tinta)] md:top-[12%] md:right-[6%] md:w-[56%] md:shadow-[8px_8px_0_var(--color-tinta)]',
+        ]}
+      >
+        <div class={barra}>
+          <span class="truncate">{dados.tela.endereco}</span>
+          <b class="hidden flex-none bg-laranja px-1.5 py-px text-[0.625rem] tracking-[0.06em] uppercase md:inline">
+            No ar
+          </b>
+        </div>
+        <div class="relative min-h-0 flex-1 overflow-hidden bg-white">
+          <Picture
+            src={dados.tela.imagem}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpg"
+            widths={[320, 480, 800]}
+            sizes={tamanhosTela}
+            alt={dados.tela.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <p
+        class:list={[
+          'grot absolute left-[4%] z-3 max-w-[70%] origin-[0_100%] -rotate-3 leading-[0.84] [paint-order:stroke_fill] [-webkit-text-stroke:2.5px_var(--color-tinta)] md:left-[5%] md:[-webkit-text-stroke-width:3px]',
+          estilo.letreiro,
+        ]}
+        aria-hidden="true"
+      >
+        {letreiro.map((linha, i) => (i === 0 ? linha : [<br />, linha]))}
+      </p>
+    </div>
+  </div>
+
+  <div class="md:col-span-5">
+    <p class="mono flex flex-wrap gap-x-4 gap-y-2 text-cinza">
+      <span class="text-ferrugem">EP. {numero}</span>
+      <span>{rotuloCategoria[dados.categoria]}</span>
+      <span>{dados.formato}</span>
+    </p>
+    <h3
+      id={idTitulo}
+      class="grot my-2 text-[2.625rem] leading-[0.9] wrap-anywhere md:mt-3 md:mb-3.5 md:text-[clamp(2.75rem,4vw,3.5rem)]"
+    >
+      {dados.titulo}
+    </h3>
+    <div class="[&_p]:mb-3.5 md:[&_p]:mb-5">
+      <Descricao />
+    </div>
+    {dados.landings && (
+      <ol class="mb-6 border-t-2 border-tinta [counter-reset:landing]">
+        {dados.landings.map((landing) => (
+          <li class="flex gap-3.5 border-b border-tinta/25 py-2.25 text-[1rem] [counter-increment:landing] before:w-7 before:flex-none before:pt-0.75 before:font-mono before:text-[0.8125rem] before:font-semibold before:text-ferrugem before:content-[counter(landing,decimal-leading-zero)] md:text-[1.0625rem]">
+            {landing}
+          </li>
+        ))}
+      </ol>
+    )}
+    <LinkVer href={dados.url}>
+      Ver no ar<span class="sr-only">: {dados.titulo}</span>
+    </LinkVer>
+  </div>
+</article>

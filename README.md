@@ -1,81 +1,201 @@
-# Laxus
+# Allan Ramos · portfolio
 
-Gatsby starter for creating a blog
+Portfolio em [Astro](https://astro.build), publicado em https://portfolio.allanramos.com.br.
+Site estático, mobile first, sem JavaScript no navegador.
 
-## 🚀 Installing and running the project
+## Rodando
 
-1.  **Dependencies install**
+Precisa do Node 26, a LTS atual. O projeto fixa o 26.15.1 no Volta (`package.json`) e o 26 no `.nvmrc`.
 
-```shell
-  npm install
+```sh
+nvm use            # ou deixe o Volta escolher sozinho
+npm install
+npm run dev        # http://localhost:4321
 ```
 
-2.  **Change `gatsby-config.js` to config header and blog info**
+| Script            | O que faz                         |
+| ----------------- | --------------------------------- |
+| `npm run dev`     | Servidor de desenvolvimento       |
+| `npm run build`   | Gera o site em `dist/`            |
+| `npm run preview` | Serve o `dist/` localmente        |
+| `npm run check`   | Checagem de tipos (`astro check`) |
+| `npm run lint`    | Tipos + formatação                |
+| `npm run format`  | Formata tudo com Prettier         |
 
-    2.1  Open `gatsby-config.js`
+## Atualizando o conteúdo
 
-    2.2  Change `siteMetadata` for your blog informations like blog name, author, description and url
+Tudo que muda com o tempo fica em `src/content/`. Não precisa mexer em componente.
 
-3.  **Start project on development mode**
+### Novo projeto
 
-```shell
-  npm start
-```
+1. Salve o print da página inteira em `src/content/projetos/prints/` (PNG ou JPG, de preferência com 1400 px de largura ou mais).
+2. Crie `src/content/projetos/nome-do-projeto.md`:
 
-4.  **Access your page**
-
-```
-  http://localhost:8000/
-```
-
-## 📝 Creating a post
-
-1.  **How to create a post**
-
-- The post file should be at `/posts`
-- The name format should be `year-month-day-post-name.md`
-
-2.  **Insert the basic post informations**
-
-- Inside the file, create a information structure like this:
-
-```markdown
-
+```md
 ---
-title: <post_title>
-subtitle: <optional_subtitle>
-description: <post_description>
-date: <year-month-day hour:minute:second>
-author: <author_name>
-category: <front-end|back-end|what_ever>
-category: ['js', 'react', 'gatsby', 'redux']
-series: 'cool-series-max-width'
+ordem: 7 # posição na lista; o número do episódio vem daqui
+titulo: Nome do Projeto
+categoria: projeto # cliente | projeto | caderno
+formato: Aplicativo web
+url: https://exemplo.com.br/
+tela:
+  endereco: exemplo.com.br
+  imagem: ./prints/exemplo.png
+  alt: Página inicial do Exemplo
+# opcionais:
+# letreiro: [Nome do, Projeto]   # linhas do título na cartela (padrão: palavras do título)
+# cartela: 3                     # estilo de 1 a 6 (padrão: alterna pela ordem)
+# landings: [Página A, Página B] # lista numerada abaixo do texto
+# telasAtras:                    # até 2 prints extras atrás do principal, no desktop
+#   - endereco: /pagina-a
+#     imagem: ./prints/pagina-a.png
+#     alt: Landing da página A
 ---
+
+Descrição do projeto em Markdown.
 ```
 
-3.  **Write your post**
+A contagem de episódios, os totais por categoria e os números de "Bastidores" e "Final de temporada" se ajustam sozinhos. O projeto ganha uma aba no guia de episódios e um cartão no trilho do celular, e a página não fica mais comprida.
 
-- Let's write!
+### Nova experiência
 
-### Inserting images inside the post
+Adicione um bloco em `src/content/experiencias.yaml`. A ordem no arquivo não importa: o site ordena da mais recente para a mais antiga.
 
-1.  **Where to put the images**
-
-- Put the images in the following folder  `/static/assets/uploads`;
-- The file name shoud be `file_name.extension`
-
-2.  **How to import**
-
-```markdown
-  ![Gatsby Logo](/assets/uploads/light.jpeg)
+```yaml
+- id: empresa-nova
+  empresa: Empresa Nova
+  cargo: Software Engineer
+  detalhe: Time de pagamentos # opcional
+  inicio: '2026-01'
+  # fim: '2026-12'  ← deixe sem "fim" se for o emprego atual
 ```
 
-## 📝 Schedule a post
+A experiência sem `fim` vira o cargo atual no SEO (JSON-LD e título da página).
+Lembre de mover o `fim` para a experiência anterior.
 
-1.  **In the description of the PR, put the date that the post should be merged following the example below:**
+### Novo post
+
+Crie uma pasta em `src/content/posts/` com o slug do post. A URL vira `/blog/<slug>`. Dentro dela ficam o `index.mdx` e as imagens em `imagens/`:
+
+````mdx
+---
+titulo: Banco de Dados e ACID
+subtitulo: Uma linha que aparece embaixo do título
+descricao: Até 180 caracteres, para buscadores e compartilhamento.
+data: 2022-09-06
+atualizado: 2026-12-22 # opcional
+tags: [Banco de dados, Back-end]
+capa: ./imagens/capa.jpg # opcional, vira a imagem de compartilhamento
+capaAlt: Descrição da capa
+rascunho: true # opcional: só aparece no `npm run dev`
+disqusId: https://allanramos.com.br/post-antigo/ # opcional, mantém os comentários do blog antigo
+referencias:
+  - titulo: Transaction Isolation
+    url: https://www.postgresql.org/docs/current/transaction-iso.html
+    fonte: Documentação do PostgreSQL # opcional
+---
+
+import Diagrama from './imagens/diagrama.svg';
+import foto from './imagens/foto.jpg';
+
+## Um título de seção
+
+Os `##` e `###` viram o sumário da lateral. Texto, **negrito**, `código`, [links](https://astro.build), listas e tabelas em Markdown.
+
+```sql title="reserva.sql"
+BEGIN;
+COMMIT;
+```
+
+> Uma citação simples.
+
+<Citacao fonte="Quem disse" href="https://…">
+  Uma citação com crédito.
+</Citacao>
+
+<Video id="P80Js_qClUE" titulo="Título do vídeo" />
+
+<Figura src={foto} alt="…" legenda="Imagem local, otimizada no build" />
+<Figura src="https://…/imagem.png" alt="…" largura={1200} altura={800} legenda="Imagem da web" />
+<Figura legenda="Diagrama em SVG">
+  <Diagrama />
+</Figura>
+
+![Também funciona](./imagens/foto.jpg)
+````
+
+- `<Video>`, `<Figura>` e `<Citacao>` não precisam de import.
+- O bloco de código mostra a linguagem, o `title` e o botão "Copiar".
+- As datas, o tempo de leitura, o sumário e o post anterior saem do próprio arquivo.
+- A home mostra os 3 posts mais recentes. `/blog` mostra o mais recente em destaque e o resto agrupado por ano.
+- Diagramas: veja a regra no `AGENTS.md`.
+
+### Outras partes
+
+| O quê                                | Onde                          |
+| ------------------------------------ | ----------------------------- |
+| Texto do "Sobre"                     | `src/content/sobre.md`        |
+| Quadros do storyboard                | `src/content/storyboard.yaml` |
+| Ficha técnica, e-mail, redes sociais | `src/data/perfil.ts`          |
+| Pinturas (hero, campo, noite, papel) | `src/assets/pinturas/`        |
+
+O esquema de cada coleção está em `src/content.config.ts`. Se faltar um campo ou uma data estiver no formato errado, o build avisa.
+
+## Decisões
+
+- **Estilo:** [Tailwind CSS v4](https://tailwindcss.com), com os tokens no `@theme` de `src/styles/global.css` e a paleta padrão desligada. O Prettier ordena as classes (`prettier-plugin-tailwindcss`).
+- **Trabalhos sem rolagem infinita:**
+  - No desktop, um guia de episódios (abas, setas e contador) troca o episódio num palco de altura fixa.
+  - Funciona sem JavaScript: cada aba é um radio, então as setas do teclado trocam o episódio e o leitor de tela anuncia "3 de 6". Uma regra CSS por episódio, gerada dos dados em `Trabalhos.astro`, mostra o episódio escolhido.
+  - No celular, os episódios ficam num trilho lateral com snap.
+  - Em navegadores sem `:has()`, os episódios aparecem empilhados.
+- **Performance:**
+  - CSS inline, com zero requisições bloqueantes.
+  - Imagens em AVIF/WebP com `srcset`; só a pintura do hero carrega com prioridade.
+  - Fontes auto-hospedadas pela [Fonts API](https://docs.astro.build/en/guides/fonts/) do Astro, com fallback de métricas ajustadas (CLS 0) e preload só das duas usadas no topo.
+  - A Bricolage Grotesque foi recortada em duas instâncias estáticas (ver `src/assets/fontes/LEIAME.md`).
+- **Acessibilidade:**
+  - Um único `h1` e cada seção com `aria-labelledby`.
+  - Link "Pular para o conteúdo", foco visível em tudo e alvos de toque de 44 px ou mais.
+  - Nada se mexe sozinho por mais de 5 segundos: o xadrez e o letreiro laranja andam com a rolagem.
+  - `prefers-reduced-motion` desliga toda a animação.
+- **SEO:**
+  - Título e descrição gerados dos dados, `canonical`, Open Graph e Twitter card.
+  - Imagem de compartilhamento gerada no build, JSON-LD `Person`, `sitemap-index.xml` e `robots.txt`.
+- **Posts:**
+  - Em MDX, com tema de código próprio (`src/lib/codigo.ts`) nas cores do site.
+  - O único JavaScript do site está na página de post (`src/scripts/post.ts`). Sem ele, a página funciona: o sumário são âncoras, o compartilhar abre um `popover` nativo, o vídeo vira link para o YouTube e os botões de copiar ficam escondidos.
+  - O vídeo só carrega o player (`youtube-nocookie.com`) no clique.
+  - Comentários pelo Disqus (`allan-ramos-blog`), carregados só quando a seção chega perto da tela.
+  - O endereço antigo `/diario-full-stack-3` redireciona para o post novo.
+  - JSON-LD `BlogPosting` e `og:type=article` nos posts.
+- **Motion:** as animações de entrada usam `animation-timeline: view()` dentro de `@supports`. Em navegadores sem suporte, o conteúdo aparece direto, sem animação.
+
+## Skills de agente
+
+Instaladas em `.claude/skills/` com o [Skills CLI](https://skills.sh) (`npx skills`). O lock fica em `skills-lock.json`.
+
+| Skill                   | Origem                          | Para quê                                         |
+| ----------------------- | ------------------------------- | ------------------------------------------------ |
+| `find-skills`           | `vercel-labs/skills`            | Procurar e instalar outras skills                |
+| `astro`                 | `astrolicious/agent-skills`     | Convenções e CLI do Astro                        |
+| `frontend-design`       | `anthropics/skills`             | Direção visual e tipografia                      |
+| `web-design-guidelines` | `vercel-labs/agent-skills`      | Revisão de UI contra as Web Interface Guidelines |
+| `accessibility`         | `addyosmani/web-quality-skills` | Auditoria WCAG 2.2                               |
+| `performance`           | `addyosmani/web-quality-skills` | Orçamento e otimização de carregamento           |
+| `core-web-vitals`       | `addyosmani/web-quality-skills` | LCP, INP e CLS                                   |
+| `seo`                   | `addyosmani/web-quality-skills` | Metadados, dados estruturados e sitemap          |
+| `best-practices`        | `addyosmani/web-quality-skills` | Segurança e boas práticas                        |
+| `web-quality-audit`     | `addyosmani/web-quality-skills` | Auditoria geral no estilo Lighthouse             |
+| `archify`               | `tt-a1i/archify`                | Diagramas de arquitetura, fluxo e sequência      |
+| `diagram-design`        | `cathrynlavery/diagram-design`  | Diagramas editoriais (54 tipos) em SVG           |
+
+Para atualizar: `npx skills update`.
 
 ```
-/schedule 2020-09-02
+
 ```
 
-## Layout
+```
+
+```

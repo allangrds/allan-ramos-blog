@@ -1,0 +1,31 @@
+# Os quadros do storyboard na seção Sobre.
+# O site ordena pelo ano; um ano que não é número (como "Hoje") vai para o fim
+# e o último quadro é destacado em laranja como o momento atual.
+
+- id: cargobr
+  ano: '2015'
+  titulo: CARGOBR
+  plano: Plano aberto
+  papel: Frontend Engineer
+  texto: 'Redesenhei o fluxo de contratação de frete do site: +11% nas vendas.'
+
+- id: pagarme
+  ano: '2017'
+  titulo: Pagar.me
+  plano: Corta para
+  papel: Full Stack Engineer
+  texto: Checkout usado por dezenas de milhares de pessoas por mês e o Link.me, um PWA feito do zero na pandemia.
+
+- id: fintechs
+  ano: '2021'
+  titulo: Fintechs
+  plano: Montagem
+  papel: Caju · Rain · Daisychain · Z1
+  texto: Padrões de código e CI na Caju, micro-frontends na Rain, Shopify nos EUA e o app React Native da Z1 carregando 17% mais rápido.
+
+- id: mercado-livre
+  ano: Hoje
+  titulo: Mercado Livre
+  plano: Close
+  papel: Software Engineer
+  texto: React, TypeScript e Go em escala de América Latina, com IA no fluxo de engenharia.

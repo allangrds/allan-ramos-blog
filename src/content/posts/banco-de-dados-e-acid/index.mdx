@@ -1,0 +1,297 @@
+---
+titulo: Banco de Dados e ACID
+subtitulo: Iniciando meus estudos em banco de dados e entendendo ACID
+descricao: O que é uma transação, as quatro garantias do ACID e os níveis de isolamento, com exemplos em SQL e Go e um diagrama para cada fenômeno de leitura.
+data: 2022-09-06
+atualizado: 2026-12-22
+tags: [Banco de dados, Back-end]
+disqusId: https://allanramos.com.br/diario-full-stack-3/
+referencias:
+  - titulo: Database Engines Crash Course
+    url: https://www.udemy.com/course/database-engines-crash-course
+    fonte: Curso · Hussein Nasser
+  - titulo: What is a Database transaction?
+    url: https://www.youtube.com/watch?v=P80Js_qClUE
+    fonte: Transação · Hussein Nasser
+  - titulo: Database transactions
+    url: https://fauna.com/blog/database-transaction
+    fonte: Transação · Fauna
+  - titulo: 'ACID: por que usar?'
+    url: https://blog.betrybe.com/tecnologia/acid-porque-usar/
+    fonte: ACID · Trybe
+  - titulo: ACID Properties in DBMS
+    url: https://www.geeksforgeeks.org/acid-properties-in-dbms/
+    fonte: ACID · GeeksforGeeks
+  - titulo: Relational Database ACID Transactions (Explained by Example)
+    url: https://www.youtube.com/watch?v=pomxJOFVcQs
+    fonte: ACID · Hussein Nasser
+  - titulo: 'Conceitos de bancos de dados: o que significa ACID'
+    url: http://www.bosontreinamentos.com.br/bancos-de-dados/conceitos-de-bancos-de-dados-o-que-significa-acid/
+    fonte: Atomicidade · Bóson Treinamentos
+  - titulo: 'ACID: atomicidade, consistência, isolamento e durabilidade'
+    url: https://fabiojaniolima.gitbooks.io/banco-de-dados-modelagem-de-dados/content/capitulo-1/1.6-ACID-atomicidade-consistencia-isolamento-e-durabilidade.html
+    fonte: Atomicidade · Fábio Jânio Lima
+  - titulo: O que é ACID?
+    url: https://medium.com/opensanca/o-que-%C3%A9-acid-59b11a81e2c6
+    fonte: Atomicidade · Opensanca
+  - titulo: Understand isolation levels & read phenomena in MySQL & Postgres
+    url: https://dev.to/techschoolguru/understand-isolation-levels-read-phenomena-in-mysql-postgres-c2e
+    fonte: Isolamento · Tech School
+  - titulo: Understand isolation levels & read phenomena in MySQL & PostgreSQL via examples
+    url: https://www.youtube.com/watch?v=4EajrPgJAk0
+    fonte: Isolamento · Tech School
+  - titulo: Phantom Read Phenomena (Explained by Example)
+    url: https://www.youtube.com/watch?v=EA1sjQb_qpQ
+    fonte: Isolamento · Hussein Nasser
+  - titulo: Transaction Isolation
+    url: https://www.postgresql.org/docs/current/transaction-iso.html
+    fonte: Isolamento · Documentação do PostgreSQL
+  - titulo: Write-Ahead Logging (WAL)
+    url: https://www.postgresql.org/docs/current/wal-intro.html
+    fonte: Durabilidade · Documentação do PostgreSQL
+  - titulo: Executing transactions
+    url: https://go.dev/doc/database/execute-transactions
+    fonte: Na prática · Documentação do Go
+---
+
+import Transacao from './imagens/transacao.svg';
+import LeituraSuja from './imagens/leitura-suja.svg';
+import LeituraNaoRepetivel from './imagens/leitura-nao-repetivel.svg';
+import LeituraFantasma from './imagens/leitura-fantasma.svg';
+import AnomaliaSerializacao from './imagens/anomalia-serializacao.svg';
+
+No diário anterior eu fiz apenas um `Hello world` para sentir que comecei alguma coisa. Agora é a hora de parar, respirar e estudar.
+
+O primeiro ponto que preciso entender é: **que tipo de banco de dados vou usar?** Relacional ou não relacional (NoSQL)? Se for NoSQL, ainda posso escolher entre bancos **colunares**, **de grafos**, **de documentos** e **de chave-valor**.
+
+Para começar essa jornada, meu caro amigo Rafael Tardivo me recomendou o curso de um indiano porreta do YouTube, o [**Database Engines Crash Course**, do Hussein Nasser](https://www.udemy.com/course/database-engines-crash-course/), que consegui numa promoção por R$ 29,90.
+
+## ACID em uma frase
+
+O primeiro tópico do curso é algo que eu já tinha visto na faculdade (partiu rever o material): **ACID**.
+
+ACID é a sigla das quatro garantias que um banco de dados precisa dar a uma transação:
+
+1. **Atomicidade**: ou tudo acontece, ou nada acontece.
+2. **Consistência**: o banco sai de um estado válido e chega em outro estado válido.
+3. **Isolamento**: transações ao mesmo tempo não atrapalham umas às outras.
+4. **Durabilidade**: o que foi confirmado não se perde.
+
+Transação? O que é isso?
+
+## O que é uma transação
+
+Uma transação é um conjunto de operações (queries) tratadas como uma só. Por exemplo: você precisa fazer um `UPDATE` em uma conta bancária e depois um `INSERT` no extrato. Essas duas operações só ficam permanentes no banco se **as duas** derem certo. Se uma falhar, a transação inteira é cancelada, e até a operação que já tinha dado certo é descartada.
+
+Em SQL, uma transação começa com `BEGIN` e termina de um destes dois jeitos: `COMMIT` grava tudo, `ROLLBACK` desfaz tudo.
+
+```sql title="reserva.sql"
+BEGIN;
+
+-- 1. Reservar o assento 7 para o usuário 42, se ninguém reservou antes
+UPDATE assentos
+   SET reservado_por = 42
+ WHERE id = 7 AND reservado_por IS NULL;
+
+-- 2. Registrar o pagamento
+INSERT INTO pagamentos (usuario_id, assento_id, valor)
+VALUES (42, 7, 180.00);
+
+COMMIT; -- ou ROLLBACK; para desfazer as duas
+```
+
+<Figura
+  larguraMinima={768}
+  legenda="Uma transação: as operações só valem juntas. No fim, ou o COMMIT grava tudo, ou o ROLLBACK desfaz tudo."
+>
+  <Transacao />
+</Figura>
+
+O próprio Hussein Nasser tem um vídeo curto explicando a ideia:
+
+<Video
+  id="P80Js_qClUE"
+  titulo="What is a Database transaction?"
+  legenda="What is a Database transaction?, de Hussein Nasser (em inglês)."
+/>
+
+## Atomicidade
+
+**Atomicidade**, o primeiro dos conceitos, quer dizer que uma transação ou é executada por inteiro, ou não é executada.
+
+Recentemente eu fui ao concerto do Senhor dos Anéis aqui no Ibirapuera (foi top, inclusive). Eu precisei reservar meu assento e depois pagar por ele. Dá para pensar nessas duas ações como partes de uma mesma transação:
+
+1. Reservar meu assento.
+2. Pagar pelo assento.
+
+A transação garante que a reserva e o pagamento, mesmo sendo operações independentes, acontecem num mesmo bloco. Se qualquer uma das duas falhar, a transação toda é revertida e o assento fica livre para outra pessoa. É exatamente o `reserva.sql` lá de cima: sem pagamento, não existe reserva pela metade.
+
+## Consistência
+
+Uma transação leva o banco de um estado consistente para outro estado consistente. No caminho, ela precisa respeitar todas as regras que o banco conhece: chaves estrangeiras, `CHECK`, `UNIQUE`, `NOT NULL`, triggers.
+
+Por exemplo: imagine as tabelas `usuarios` e `compras`, ligadas por uma chave estrangeira, porque cada compra guarda o `id` do usuário. Se você tentar apagar um usuário que tem compras, o banco recusa a operação, porque ela deixaria compras apontando para ninguém.
+
+```sql title="consistencia.sql"
+CREATE TABLE usuarios (
+  id   bigint PRIMARY KEY,
+  nome text   NOT NULL
+);
+
+CREATE TABLE compras (
+  id         bigint        PRIMARY KEY,
+  usuario_id bigint        NOT NULL REFERENCES usuarios (id),
+  valor      numeric(10,2) NOT NULL CHECK (valor > 0)
+);
+
+DELETE FROM usuarios WHERE id = 42;
+-- ERROR: update or delete on table "usuarios" violates foreign key
+-- constraint "compras_usuario_id_fkey" on table "compras"
+```
+
+Vale um detalhe: o banco garante as regras que você **declarou**. Uma regra de negócio que só existe no código da aplicação (como "o saldo nunca fica negativo", se ninguém escreveu um `CHECK`) não é responsabilidade dele.
+
+## Isolamento
+
+Uma transação em andamento deve ficar isolada das outras, ou seja, uma transação não deve interferir em outra que está rodando ao mesmo tempo.
+
+Daí vem outro conceito: os **níveis de isolamento** (isolation levels). Eles dizem se, e até que ponto, uma transação enxerga o que as outras estão fazendo ao mesmo tempo. Quando essa interferência acontece, ela tem nome: **fenômeno de leitura** (read phenomenon).
+
+### Fenômenos de leitura
+
+Nos diagramas abaixo, o tempo corre de cima para baixo. As duas transações, T1 e T2, conversam com o mesmo banco ao mesmo tempo.
+
+#### Leitura suja (dirty read)
+
+Acontece quando uma transação lê dados que outra transação ainda **não comitou**. O valor lido pode nem chegar a existir, porque a outra transação ainda pode desistir e fazer rollback.
+
+<Figura legenda="Leitura suja: T1 lê o saldo de 50 que T2 ainda não comitou. T2 desiste, e o valor que T1 usou nunca existiu.">
+  <LeituraSuja />
+</Figura>
+
+#### Leitura não repetível (non-repeatable read)
+
+Acontece quando uma transação lê a mesma linha duas vezes e recebe valores diferentes, porque outra transação alterou e comitou essa linha no meio do caminho.
+
+<Figura legenda="Leitura não repetível: a mesma consulta, dentro da mesma transação, devolve 100 e depois 50.">
+  <LeituraNaoRepetivel />
+</Figura>
+
+#### Leitura fantasma (phantom read)
+
+Parecido com o anterior, mas afeta consultas que buscam **várias linhas**. Aqui eu somei o valor de todas as vendas. A soma muda porque outra transação inseriu (poderia ser atualizar ou apagar) uma linha que passou a entrar no filtro, e comitou.
+
+<Figura legenda="Leitura fantasma: entre uma soma e outra, aparece uma venda nova, e o total passa de 300 para 400.">
+  <LeituraFantasma />
+</Figura>
+
+#### Anomalia de serialização (serialization anomaly)
+
+Acontece quando o resultado de transações concorrentes, todas comitadas, é diferente de **qualquer** ordem em que elas pudessem ter rodado uma depois da outra.
+
+O exemplo clássico é o plantão do hospital: a regra é ter pelo menos uma pessoa de plantão. Ana e Bia estão escaladas. As duas checam ao mesmo tempo, veem duas pessoas de plantão e saem. Cada transação, sozinha, respeitou a regra. Juntas, deixaram o hospital sem ninguém.
+
+<Figura legenda="Anomalia de serialização: cada transação vê duas pessoas de plantão e sai. As duas comitam, e o plantão fica vazio.">
+  <AnomaliaSerializacao />
+</Figura>
+
+### Níveis de isolamento
+
+Os níveis de isolamento dizem quais desses fenômenos podem acontecer. Do mais solto ao mais rígido:
+
+- **Leitura não comitada** (read uncommitted): sem isolamento. Qualquer mudança, comitada ou não, aparece para a transação.
+- **Leitura comitada** (read committed): cada consulta só enxerga o que outras transações já comitaram.
+- **Leitura repetível** (repeatable read): uma linha que a transação já leu continua igual até ela terminar.
+- **Serializável** (serializable): o nível mais rígido. O resultado é o mesmo de rodar as transações uma depois da outra.
+
+Pelo padrão SQL, fica assim:
+
+| Nível de isolamento  | Leitura suja | Leitura não repetível | Leitura fantasma | Anomalia de serialização |
+| -------------------- | ------------ | --------------------- | ---------------- | ------------------------ |
+| Leitura não comitada | Pode ocorrer | Pode ocorrer          | Pode ocorrer     | Pode ocorrer             |
+| Leitura comitada     | Não ocorre   | Pode ocorrer          | Pode ocorrer     | Pode ocorrer             |
+| Leitura repetível    | Não ocorre   | Não ocorre            | Pode ocorrer     | Pode ocorrer             |
+| Serializável         | Não ocorre   | Não ocorre            | Não ocorre       | Não ocorre               |
+
+Na primeira versão deste post, a tabela dizia que a leitura repetível impedia a leitura fantasma. O padrão SQL permite esse fenômeno nesse nível. Quem impede é o PostgreSQL, como explico logo abaixo.
+
+A documentação do PostgreSQL resume o nível serializável assim:
+
+<Citacao
+  fonte="Documentação do PostgreSQL, Transaction Isolation (tradução livre)"
+  href="https://www.postgresql.org/docs/current/transaction-iso.html"
+>
+  O mais rígido é o Serializable, definido pelo padrão num parágrafo que diz que qualquer execução concorrente
+  de um conjunto de transações Serializable produz, com garantia, o mesmo efeito de executá-las uma de cada
+  vez, em alguma ordem.
+</Citacao>
+
+### Escolhendo o nível na prática
+
+Cada banco tem um nível padrão: no PostgreSQL é a leitura comitada, no MySQL (InnoDB) é a leitura repetível. Para mudar só uma transação:
+
+```sql title="isolamento.sql"
+BEGIN;
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+
+SELECT SUM(valor) FROM vendas;
+-- ... outras consultas, sempre vendo o mesmo retrato do banco
+
+COMMIT;
+```
+
+Duas coisas que aprendi testando no PostgreSQL:
+
+- Ele aceita `READ UNCOMMITTED`, mas trata como `READ COMMITTED`. Leitura suja nunca acontece nele.
+- A leitura repetível dele também impede a leitura fantasma, porque a transação inteira lê de um mesmo retrato (snapshot) do banco.
+
+E um aviso: quanto mais rígido o nível, mais o banco pode **abortar** uma transação para manter a promessa. No serializável, o PostgreSQL devolve um erro de falha de serialização (código `40001`), e a aplicação precisa estar pronta para tentar de novo.
+
+## Durabilidade
+
+**Durabilidade** quer dizer que os efeitos de uma transação comitada são permanentes. Mesmo que o sistema caia ou seja reiniciado logo depois, as informações continuam lá, do jeito que estavam.
+
+Por baixo, a maioria dos bancos faz isso com um **log de escrita antecipada** (write-ahead log, ou WAL). Antes de responder "comitado", o banco grava a mudança no log e garante que o log chegou ao disco. As páginas de dados podem ser atualizadas depois, com calma. Se o servidor cair no meio do caminho, o banco relê o log quando volta e refaz o que faltava.
+
+## Na prática, em Go
+
+Para fechar, a mesma reserva do concerto, agora no código. No Go, o pacote `database/sql` abre a transação com `BeginTx`. O `defer tx.Rollback()` é a rede de segurança: se qualquer passo devolver erro, a função sai e a transação é desfeita. Depois de um `Commit` bem-sucedido, esse rollback não faz nada.
+
+```go title="reserva.go"
+func reservarEPagar(ctx context.Context, db *sql.DB, assentoID, usuarioID, valor int64) error {
+	tx, err := db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelSerializable})
+	if err != nil {
+		return err
+	}
+	// Desfaz tudo se a função sair antes do Commit.
+	defer tx.Rollback()
+
+	res, err := tx.ExecContext(ctx,
+		`UPDATE assentos SET reservado_por = $1 WHERE id = $2 AND reservado_por IS NULL`,
+		usuarioID, assentoID)
+	if err != nil {
+		return err
+	}
+	if n, err := res.RowsAffected(); err != nil || n == 0 {
+		return errors.New("assento já reservado")
+	}
+
+	if _, err := tx.ExecContext(ctx,
+		`INSERT INTO pagamentos (usuario_id, assento_id, valor) VALUES ($1, $2, $3)`,
+		usuarioID, assentoID, valor); err != nil {
+		return err
+	}
+
+	return tx.Commit()
+}
+```
+
+## Resumindo
+
+- Uma **transação** junta várias operações que só valem juntas: `BEGIN`, as operações, e `COMMIT` ou `ROLLBACK`.
+- **Atomicidade**: tudo ou nada.
+- **Consistência**: as regras declaradas no banco nunca ficam quebradas.
+- **Isolamento**: o nível escolhido decide quais fenômenos de leitura podem acontecer. Mais isolamento custa mais bloqueios ou mais transações abortadas.
+- **Durabilidade**: comitou, está no disco, graças ao log de escrita antecipada.
+
+No próximo diário, quero sair da teoria e escolher de vez o banco do projeto.

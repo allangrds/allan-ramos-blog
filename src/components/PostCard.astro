@@ -1,0 +1,63 @@
+---
+/**
+ * O cartão de um post: capa colorida com o título no letreiro, data, subtítulo e "Ler o post".
+ * O link é o título; ele se estende pelo cartão inteiro, então tudo é clicável.
+ */
+import { capaDoPost } from '../lib/cartelas';
+import { dataCurta, dataIso, urlDoPost, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  /** Posição na lista; escolhe a capa. */
+  indice: number;
+  /** Selo "Novo" no canto da capa. */
+  novo?: boolean;
+  nivel?: 'h2' | 'h3';
+}
+
+const { post, indice, novo = false, nivel: Titulo = 'h3' } = Astro.props;
+const capa = capaDoPost(indice);
+const { titulo, subtitulo, data, tags } = post.data;
+---
+
+<article class="group relative flex h-full flex-col border-3 border-papel bg-papel-claro text-tinta shadow-[6px_6px_0_var(--color-laranja)] transition-[translate,rotate,box-shadow] duration-300 ease-corte focus-within:-translate-1 hover:-translate-1 hover:-rotate-[0.6deg] hover:shadow-[12px_12px_0_var(--color-laranja)] md:shadow-[8px_8px_0_var(--color-laranja)]">
+  <div
+    class:list={[
+      'relative flex aspect-[16/10] items-end overflow-hidden border-b-3 border-tinta p-4.5 md:p-5',
+      capa.fundo,
+    ]}
+  >
+    <div class:list={['absolute inset-0', capa.textura]} aria-hidden="true"></div>
+    {novo && <span class="mono absolute top-3.5 left-4 bg-tinta px-2 py-1 text-papel">Novo</span>}
+    <Titulo class="grot relative text-[clamp(2.25rem,10vw,2.875rem)] leading-[0.86] text-papel [paint-order:stroke_fill] [text-shadow:4px_4px_0_var(--color-tinta)] [-webkit-text-stroke:2.5px_var(--color-tinta)]">
+      <a
+        class="no-underline after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-laranja"
+        href={urlDoPost(post)}
+      >
+        {titulo}
+      </a>
+    </Titulo>
+  </div>
+  <div class="flex flex-1 flex-col items-start gap-2.5 px-5 pt-4.5 pb-5 md:px-5.5 md:pt-5 md:pb-5.5">
+    <p class="mono text-ferrugem">
+      <time datetime={dataIso(data)}>{dataCurta(data)}</time>
+      {tags[0] && <span> · {tags[0]}</span>}
+    </p>
+    <p class="flex-1 text-[1.125rem] leading-[1.4] italic md:text-[1.1875rem]">{subtitulo}</p>
+    <span
+      class="inline-flex min-h-8 items-center gap-2 border-b-3 border-tinta font-letreiro text-[1.0625rem] font-bold group-hover:border-laranja md:text-[1.125rem]"
+      aria-hidden="true"
+    >
+      Ler o post
+      <svg class="size-4" viewBox="0 0 24 24">
+        <path
+          d="M7 17L17 7M9 7h8v8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="square"
+        ></path>
+      </svg>
+    </span>
+  </div>
+</article>

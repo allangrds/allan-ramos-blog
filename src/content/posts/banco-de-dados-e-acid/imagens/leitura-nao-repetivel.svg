@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 504" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="leitura-nao-repetivel-title leitura-nao-repetivel-desc">
+        <title id="leitura-nao-repetivel-title">Leitura não repetível</title>
+        <desc id="leitura-nao-repetivel-desc">T1 lê o saldo e recebe 100; T2 muda o saldo para 50 e comita; T1 lê de novo e recebe 50.</desc>
+        <defs>
+      <marker id="leitura-nao-repetivel-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#55504a"/></marker>
+          <marker id="leitura-nao-repetivel-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c2410c"/></marker>
+          <marker id="leitura-nao-repetivel-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#111111"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fbf8f2"/>
+        <text x="36" y="100" fill="#55504a" font-size="10" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">TEMPO</text>
+        <line x1="36" y1="112" x2="36" y2="438" stroke="#6b655d" stroke-width="1" marker-end="url(#leitura-nao-repetivel-arrow)"/>
+        <line x1="148" y1="76" x2="148" y2="440" stroke="#111111" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.28"/>
+        <line x1="360" y1="76" x2="360" y2="440" stroke="#111111" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.28"/>
+        <line x1="572" y1="76" x2="572" y2="440" stroke="#111111" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.28"/>
+        <line x1="148" y1="152" x2="358" y2="152" stroke="#55504a" stroke-width="1.2" marker-end="url(#leitura-nao-repetivel-arrow)"/>
+        <rect x="202" y="130" width="104" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="254" y="142" fill="#6b655d" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SELECT SALDO</text>
+        <line x1="360" y1="192" x2="150" y2="192" stroke="#55504a" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#leitura-nao-repetivel-arrow)"/>
+        <rect x="224" y="170" width="60" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="254" y="182" fill="#6b655d" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LÊ 100</text>
+        <line x1="572" y1="240" x2="362" y2="240" stroke="#55504a" stroke-width="1.2" marker-end="url(#leitura-nao-repetivel-arrow)"/>
+        <rect x="418" y="218" width="96" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="466" y="230" fill="#6b655d" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SALDO := 50</text>
+        <line x1="572" y1="280" x2="362" y2="280" stroke="#55504a" stroke-width="1.2" marker-end="url(#leitura-nao-repetivel-arrow)"/>
+        <rect x="436" y="258" width="60" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="466" y="270" fill="#6b655d" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">COMMIT</text>
+        <line x1="148" y1="368" x2="358" y2="368" stroke="#55504a" stroke-width="1.2" marker-end="url(#leitura-nao-repetivel-arrow)"/>
+        <rect x="202" y="346" width="104" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="254" y="358" fill="#6b655d" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SELECT SALDO</text>
+        <line x1="360" y1="408" x2="150" y2="408" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#leitura-nao-repetivel-arrow-accent)"/>
+        <rect x="228" y="386" width="52" height="16" rx="2" fill="#fbf8f2"/>
+        <text x="254" y="398" fill="#c2410c" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">LÊ 50</text>
+        <rect x="312" y="92" width="96" height="24" rx="4" fill="#fbf8f2"/>
+        <rect x="312" y="92" width="96" height="24" rx="4" fill="#111111" stroke="#55504a" stroke-width="1" fill-opacity="0.05"/>
+        <text x="360" y="108" fill="#111111" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle">saldo = 100</text>
+        <rect x="314" y="308" width="92" height="24" rx="4" fill="#fbf8f2"/>
+        <rect x="314" y="308" width="92" height="24" rx="4" fill="#111111" stroke="#55504a" stroke-width="1" fill-opacity="0.05"/>
+        <text x="360" y="324" fill="#111111" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle">saldo = 50</text>
+        <rect x="72" y="24" width="152" height="52" rx="6" fill="#fbf8f2"/>
+        <rect x="72" y="24" width="152" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+        <text x="148" y="48" fill="#111111" font-size="15" font-weight="600" style="font-family:var(--fonte-letreiro), system-ui, sans-serif" text-anchor="middle">Transação 1</text>
+        <text x="148" y="65" fill="#55504a" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle">T1</text>
+        <rect x="284" y="24" width="152" height="52" rx="6" fill="#fbf8f2"/>
+        <rect x="284" y="24" width="152" height="52" rx="6" fill="#111111" stroke="#55504a" stroke-width="1.2" fill-opacity="0.05"/>
+        <text x="360" y="48" fill="#111111" font-size="15" font-weight="600" style="font-family:var(--fonte-letreiro), system-ui, sans-serif" text-anchor="middle">Banco</text>
+        <text x="360" y="65" fill="#55504a" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle">contas</text>
+        <rect x="496" y="24" width="152" height="52" rx="6" fill="#fbf8f2"/>
+        <rect x="496" y="24" width="152" height="52" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+        <text x="572" y="48" fill="#111111" font-size="15" font-weight="600" style="font-family:var(--fonte-letreiro), system-ui, sans-serif" text-anchor="middle">Transação 2</text>
+        <text x="572" y="65" fill="#55504a" font-size="11" style="font-family:var(--fonte-mono), ui-monospace, monospace" text-anchor="middle">T2</text>
+        <text x="360" y="480" fill="#111111" font-size="17" font-style="italic" style="font-family:var(--fonte-texto), Georgia, serif" text-anchor="middle">Mesma consulta, mesma transação, dois resultados.</text>
+      </svg>
