@@ -1,12 +1,16 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { caminho, idiomas, infoIdioma, type Alternativas, type Idioma } from '../i18n/idiomas';
+import { t } from '../i18n/textos';
 
 export type Post = CollectionEntry<'posts'>;
+export type Categoria = Post['data']['categorias'][number];
 
 /** Datas e tags de um post, para o Open Graph e o JSON-LD (Seo.astro). */
 export interface Artigo {
   publicado: Date;
   atualizado?: Date;
+  /** Os rótulos das categorias, para o `articleSection` e o `article:section`. */
+  secoes?: string[];
   tags?: string[];
 }
 
@@ -117,4 +121,71 @@ export function periodo(posts: Post[]): string {
 export function vizinhos(posts: Post[], id: string): { anterior?: Post; proximo?: Post } {
   const indice = posts.findIndex((post) => post.id === id);
   return { anterior: posts[indice + 1], proximo: indice > 0 ? posts[indice - 1] : undefined };
+}
+
+/* ==========================================================================
+   Categorias e tags: o filtro de /blog
+   ========================================================================== */
+
+/** "Banco de dados" → "banco-de-dados": o valor de um termo na URL do filtro. */
+export function slugDoTermo(texto: string): string {
+  return texto
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+/** Os nomes dos parâmetros do filtro na URL, no idioma da página. */
+export const parametrosDoFiltro = (idioma: Idioma) =>
+  ({ categoria: idioma === 'en' ? 'category' : 'categoria', tag: 'tag' }) as const;
+
+/** O `/blog` já filtrado por uma categoria ou uma tag: `/blog?categoria=arquitetura`. */
+export function urlDoFiltro(idioma: Idioma, filtro: { categoria?: Categoria; tag?: string }): string {
+  const nomes = parametrosDoFiltro(idioma);
+  const busca = new URLSearchParams();
+  if (filtro.categoria) busca.append(nomes.categoria, valorDaCategoria(filtro.categoria, idioma));
+  if (filtro.tag) busca.append(nomes.tag, slugDoTermo(filtro.tag));
+  const query = busca.toString();
+  return `${caminho(idioma, '/blog')}${query ? `?${query}` : ''}`;
+}
+
+/** O rótulo de uma categoria no idioma pedido. */
+export const rotuloDaCategoria = (categoria: Categoria, idioma: Idioma) => t(idioma).categorias[categoria];
+
+/** O valor da categoria na URL, no idioma da página: `arquitetura` ou `architecture`. */
+export const valorDaCategoria = (categoria: Categoria, idioma: Idioma) =>
+  slugDoTermo(rotuloDaCategoria(categoria, idioma));
+
+export interface Termo {
+  /** O valor na URL: o slug do rótulo, no idioma da página. */
+  valor: string;
+  rotulo: string;
+  /** Quantos posts têm o termo. */
+  total: number;
+}
+
+const porTotal = (idioma: Idioma) => (a: Termo, b: Termo) =>
+  b.total - a.total || a.rotulo.localeCompare(b.rotulo, infoIdioma[idioma].intl);
+
+/** As categorias e as tags dos posts, com a contagem, da mais usada para a menos usada. */
+export function termosDosPosts(posts: Post[], idioma: Idioma): { categorias: Termo[]; tags: Termo[] } {
+  const categorias = new Map<string, Termo>();
+  const tags = new Map<string, Termo>();
+  const contar = (mapa: Map<string, Termo>, valor: string, rotulo: string) => {
+    const termo = mapa.get(valor) ?? { valor, rotulo, total: 0 };
+    termo.total += 1;
+    mapa.set(valor, termo);
+  };
+  for (const post of posts) {
+    for (const categoria of post.data.categorias) {
+      contar(categorias, valorDaCategoria(categoria, idioma), rotuloDaCategoria(categoria, idioma));
+    }
+    for (const tag of post.data.tags) contar(tags, slugDoTermo(tag), tag);
+  }
+  return {
+    categorias: [...categorias.values()].sort(porTotal(idioma)),
+    tags: [...tags.values()].sort(porTotal(idioma)),
+  };
 }

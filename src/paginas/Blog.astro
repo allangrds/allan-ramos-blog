@@ -3,9 +3,23 @@ import Base from '../layouts/Base.astro';
 import Topo from '../components/Topo.astro';
 import Xadrez from '../components/Xadrez.astro';
 import Footer from '../components/Footer.astro';
+import Chip from '../components/Chip.astro';
 import { capaDoPost } from '../lib/cartelas';
-import { agruparPorAno, dataCurta, dataIso, getPosts, periodo, urlDoPost } from '../lib/posts';
-import { idiomaAtual } from '../i18n/idiomas';
+import {
+  agruparPorAno,
+  dataCurta,
+  dataIso,
+  getPosts,
+  parametrosDoFiltro,
+  periodo,
+  rotuloDaCategoria,
+  slugDoTermo,
+  termosDosPosts,
+  urlDoPost,
+  valorDaCategoria,
+  type Post,
+} from '../lib/posts';
+import { caminho, idiomaAtual } from '../i18n/idiomas';
 import { t } from '../i18n/textos';
 
 /** A lista de posts, igual nos dois idiomas: as rotas /blog e /en/blog só a chamam. */
@@ -13,9 +27,23 @@ const idioma = idiomaAtual(Astro);
 const textos = t(idioma);
 const posts = await getPosts(idioma);
 const [destaque, ...demais] = posts;
-const arquivo = agruparPorAno(demais);
 const total = posts.length;
 const capa = capaDoPost(0);
+
+/*
+ * O arquivo lista todos os posts, inclusive o mais recente, que fica escondido enquanto
+ * nenhum filtro está ativo (ele já aparece no destaque). O filtro é src/scripts/blog.ts.
+ */
+const arquivo = agruparPorAno(posts).map((grupo) => ({
+  ...grupo,
+  soDestaque: grupo.posts.every((post) => post === destaque),
+}));
+const primeiroAno = arquivo.find((grupo) => !grupo.soDestaque)?.ano;
+const termos = termosDosPosts(posts, idioma);
+const parametros = parametrosDoFiltro(idioma);
+const filtro = textos.blog.filtro;
+const categoriasDe = (post: Post) =>
+  post.data.categorias.map((categoria) => rotuloDaCategoria(categoria, idioma));
 
 const { titulo, descricao } = textos.blog;
 
@@ -50,8 +78,74 @@ const seta = 'M7 17L17 7M9 7h8v8';
       <Xadrez />
     </section>
 
+    {total > 1 && (
+      <form
+        class="papel border-b-3 border-tinta"
+        method="get"
+        action={caminho(idioma, '/blog')}
+        role="search"
+        aria-labelledby="filtro-titulo"
+        data-filtro
+      >
+        <div class="wrap grid gap-x-12 gap-y-6 py-8 md:grid-cols-12 md:py-10">
+          <h2 id="filtro-titulo" class="mono text-ferrugem md:col-span-12">
+            {filtro.titulo}
+          </h2>
+          {[
+            {
+              grupo: 'categorias',
+              legenda: filtro.categorias,
+              nome: parametros.categoria,
+              lista: termos.categorias,
+              colunas: 'md:col-span-5',
+            },
+            {
+              grupo: 'tags',
+              legenda: filtro.tags,
+              nome: parametros.tag,
+              lista: termos.tags,
+              colunas: 'md:col-span-7',
+            },
+          ].map((grupo) => (
+            <fieldset class:list={['min-w-0', grupo.colunas]} data-filtro-grupo={grupo.grupo}>
+              <legend class="mono mb-3 text-cinza">{grupo.legenda}</legend>
+              <div class="flex flex-wrap gap-2.5">
+                {grupo.lista.map((termo) => (
+                  <Chip rotulo={termo.rotulo} total={termo.total} nome={grupo.nome} valor={termo.valor} />
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-tinta/25 pt-5 md:col-span-12">
+            <p class="mono text-cinza" aria-live="polite" data-filtro-resultado>
+              {filtro.resultado(total, total)}
+            </p>
+            <button
+              class="inline-flex min-h-11 cursor-pointer items-center border-3 border-tinta bg-tinta px-5 font-letreiro text-[1rem] font-bold text-papel hover:bg-marrom"
+              type="submit"
+              data-filtro-aplicar
+            >
+              {filtro.aplicar}
+            </button>
+            <button
+              class="inline-flex min-h-11 cursor-pointer items-center border-b-3 border-tinta font-letreiro text-[1rem] font-bold hover:border-laranja"
+              type="button"
+              hidden
+              data-filtro-limpar
+            >
+              {filtro.limpar}
+            </button>
+          </div>
+        </div>
+      </form>
+    )}
+
     {destaque ? (
-      <section class="papel pt-12 pb-10 md:pt-24 md:pb-12" aria-label={textos.blog.rotuloMaisRecente}>
+      <section
+        data-filtro-destaque
+        class="papel pt-12 pb-10 md:pt-24 md:pb-12"
+        aria-label={textos.blog.rotuloMaisRecente}
+      >
         <div class="wrap">
           <article class="group relative grid items-center gap-8 md:grid-cols-12 md:gap-x-12">
             <div
@@ -75,6 +169,9 @@ const seta = 'M7 17L17 7M9 7h8v8';
                 <time class="text-ferrugem" datetime={dataIso(destaque.data.data)}>
                   {dataCurta(destaque.data.data, idioma)}
                 </time>
+                {categoriasDe(destaque).map((categoria) => (
+                  <span class="text-tinta">{categoria}</span>
+                ))}
                 {destaque.data.tags.map((tag) => (
                   <span>{tag}</span>
                 ))}
@@ -113,28 +210,56 @@ const seta = 'M7 17L17 7M9 7h8v8';
       </section>
     )}
 
-    {arquivo.length > 0 && (
-      <section class="papel pt-10 pb-16 md:pt-18 md:pb-30" aria-labelledby="arquivo-titulo">
+    {total > 0 && (
+      <section
+        class="papel pt-10 pb-16 md:pt-18 md:pb-30"
+        aria-labelledby="arquivo-titulo"
+        hidden={demais.length === 0}
+        data-filtro-arquivo
+      >
         <div class="wrap">
           <div class="flex flex-wrap items-baseline justify-between gap-3 border-b-3 border-tinta pb-5">
-            <h2 id="arquivo-titulo" class="grot text-[clamp(2.5rem,10vw,3.25rem)] leading-[0.9]">
+            <h2
+              id="arquivo-titulo"
+              class="grot text-[clamp(2.5rem,10vw,3.25rem)] leading-[0.9]"
+              data-rotulo-arquivo={textos.blog.arquivo}
+              data-rotulo-resultados={filtro.resultados}
+            >
               {textos.blog.arquivo}
             </h2>
             <p class="mono text-cinza">{textos.blog.ordem}</p>
           </div>
-          {arquivo.map(({ ano, posts: doAno }, indiceAno) => (
-            <div class="grid gap-x-12 gap-y-4 border-b-3 border-tinta py-8 md:grid-cols-12 md:py-10">
-              <h3
-                class:list={[
-                  'grot text-[5rem] leading-[0.8] [-webkit-text-stroke:2.5px_var(--color-tinta)] md:col-span-3 md:text-[6.875rem]',
-                  indiceAno === 0 ? 'text-laranja' : 'text-transparent',
-                ]}
-              >
+          <div class="py-10" hidden data-filtro-vazio>
+            <p class="text-[1.5rem] italic">{filtro.vazio}</p>
+            <button
+              class="mt-4 inline-flex min-h-11 cursor-pointer items-center border-b-3 border-tinta font-letreiro text-[1.125rem] font-bold hover:border-laranja"
+              type="button"
+              data-filtro-limpar
+            >
+              {filtro.limpar}
+            </button>
+          </div>
+          {arquivo.map(({ ano, posts: doAno, soDestaque }) => (
+            <div
+              class="group/ano grid gap-x-12 gap-y-4 border-b-3 border-tinta py-8 md:grid-cols-12 md:py-10"
+              hidden={soDestaque}
+              data-filtro-ano
+              data-primeiro={ano === primeiroAno ? '' : undefined}
+            >
+              <h3 class="grot text-[5rem] leading-[0.8] text-transparent [-webkit-text-stroke:2.5px_var(--color-tinta)] group-data-primeiro/ano:text-laranja md:col-span-3 md:text-[6.875rem]">
                 {ano}
               </h3>
               <ul class="border-t-2 border-tinta md:col-span-9">
                 {doAno.map((post) => (
-                  <li>
+                  <li
+                    hidden={post === destaque}
+                    data-filtro-post
+                    data-destaque={post === destaque ? '' : undefined}
+                    data-categorias={post.data.categorias
+                      .map((categoria) => valorDaCategoria(categoria, idioma))
+                      .join(' ')}
+                    data-tags={post.data.tags.map(slugDoTermo).join(' ')}
+                  >
                     <a
                       class="group grid grid-cols-[minmax(0,1fr)_1.5rem] items-center gap-x-3.5 gap-y-1.5 border-b border-tinta/25 py-4.5 no-underline transition-[padding,background-color] duration-300 ease-corte hover:bg-papel-claro hover:pl-3.5 md:grid-cols-[9.375rem_minmax(0,1fr)_1.75rem] md:gap-x-5"
                       href={urlDoPost(post)}
@@ -152,6 +277,7 @@ const seta = 'M7 17L17 7M9 7h8v8';
                         <span class="mt-1.5 block text-[1.0625rem] leading-[1.4] text-marrom italic md:text-[1.125rem]">
                           {post.data.subtitulo}
                         </span>
+                        <span class="mono mt-2 block text-cinza">{categoriasDe(post).join(' · ')}</span>
                       </span>
                       <svg
                         class="size-6 transition-transform duration-300 ease-corte group-hover:translate-x-0.75 group-hover:-translate-y-0.75"
@@ -178,3 +304,7 @@ const seta = 'M7 17L17 7M9 7h8v8';
   </main>
   <Footer />
 </Base>
+
+<script>
+  import '../scripts/blog';
+</script>

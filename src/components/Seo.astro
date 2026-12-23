@@ -73,6 +73,7 @@ const dadosEstruturados =
         datePublished: artigo.publicado.toISOString(),
         dateModified: (artigo.atualizado ?? artigo.publicado).toISOString(),
         inLanguage: infoIdioma[idioma].lang,
+        articleSection: artigo.secoes,
         keywords: artigo.tags?.join(', '),
         author: autor,
         mainEntityOfPage: canonica.href,
@@ -131,6 +132,9 @@ const dadosEstruturados =
     <meta property="article:published_time" content={artigo.publicado.toISOString()} />
     {artigo.atualizado && <meta property="article:modified_time" content={artigo.atualizado.toISOString()} />}
     <meta property="article:author" content={perfil.nome} />
+    {artigo.secoes?.map((secao) => (
+      <meta property="article:section" content={secao} />
+    ))}
     {artigo.tags?.map((tag) => (
       <meta property="article:tag" content={tag} />
     ))}

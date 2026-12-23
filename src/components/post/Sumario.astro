@@ -1,7 +1,7 @@
 ---
 /**
  * O sumário do post, a partir dos títulos `##` e `###` do .mdx, mais Referências e Comentários.
- * Só aparece a partir do desktop (`lg`), na coluna lateral; no celular e no tablet, o post vai direto ao texto. Com JavaScript, o item da seção visível fica marcado.
+ * Só aparece a partir do desktop (`lg`), na coluna lateral; no celular e no tablet, o post vai direto ao texto. Com JavaScript, o item da seção visível fica marcado e acompanha a leitura.
  */
 import type { MarkdownHeading } from 'astro';
 import { idiomaAtual } from '../../i18n/idiomas';
@@ -31,7 +31,7 @@ const extras = [
 ];
 
 const link =
-  'grid min-h-11 grid-cols-[1.875rem_minmax(0,1fr)] items-baseline gap-2 border-t border-tinta/20 py-2 leading-[1.3] no-underline hover:text-ferrugem aria-[current=true]:font-semibold [&>span]:font-mono [&>span]:text-[0.75rem] [&>span]:font-semibold [&>span]:text-ferrugem aria-[current=true]:[&>span]:bg-tinta aria-[current=true]:[&>span]:text-center aria-[current=true]:[&>span]:text-laranja';
+  'grid min-h-11 grid-cols-[1.875rem_minmax(0,1fr)] items-baseline gap-2 border-t border-tinta/20 py-2 leading-[1.3] no-underline hover:text-ferrugem aria-[current=true]:bg-laranja/15 aria-[current=true]:font-semibold aria-[current=true]:text-tinta [&>span]:font-mono [&>span]:text-[0.75rem] [&>span]:font-semibold [&>span]:text-ferrugem aria-[current=true]:[&>span]:bg-tinta aria-[current=true]:[&>span]:text-center aria-[current=true]:[&>span]:text-laranja';
 ---
 
 <nav

@@ -21,7 +21,8 @@ Portfolio pessoal do Allan Ramos (Astro, estático, em pt-BR e inglês). Leia o 
   - O que só existe em CSS vira `@utility` em `global.css`: as tipografias `grot` e `mono`, `wrap`, `papel` e as animações de rolagem `rola-*`.
   - Peças repetidas viram componente: `LinkVer.astro` (o link "Ver") e `Xadrez.astro` (a faixa quadriculada). As seis cartelas dos episódios ficam em `src/lib/cartelas.ts`.
 - **Movimento:** nada se move sozinho por mais de 5 s. Use animações ligadas à rolagem (`animation-timeline`) dentro de `@supports` e respeite `prefers-reduced-motion`.
-- **JavaScript no cliente:** o site não usa, com uma exceção: a página de post carrega `src/scripts/post.ts` (copiar código e link, compartilhar, sumário, vídeo e Disqus). Tudo ali é melhoria, e a página precisa funcionar sem ele. Não adicione JavaScript em outro lugar sem necessidade.
+- **JavaScript no cliente:** o site não usa, com duas exceções: a página de post carrega `src/scripts/post.ts` (copiar código e link, compartilhar, sumário, vídeo e Disqus) e o `/blog` carrega `src/scripts/blog.ts` (o filtro por categoria e tag). Tudo ali é melhoria, e a página precisa funcionar sem ele. Não adicione JavaScript em outro lugar sem necessidade.
+- **Didática de novos posts:** ao criar um post, avalie se diagramas feitos com as skills `diagram-design` ou `archify` ajudam a explicar os conceitos, relações ou fluxos. Use-os quando tornarem a explicação mais clara e mantenha a explicação essencial também no texto.
 - **Diagramas para posts `.mdx`:** use a skill `archify` ou `diagram-design`. Delas, aproveite só o SVG.
   - Salve um `.svg` estático em `src/content/posts/<slug>/imagens/`, sem HTML interativo, `iframe` ou script.
   - Use as cores do `@theme` (tinta, papel, laranja).

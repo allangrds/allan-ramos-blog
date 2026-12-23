@@ -2,6 +2,7 @@
  * O único JavaScript do site, carregado só na página de post. Tudo aqui é melhoria:
  * sem ele, o sumário navega, o compartilhar abre o menu nativo e o vídeo abre no YouTube.
  *
+ * - Corrigir questões e revelar explicações após a seleção de uma alternativa.
  * - Copiar o código de um bloco e copiar o link do post.
  * - Compartilhamento nativo do sistema em telas de toque.
  * - Marcar no sumário a seção que está na tela.
@@ -87,29 +88,72 @@ function compartilhar() {
 }
 
 function sumario() {
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-sumario] a[href^="#"]')];
-  const alvos = links
-    .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
-    .filter((alvo): alvo is HTMLElement => alvo !== null);
-  if (alvos.length === 0 || !('IntersectionObserver' in window)) return;
+  const menu = document.querySelector<HTMLElement>('[data-sumario]');
+  const rolagem = menu?.closest<HTMLElement>('[data-sumario-rolagem]');
+  if (!menu || !rolagem) return;
+  const itens = [...menu.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
+    .map((link) => ({ link, alvo: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
+    .filter((item): item is { link: HTMLAnchorElement; alvo: HTMLElement } => item.alvo !== null);
+  if (itens.length === 0) return;
 
-  const marcar = (id: string) => {
-    for (const link of links) {
-      if (decodeURIComponent(link.hash.slice(1)) === id) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
+  let ativo: HTMLAnchorElement | undefined;
+  let ponteiroNoMenu = false;
+  let agendado = false;
+
+  // A pessoa pode explorar o sumário sem disputar a rolagem com o acompanhamento.
+  rolagem.addEventListener('pointerenter', () => {
+    ponteiroNoMenu = true;
+  });
+  rolagem.addEventListener('pointerleave', () => {
+    ponteiroNoMenu = false;
+  });
+
+  const atualizar = () => {
+    agendado = false;
+    if (menu.getClientRects().length === 0) return;
+    const limite = window.innerHeight * 0.35;
+    let atual = itens[0]!;
+    for (const item of itens) {
+      if (item.alvo.getBoundingClientRect().top <= limite) atual = item;
+    }
+    // As últimas seções podem não alcançar a linha de leitura antes do fim da página.
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      atual = itens.at(-1)!;
+    }
+    if (ativo !== atual.link) {
+      ativo?.removeAttribute('aria-current');
+      atual.link.setAttribute('aria-current', 'true');
+      ativo = atual.link;
+    }
+    if (ponteiroNoMenu || rolagem.contains(document.activeElement)) return;
+
+    const caixa = rolagem.getBoundingClientRect();
+    const item = atual.link.getBoundingClientRect();
+    const topo = caixa.top + rolagem.clientTop + 12;
+    const fundo = caixa.top + rolagem.clientTop + rolagem.clientHeight - 12;
+    let deslocamento = 0;
+    if (item.top < topo || item.height > fundo - topo) deslocamento = item.top - topo;
+    else if (item.bottom > fundo) deslocamento = item.bottom - fundo;
+    if (Math.abs(deslocamento) > 1) {
+      // Scroll local: não move o artigo nem o foco, e não herda animação da página.
+      rolagem.scrollTo({ top: rolagem.scrollTop + deslocamento, behavior: 'instant' });
     }
   };
 
-  // A cada título que cruza a faixa de cima da tela, a seção atual é o último que já passou dela.
-  const observador = new IntersectionObserver(
-    () => {
-      const acima = alvos.filter((alvo) => alvo.getBoundingClientRect().top < window.innerHeight * 0.35);
-      const atual = acima.at(-1) ?? alvos[0];
-      if (atual) marcar(atual.id);
-    },
-    { rootMargin: '0px 0px -60% 0px' },
-  );
-  for (const alvo of alvos) observador.observe(alvo);
+  const agendar = () => {
+    if (agendado) return;
+    agendado = true;
+    window.requestAnimationFrame(atualizar);
+  };
+  window.addEventListener('scroll', agendar, { passive: true });
+  window.addEventListener('resize', agendar);
+  window.addEventListener('hashchange', agendar);
+  window.addEventListener('pageshow', agendar);
+  // Imagens, fontes e respostas abertas podem mudar a posição dos títulos.
+  const artigo = document.querySelector('article');
+  if (artigo && 'ResizeObserver' in window) new ResizeObserver(agendar).observe(artigo);
+  void document.fonts.ready.then(agendar);
+  agendar();
 }
 
 function videos() {
@@ -176,6 +220,41 @@ function disqus() {
   observador.observe(fio);
 }
 
+/** A explicação nativa permanece disponível se a melhoria não puder iniciar. */
+function questoes() {
+  for (const questao of document.querySelectorAll<HTMLElement>('[data-questao]')) {
+    const radios = [...questao.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+    const resultado = questao.querySelector<HTMLElement>('[data-questao-resultado]');
+    const explicacao = questao.querySelector<HTMLDetailsElement>('[data-questao-explicacao]');
+    const resumo = explicacao?.querySelector('summary');
+    const { correta, acerto, erro } = questao.dataset;
+    if (
+      !resultado ||
+      !explicacao ||
+      !resumo ||
+      !acerto ||
+      !erro ||
+      !radios.some((radio) => radio.value === correta)
+    )
+      continue;
+
+    for (const radio of radios) {
+      radio.checked = false;
+      radio.addEventListener('change', () => {
+        if (!radio.checked) return;
+        resultado.textContent = radio.value === correta ? acerto : erro;
+        explicacao.open = true;
+        explicacao.hidden = false;
+      });
+    }
+    resultado.textContent = '';
+    resumo.hidden = true;
+    explicacao.open = false;
+    explicacao.hidden = true;
+  }
+}
+
+questoes();
 blocosDeCodigo();
 compartilhar();
 sumario();

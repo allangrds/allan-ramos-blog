@@ -1,0 +1,50 @@
+---
+/**
+ * As categorias e as tags no fim do post. Cada uma leva ao /blog já filtrado por ela.
+ */
+import Chip from '../Chip.astro';
+import { rotuloDaCategoria, urlDoFiltro, type Categoria } from '../../lib/posts';
+import { idiomaAtual } from '../../i18n/idiomas';
+import { t } from '../../i18n/textos';
+
+interface Props {
+  categorias: Categoria[];
+  tags: string[];
+}
+
+const { categorias, tags } = Astro.props;
+const idioma = idiomaAtual(Astro);
+const textos = t(idioma).post;
+
+const grupos = [
+  {
+    rotulo: textos.categorias,
+    termos: categorias.map((categoria) => ({
+      rotulo: rotuloDaCategoria(categoria, idioma),
+      href: urlDoFiltro(idioma, { categoria }),
+    })),
+  },
+  {
+    rotulo: textos.tags,
+    termos: tags.map((tag) => ({ rotulo: tag, href: urlDoFiltro(idioma, { tag }) })),
+  },
+].filter((grupo) => grupo.termos.length > 0);
+---
+
+<nav
+  class="mt-14 grid gap-5 border-t-3 border-dashed border-tinta/40 pt-8 md:mt-16"
+  aria-label={textos.assuntos}
+>
+  {grupos.map((grupo) => (
+    <div class="grid gap-2.5 md:grid-cols-[8.5rem_minmax(0,1fr)] md:items-start md:gap-5">
+      <p class="mono pt-0 text-cinza md:pt-3.5">{grupo.rotulo}</p>
+      <ul class="flex flex-wrap gap-2.5">
+        {grupo.termos.map((termo) => (
+          <li>
+            <Chip rotulo={termo.rotulo} href={termo.href} descricao={textos.verTodos(termo.rotulo)} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</nav>

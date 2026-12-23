@@ -1,0 +1,42 @@
+---
+/**
+ * O chip de uma categoria ou tag. Com `href`, é um link (no fim do post). Com `nome`, é uma
+ * caixa de marcar do filtro de /blog: o input fica escondido e o rótulo mostra o estado.
+ */
+interface Props {
+  rotulo: string;
+  /** Quantos posts têm o termo; aparece ao lado do rótulo. */
+  total?: number;
+  /** Link: para onde o chip leva. */
+  href?: string;
+  /** Nome acessível do link; precisa conter o rótulo ("Ver todos os posts sobre SQL"). */
+  descricao?: string;
+  /** Caixa de marcar: o `name` e o `value` do input. */
+  nome?: string;
+  valor?: string;
+}
+
+const { rotulo, total, href, descricao, nome, valor } = Astro.props;
+
+const base =
+  'inline-flex min-h-11 cursor-pointer items-center gap-2 border-3 border-tinta bg-papel-claro px-3.5 font-letreiro text-[1rem] leading-none font-bold text-tinta no-underline shadow-[3px_3px_0_var(--color-tinta)] transition-[translate,box-shadow,background-color,color] duration-200 ease-corte hover:-translate-0.5 hover:shadow-[5px_5px_0_var(--color-tinta)] md:text-[1.0625rem]';
+const contagem = 'font-mono text-[0.75rem] font-semibold tracking-[0.04em] opacity-70';
+---
+
+{href ? (
+  <a class={base} href={href} aria-label={descricao}>
+    {rotulo}
+  </a>
+) : (
+  <label
+    class:list={[
+      base,
+      'has-checked:bg-tinta has-checked:text-papel has-checked:shadow-[3px_3px_0_var(--color-laranja)] has-checked:hover:shadow-[5px_5px_0_var(--color-laranja)]',
+      'has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-laranja',
+    ]}
+  >
+    <input class="sr-only" type="checkbox" name={nome} value={valor} />
+    {rotulo}
+    {total !== undefined && <span class={contagem}>{total}</span>}
+  </label>
+)}

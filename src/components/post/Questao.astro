@@ -1,0 +1,65 @@
+---
+import { idiomaAtual } from '../../i18n/idiomas';
+import { t } from '../../i18n/textos';
+
+/** Conteúdo da questão no MDX; o slot contém a explicação comentada. */
+interface Props {
+  id: string;
+  enunciado: string;
+  alternativas: [string, string, string, string];
+  correta: 'A' | 'B' | 'C' | 'D';
+}
+
+const { id, enunciado, alternativas, correta } = Astro.props;
+const textos = t(idiomaAtual(Astro)).post.questao;
+if (alternativas.length !== 4 || !['A', 'B', 'C', 'D'].includes(correta)) {
+  throw new Error(`Questão ${id}: informe quatro alternativas e uma resposta de A a D.`);
+}
+---
+
+<div
+  class="my-6 border-2 border-tinta bg-papel-claro p-4 md:p-6"
+  data-questao
+  data-correta={correta}
+  data-acerto={textos.acerto}
+  data-erro={textos.erro(correta)}
+>
+  <fieldset class="min-w-0 border-0 p-0">
+    <legend class="mb-4 w-full font-bold">{enunciado}</legend>
+    <div class="grid gap-3">
+      {alternativas.map((texto, indice) => {
+        const letra = String.fromCharCode(65 + indice);
+        return (
+          <label
+            class:list={[
+              'flex min-h-11 cursor-pointer items-start gap-3 border-2 border-tinta/30 p-3 hover:border-tinta has-checked:border-tinta has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-tinta',
+              letra === correta ? 'has-checked:bg-acerto' : 'has-checked:bg-erro',
+            ]}
+            for={`${id}-${letra}`}
+          >
+            <input
+              class="mt-1 size-5 shrink-0 accent-tinta"
+              type="radio"
+              id={`${id}-${letra}`}
+              name={id}
+              value={letra}
+              autocomplete="off"
+            />
+            <span>
+              <strong>{letra}.</strong> {texto}
+            </span>
+          </label>
+        );
+      })}
+    </div>
+  </fieldset>
+  <div class="font-bold not-empty:mt-5" data-questao-resultado role="status" aria-atomic="true"></div>
+  <details class="mt-5 border-t-2 border-tinta pt-4" data-questao-explicacao>
+    <summary class="cursor-pointer py-3 font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-tinta">
+      {textos.verResposta}
+    </summary>
+    <div>
+      <slot />
+    </div>
+  </details>
+</div>

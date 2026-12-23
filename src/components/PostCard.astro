@@ -4,7 +4,7 @@
  * O link é o título; ele se estende pelo cartão inteiro, então tudo é clicável.
  */
 import { capaDoPost } from '../lib/cartelas';
-import { dataCurta, dataIso, urlDoPost, type Post } from '../lib/posts';
+import { dataCurta, dataIso, rotuloDaCategoria, urlDoPost, type Post } from '../lib/posts';
 import { idiomaAtual } from '../i18n/idiomas';
 import { t } from '../i18n/textos';
 
@@ -21,7 +21,8 @@ const { post, indice, novo = false, nivel: Titulo = 'h3' } = Astro.props;
 const capa = capaDoPost(indice);
 const idioma = idiomaAtual(Astro);
 const textos = t(idioma).cartao;
-const { titulo, subtitulo, data, tags } = post.data;
+const { titulo, subtitulo, data, categorias } = post.data;
+const categoria = categorias.map((chave) => rotuloDaCategoria(chave, idioma)).join(' · ');
 ---
 
 <article class="group relative flex h-full flex-col border-3 border-papel bg-papel-claro text-tinta shadow-[6px_6px_0_var(--color-laranja)] transition-[translate,rotate,box-shadow] duration-300 ease-corte focus-within:-translate-1 hover:-translate-1 hover:-rotate-[0.6deg] hover:shadow-[12px_12px_0_var(--color-laranja)] md:shadow-[8px_8px_0_var(--color-laranja)]">
@@ -45,7 +46,7 @@ const { titulo, subtitulo, data, tags } = post.data;
   <div class="flex flex-1 flex-col items-start gap-2.5 px-5 pt-4.5 pb-5 md:px-5.5 md:pt-5 md:pb-5.5">
     <p class="mono text-ferrugem">
       <time datetime={dataIso(data)}>{dataCurta(data, idioma)}</time>
-      {tags[0] && <span> · {tags[0]}</span>}
+      <span> · {categoria}</span>
     </p>
     <p class="flex-1 text-[1.125rem] leading-[1.4] italic md:text-[1.1875rem]">{subtitulo}</p>
     <span

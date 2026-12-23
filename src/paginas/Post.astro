@@ -8,13 +8,16 @@ import Compartilhar from '../components/post/Compartilhar.astro';
 import Referencias from '../components/post/Referencias.astro';
 import PostVizinho from '../components/post/PostVizinho.astro';
 import Comentarios from '../components/post/Comentarios.astro';
+import Termos from '../components/post/Termos.astro';
 import { componentesMdx } from '../components/post/mdx';
 import { perfil } from '../data/perfil';
 import {
   alternativasDoPost,
   dataIso,
   dataLonga,
+  rotuloDaCategoria,
   tempoDeLeitura,
+  urlDoFiltro,
   urlDoPost,
   vizinhos,
   type Post,
@@ -34,8 +37,20 @@ const idioma = idiomaAtual(Astro);
 const textos = t(idioma).post;
 const alternativas = await alternativasDoPost(post);
 const { Content, headings } = await render(post);
-const { titulo, subtitulo, descricao, data, atualizado, tags, referencias, capa, capaAlt, disqusId } =
-  post.data;
+const {
+  titulo,
+  subtitulo,
+  descricao,
+  data,
+  atualizado,
+  categorias,
+  tags,
+  referencias,
+  capa,
+  capaAlt,
+  disqusId,
+} = post.data;
+const secoes = categorias.map((categoria) => rotuloDaCategoria(categoria, idioma));
 const { anterior } = vizinhos(posts, post.id);
 const minutos = tempoDeLeitura(post.body);
 const url = new URL(urlDoPost(post), Astro.site).href;
@@ -67,13 +82,16 @@ const prosa = [
   tipo="article"
   imagem={capa}
   imagemAlt={capaAlt}
-  artigo={{ publicado: data, atualizado, tags }}
+  artigo={{ publicado: data, atualizado, secoes, tags }}
   alternativas={alternativas}
 >
   <Topo atual="blog" alternativas={alternativas} />
   <main id="conteudo" tabindex="-1" class="papel">
     <div class="wrap grid gap-6 pt-8 pb-16 md:pt-16 md:pb-30 lg:grid-cols-[18.75rem_minmax(0,1fr)] lg:gap-18">
-      <aside class="flex flex-col gap-7 lg:sticky lg:top-6 lg:max-h-[calc(100svh-3rem)] lg:self-start lg:-mx-1.5 lg:overflow-y-auto lg:p-1.5 lg:pr-3">
+      <aside
+        data-sumario-rolagem
+        class="flex flex-col gap-7 [scrollbar-color:var(--color-tinta)_transparent] [scrollbar-width:thin] lg:sticky lg:top-6 lg:max-h-[calc(100svh-3rem)] lg:self-start lg:-mx-1.5 lg:overflow-y-auto lg:p-1.5 lg:pr-3"
+      >
         <a
           class="inline-flex min-h-11 items-center gap-2.5 self-start border-b-3 border-tinta font-letreiro text-[1.0625rem] font-bold no-underline hover:border-laranja md:text-[1.125rem]"
           href={caminho(idioma, '/blog')}
@@ -99,8 +117,14 @@ const prosa = [
               {dataLonga(data, idioma)}
             </time>
             <span>{textos.minutos(minutos)}</span>
-            {tags.map((tag) => (
-              <span>{tag}</span>
+            {categorias.map((categoria, indice) => (
+              <a
+                class="text-tinta underline decoration-laranja decoration-3 underline-offset-4 hover:text-ferrugem"
+                href={urlDoFiltro(idioma, { categoria })}
+                aria-label={textos.verTodos(secoes[indice]!)}
+              >
+                {secoes[indice]}
+              </a>
             ))}
           </p>
           <h1
@@ -137,6 +161,8 @@ const prosa = [
         <div class:list={['pt-9 md:pt-10', prosa]}>
           <Content components={componentesMdx} />
         </div>
+
+        <Termos categorias={categorias} tags={tags} />
 
         <Referencias referencias={referencias} />
         {anterior && <PostVizinho post={anterior} sentido="anterior" />}

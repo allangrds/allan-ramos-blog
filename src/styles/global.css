@@ -20,6 +20,9 @@
   --color-noite: #1b2a55;
   --color-ceu: #5f86a6;
   --color-pessego: #ffb37a;
+  /* Fundos de feedback das questões, com texto em tinta. */
+  --color-acerto: #d9efdc;
+  --color-erro: #f8d9d6;
   /* As cartelas dos episódios. */
   --color-verde-agua: #2f7f7a;
   --color-mostarda: #e0a526;

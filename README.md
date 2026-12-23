@@ -1,7 +1,7 @@
 # Allan Ramos · portfolio
 
 Portfolio em [Astro](https://astro.build), publicado em https://portfolio.allanramos.com.br.
-Site estático, mobile first, sem JavaScript no navegador, em português e inglês.
+Site estático, mobile first, quase sem JavaScript no navegador (só no post e no filtro do blog), em português e inglês.
 
 ## Rodando
 
@@ -103,7 +103,8 @@ subtitulo: Uma linha que aparece embaixo do título
 descricao: Até 180 caracteres, para buscadores e compartilhamento.
 data: 2022-09-06
 atualizado: 2026-12-22 # opcional
-tags: [Banco de dados, Back-end]
+categorias: [desenvolvimento] # uma ou mais: desenvolvimento | arquitetura | carreira
+tags: [Banco de dados, Back-end] # uma ou mais, no idioma do post
 capa: ./imagens/capa.jpg # opcional, vira a imagem de compartilhamento
 capaAlt: Descrição da capa
 rascunho: true # opcional: só aparece no `npm run dev`
@@ -152,6 +153,7 @@ endereco: databases-and-acid # vira /en/blog/databases-and-acid
 subtitulo: …
 descricao: …
 data: 2022-09-06
+categorias: [desenvolvimento] # a mesma chave do pt-BR; o rótulo traduz sozinho
 tags: [Databases, Back end]
 ---
 
@@ -160,10 +162,16 @@ import Diagrama from './imagens/diagrama.en.svg';
 
 - Sem `disqusId`, o post em inglês tem a própria conversa no Disqus.
 - Um post sem `index.en.mdx` só aparece em pt-BR. O seletor de idioma dele leva ao início em inglês.
-- `<Video>`, `<Figura>` e `<Citacao>` não precisam de import.
+- `<Video>`, `<Figura>`, `<Citacao>` e `<Questao>` não precisam de import.
+- Para exercícios, use `<Questao id="reserva-1" enunciado="Qual alternativa?" alternativas={["Opção A", "Opção B", "Opção C", "Opção D"]} correta="B">Explicação em Markdown.</Questao>`. O `id` deve ser único na página. A seleção mostra a correção e a explicação; sem JavaScript, o leitor abre o gabarito manualmente.
 - O bloco de código mostra a linguagem, o `title` e o botão "Copiar".
 - As datas, o tempo de leitura, o sumário e o post anterior saem do próprio arquivo.
 - A home mostra os 3 posts mais recentes. `/blog` mostra o mais recente em destaque e o resto agrupado por ano.
+- **Categorias e tags:** as categorias são poucas e amplas, e as tags são os assuntos.
+  - As chaves das categorias ficam em `src/content.config.ts` e os rótulos em `textos.ts` (`categorias`). Para criar uma categoria, mexa nos dois.
+  - As tags ficam escritas no próprio post.
+  - No `/blog`, o leitor combina os filtros: dentro de um grupo vale "ou", e entre categorias e tags vale "e". O estado fica na URL (`/blog?categoria=arquitetura&tag=sql`, `/en/blog?category=architecture`).
+  - No post, as categorias aparecem no topo e categorias e tags aparecem no fim, com links para o `/blog` já filtrado.
 - Diagramas: veja a regra no `AGENTS.md`.
 
 ### Outras partes
@@ -219,7 +227,9 @@ O site existe em português (padrão, na raiz) e em inglês (em `/en`):
   - Imagem de compartilhamento gerada no build, JSON-LD `Person`, `sitemap-index.xml` e `robots.txt`.
 - **Posts:**
   - Em MDX, com tema de código próprio (`src/lib/codigo.ts`) nas cores do site.
-  - O único JavaScript do site está na página de post (`src/scripts/post.ts`). Sem ele, a página funciona: o sumário são âncoras, o compartilhar abre um `popover` nativo, o vídeo vira link para o YouTube e os botões de copiar ficam escondidos.
+  - O JavaScript do site fica na página de post (`src/scripts/post.ts`) e no `/blog` (`src/scripts/blog.ts`).
+  - Sem ele, a página de post funciona: o sumário são âncoras, o compartilhar abre um `popover` nativo, o vídeo vira link para o YouTube e os botões de copiar ficam escondidos.
+  - Sem ele, o `/blog` lista todos os posts com as categorias à vista, e o botão "Filtrar" só muda a URL.
   - O vídeo só carrega o player (`youtube-nocookie.com`) no clique.
   - Comentários pelo Disqus (`allan-ramos-blog`), carregados só quando a seção chega perto da tela.
   - O endereço antigo `/diario-full-stack-3` redireciona para o post novo.

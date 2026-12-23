@@ -98,6 +98,9 @@ const storyboard = defineCollection({
  * A versão em inglês fica ao lado, com `.en` antes do `.mdx` (`slug/index.en.mdx`).
  * O id junta idioma e nome: `pt-br/slug` e `en/slug` (ver src/lib/posts.ts).
  */
+/** As categorias dos posts. Para criar uma, inclua aqui e dê o rótulo em src/i18n/textos.ts. */
+const categoriasDePost = ['desenvolvimento', 'arquitetura', 'carreira'] as const;
+
 const posts = defineCollection({
   loader: glob({
     pattern: '**/*.mdx',
@@ -121,7 +124,10 @@ const posts = defineCollection({
       data: z.coerce.date(),
       /** Data da última revisão grande do texto. */
       atualizado: z.coerce.date().optional(),
-      tags: z.array(z.string()).default([]),
+      /** Uma ou mais áreas amplas. A chave é igual nos dois idiomas; o rótulo fica em src/i18n/textos.ts. */
+      categorias: z.array(z.enum(categoriasDePost)).min(1),
+      /** Um ou mais assuntos, escritos no idioma do post. */
+      tags: z.array(z.string()).min(1),
       /** Rascunhos aparecem no `npm run dev`, mas ficam fora do build. */
       rascunho: z.boolean().default(false),
       /** Imagem de compartilhamento. Sem ela, usa a pintura do céu. */
