@@ -1,0 +1,326 @@
+---
+titulo: Enterprise, solution, systems and software architecture
+endereco: types-of-architecture
+subtitulo: How scope, decisions and responsibilities change across architecture roles
+descricao: Understand four types of architecture, their scope and deliverables, with real cases, teaching examples and jobs for architects, Tech Leads and Staff Engineers.
+data: 2026-12-23
+atualizado: 2026-12-23
+categorias: [arquitetura, carreira]
+tags: [Software engineering]
+---
+
+import Decisoes from './imagens/decisoes.en.svg';
+
+You open a solutions architect job and find integration, cloud and customer meetings. Another role with the same title mentions enterprise strategy and system modernization. A third asks for similar decisions but calls the professional a Staff Engineer. Who does what?
+
+The difference becomes clearer when we look at **the question being answered, the reach of the decision and its consequences**. The job title comes later. This guide uses four perspectives to organize the discussion; companies and references may draw these boundaries differently.
+
+## Start with a customer at the counter
+
+**Fictional teaching case — Aurora.** A customer buys a product online, receives a collection confirmation and travels to the store. The assistant checks the shelf: the last item was sold at the counter. Now someone must apologize and refund the purchase.
+
+Aurora recently acquired another retail chain. Stores use different inventory systems, the website receives delayed updates, and confirmation does not guarantee a reservation. These are invented conditions for this example, not facts about the companies discussed later.
+
+Four conversations follow the same incident. Leadership asks which inventory platforms the group should retain. Product asks how to make collection reliable. Engineering asks how concurrent purchases compete for the last item. Developers ask where the reservation rule belongs and how to test it. The perspectives below help organize those conversations.
+
+## A first look at the four architectures
+
+| Architecture | Central question                                                                    | Typical scope                                                     | Example deliverables                                            |
+| ------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------- |
+| Enterprise   | What capabilities does the organization need, and how should its technology evolve? | Business, data, applications and technology across domains        | Capability map, application portfolio and evolution roadmap     |
+| Solution     | How do we solve this business problem from end to end?                              | An initiative spanning systems and suppliers                      | Alternatives, solution design, integrations and transition plan |
+| Systems      | How do this system’s parts work together, including under failure?                  | Boundaries, components, interfaces, infrastructure and operations | Runtime and deployment views, contracts and quality scenarios   |
+| Software     | How do we structure software to deliver and evolve its capabilities?                | Modules, services, dependencies, data and behavior                | Module boundaries, dependency rules and architecture decisions  |
+
+A “capability” is something the company needs to be able to do, such as extending credit, delivering orders or serving customers. A “portfolio” is the set of applications and investments it maintains. A roadmap describes how to move from the current situation to a desired one.
+
+These four rows **are not seniority levels**. They do not automatically correspond to four people either. In a small team, one person may contribute to all of them, working with business, product and operations.
+
+## Enterprise architecture: the organization as the unit of decision
+
+A company acquires another and discovers three customer databases, two CRM contracts and different definitions of an active customer. Choosing a framework will not solve that. Someone needs to understand which capabilities should be shared, which differences are useful and how much the transition will cost.
+
+This is a typical enterprise architecture scenario. The work connects organizational goals to changes in processes, data, applications and technology. [The Open Group’s TOGAF](https://help.opengroup.org/hc/en-us/articles/32726995273362-Understanding-the-TOGAF-Standard) provides methods and vocabulary for this practice; the framework is not the entire practice.
+
+Decisions may involve retaining or retiring applications, establishing a shared platform and ordering investments. Deliverables need to help someone decide: a map connecting capabilities to applications can reveal duplication and dependencies before a seemingly redundant system is removed.
+
+The planning horizon often spans several projects. That does not mean working away from reality: migration costs, operational constraints and team learning need to feed back into the plan.
+
+### At Aurora: what changes on Monday?
+
+The COO brings together enterprise architecture, finance, store operations and application owners: “Will each acquired chain keep its own inventory platform?” The group maps capabilities and dependencies before choosing a transition. **The fictional decision:** keep both platforms temporarily, standardize product identifiers and establish a shared stock-availability capability before retiring either platform.
+
+**Deliverable — roadmap excerpt:** “First align product identifiers and owners; next integrate availability; retire a legacy platform only after its remaining store workflows are covered.” Developers receive common identifiers and a migration order, rather than separate replacement requests from every store. Funding and priorities require business approval.
+
+**Notice:** the decision affects several initiatives and budgets. It does not yet define the reservation endpoint or its database transaction.
+
+### Real case: Haworth
+
+**Problem:** after acquisitions, scattered IT information hindered finance projects.
+
+**What changed:** Haworth aligned finance capabilities and mapped applications and users to them in LeanIX. The inventory supported transformation roadmaps.
+
+**What did not happen:** the account does not establish that all applications were replaced. The documented output is visibility for decisions; earlier, heavier tools had failed.
+
+**Notice:** analysis spans companies and applications. It guides investment and migration, rather than implementing an endpoint.
+
+[Source: SAP LeanIX, 2018](https://www.leanix.net/en/blog/enterprise-architecture-case-study-merger-acquisitions-with-haworth), a commercial vendor account.
+
+## Solution architecture: addressing a need from end to end
+
+Now consider enabling customers to buy online and collect purchases in a store. The solution may require changes to the website, inventory, payments, customer support and store operations. Its boundary is the journey that must work, not a repository.
+
+Solution architecture compares alternatives and connects the parts. Buy a platform or build one? Integrate directly or introduce an intermediary? Which system confirms availability? How can the company migrate without interrupting sales?
+
+Alongside the design, useful outputs include constraints, integration contracts, cost estimates and a rollout strategy. Quality requirements — response time, availability and failure recovery, for example — must be verifiable. “It needs to scale” is not an acceptance criterion.
+
+The architect participates in negotiation across product, engineering, security, operations and suppliers. A technically feasible option may be unsuitable if the team cannot operate it or if the deadline depends on an integration that does not exist yet.
+
+### At Aurora: designing the complete collection journey
+
+Product, the solution architect, store operations and integration teams ask: “What must happen before we tell the customer to travel?” **The fictional decision:** the website requests a reservation from the appropriate inventory system; store staff separate the item before the customer receives a ready-for-collection message. Payment handling must match that journey and be agreed with the payment team.
+
+**Deliverable — integration contract excerpt:** “A successful reservation returns an identifier and expiry time. Collection becomes available after the store confirms separation. An expired reservation must be checked again.” This defines behavior, not a final HTTP schema. Developers now know which confirmations the screen may display and which teams must provide them.
+
+**Notice:** an endpoint can work perfectly while the journey fails because nobody separates the item. Solution design includes that handoff.
+
+### Real case: Kérastase, VTEX and Sitecore
+
+**Problem:** Brazilian customers left the brand site to buy; moving between sites could lose cart items.
+
+**What changed:** Valtech connected Sitecore and VTEX through APIs, bringing browsing and purchasing together.
+
+**What stayed:** L’Oréal retained its headless architecture, separating presentation from commerce. Improving the journey did not require merging everything into one application.
+
+**Notice:** the focus is making existing platforms deliver a journey. This classification is instructional; the source does not identify job responsibilities.
+
+[Source: AWS](https://aws.amazon.com/partners/success/loreal-vtex-valtech/), a commercial integration account.
+
+## Systems architecture: the whole needs to work
+
+“System” is a broad word. Here it means a set of parts collaborating toward an objective. In digital products, this includes applications, storage, communication, infrastructure and operations. In other sectors, it can include hardware, sensors, people and procedures.
+
+This explains why systems and software architecture overlap. There is no universal boundary where one ends and the other begins. Here, systems emphasizes **the composition and runtime behavior of the whole**.
+
+Consider a payment: an API responds, a message enters a queue, one consumer updates the order and another notifies the customer. What if the message arrives twice? What if the queue becomes unavailable? What if the payment provider’s response is lost after the charge succeeds?
+
+These questions lead to decisions about interfaces, persistence, capacity, failure isolation and recovery. The design should show where the parts run, how they communicate and what happens when one stops responding. Load and recovery tests check whether the assumptions hold.
+
+### At Aurora: two purchases, one item
+
+The Tech Lead, inventory developers and platform engineers ask: “What happens when online and counter purchases request the last item together?” **The fictional decision:** both channels must use one authoritative reservation mechanism for that stock. It accepts only one request; repeated requests with the same operation identifier return the original outcome. A timeout is an unknown result until checked, not proof of rejection.
+
+**Deliverable — recovery scenario:** “Run two competing reservations for one item: exactly one succeeds. Drop the successful response and repeat its operation identifier: no second reservation is created.” If a store platform cannot provide these guarantees, the team must revisit availability promises or the integration design.
+
+**Notice:** this is observable behavior across processes, storage and failures. Writing a retry loop alone does not establish it.
+
+### Real case: microservices at Nubank
+
+**Problem:** coordinating financial services under partial and network failures.
+
+**What changed:** Nubank describes asynchronous messaging, automated provisioning and infrastructure evolution toward Kubernetes.
+
+**What did not happen:** it did not start with a monolith. The account acknowledges that starting with microservices slowed early development and required revisiting service boundaries.
+
+**Notice:** operating distributed components requires communication and recovery, beyond separating code. That choice has costs; it is not a recipe for every team.
+
+[Source: Nubank engineering, 2019](https://building.nu.com/microservices-at-nubank-an-overview/). This is a historical snapshot.
+
+## Software architecture: structure that supports change
+
+Software architecture addresses structural and behavioral decisions that influence software qualities. The [Software Engineering Institute](https://www.sei.cmu.edu/software-architecture/) emphasizes using these decisions to evaluate qualities such as availability and modifiability before change becomes expensive.
+
+This includes organizing modules, assigning responsibilities, defining dependencies and deciding how data crosses boundaries. It can span several services. Reducing it to folders, classes or design patterns leaves out important work.
+
+In a checkout, for example, a discount rule should not need to know the details of a payment provider’s SDK. Separating those responsibilities can make it possible to test business rules without network access and replace a supplier with fewer changes. Abstractions also cost something: adding an interface for every class without a concrete need can make code harder to follow.
+
+One useful deliverable is an **ADR**, or architecture decision record: context, alternatives considered, decision and consequences. Its value is explaining why a path was chosen and when the team should revisit it.
+
+### At Aurora: opening the pull request
+
+Inside the reservation service, the developer and Tech Lead find supplier SDK calls mixed with expiry rules. **The fictional decision:** keep the reservation use case independent of vendor objects and put vendor-specific translation in an adapter. This is useful because Aurora must support two inventory platforms.
+
+**Deliverable — dependency rule:** “The reservation module depends on an inventory contract. Vendor adapters implement that contract; vendor SDK types do not cross into the reservation rules.” Unit tests exercise expiry rules through a test implementation. Integration tests still need to verify real inventory behavior.
+
+**Notice:** this change makes code easier to evolve. It does not, by itself, prevent two separate services from reserving the same item. The systems guarantee still needs implementation and testing.
+
+### Real case: Shopify’s modular monolith
+
+**Problem:** dependencies made code changes difficult.
+
+**What changed:** Shopify defined components, public interfaces and data ownership. It built Wedge to detect boundary violations. Isolation helped replace tax calculation.
+
+**What did not happen:** it retained one codebase instead of converting everything to microservices. Automatically enforcing all boundaries remained a goal.
+
+**Notice:** modularization controls dependencies; distribution introduces runtime and operational decisions. One does not require the other.
+
+[Source: Shopify engineering, 2019](https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity). This is a historical snapshot.
+
+## How the four perspectives meet
+
+**Fictional teaching case:** the Aurora retail chain wants to offer store collection for online purchases. All names, decisions and details in this section are invented; they do not represent the real cases above.
+
+The enterprise perspective identifies incompatible store records and sets a direction toward a shared inventory view. The solution perspective designs the journey across the online store, inventory and collection operations. The systems perspective details reservations, confirmation, communication and failure handling. The software perspective organizes rules and dependencies inside the components involved.
+
+<Figura
+  larguraMinima={720}
+  legenda="Fictional Aurora case: decisions connect and must be revisited as implementation teaches the team more. Arrows do not represent a hierarchy of job titles."
+>
+  <Decisoes />
+</Figura>
+
+The flow also goes back. If inventory only updates once a day, implementation reveals that promising immediate availability is risky. This may require revisiting the solution and enterprise investment. Architecture is not a document handoff in which one group decides and disappears.
+
+| Situation at Aurora                                                | Perspectives involved   | Typical participants                                                 |
+| ------------------------------------------------------------------ | ----------------------- | -------------------------------------------------------------------- |
+| Consolidating store records                                        | Enterprise and solution | Enterprise architecture, business, data and application owners       |
+| Choosing between adapting the current system and buying a platform | Solution and enterprise | Solution architect, product, engineering, procurement and operations |
+| Continuing to accept orders when notification fails                | Systems and software    | Architects, Tech Lead, developers and platform/SRE engineers         |
+| Preventing a repeated message from reserving inventory twice       | Systems and software    | Developers, Tech Lead and integration owners                         |
+| Isolating reservation rules from supplier details                  | Software                | Developers, Tech Lead, Staff Engineer or software architect          |
+
+SRE means _Site Reliability Engineering_: engineering focused on service reliability. Participating in a decision does not imply having the final say on every aspect. Organizations need to clarify who approves spending, accepts risks and supports operations.
+
+The [C4 model](https://c4model.com/) helps draw context, container, component and code views. Its four levels **are not** the four architectures in this article. They help communicate software at different levels of detail.
+
+## What real job descriptions show
+
+This sample was consulted on **December 23, 2026**. It contains seven postings selected for their responsibilities, prioritizing Brazil. It is not a statistical study of demand, salaries or vacancy counts. Original job titles are preserved to make them easier to find.
+
+Links may expire. The AWS role already returned unavailable during the direct check; its description was indexed in search. The Consensys page appeared in search but could not be retrieved directly. Those two examples document descriptions, with no confirmation that applications remain available. For the other pages, being able to read a posting does not guarantee recruitment is still active either.
+
+### Brazil: different titles, related responsibilities
+
+- **AWS — Solutions Architect, Brazil Solutions Architecture, ID 10604193.** The description connects cloud solution design to customer guidance and collaboration with sales. It shows a vendor and platform-adoption context, different from exclusively owning an internal product. Location in the title: Brazil. [Original posting, unavailable during verification](https://www.amazon.jobs/pt/jobs/10604193/solutions-architect-brazil-solutions-architecture).
+- **Ailos — Arquiteto de Soluções III- Arquitetura Corporativa e Engenharia de Software.** Combines strategy, modernization and dependencies across applications, data and platforms. One title covers multiple perspectives. Brazil; city and work arrangement were not confirmed in this review. [Gupy description](https://centralailos.gupy.io/jobs/13021577).
+- **Fadami — Arquiteto de Software.** Requests modularization, API contracts, messaging and support for capacity and load testing. Software and systems appear together. Brazil; city and work arrangement were not confirmed in this review. [Gupy description](https://fadami.gupy.io/jobs/12377740).
+- **Pagaleve — Staff Engineer.** Includes build-or-buy decisions, alignment across teams and investigation of systemic problems. Architecture responsibility appears without “architect” in the title. Brazil; city and work arrangement were not confirmed in this review. [Gupy description](https://pagaleve.gupy.io/jobs/11743910).
+- **Spread — TECH LEAD .NET + REACT | MERCADO FINANCEIRO - RHA4565.** Combines application evolution, integrations, mentoring and work in the codebase. Brazil; city and work arrangement were not confirmed in this review. [Gupy description](https://spread.gupy.io/jobs/12871602).
+
+### International roles: two useful contrasts
+
+- **EY — Enterprise Technology - Enterprise Architect.** Hoboken, United States, with other locations in the country. The posting involves portfolio strategy, multiyear roadmaps and enterprise standards. It helps identify a scope spanning products and platforms. [EY description](https://careers.ey.com/ey/job/Hoboken-Enterprise-Technology-Enterprise-Architect-NJ-07030/1467428033/).
+- **Consensys — Software / Systems Architect.** Remote in Europe. The indexed description combines platform composition and practical engineering work. The title itself joins software and systems. [Career page, direct access not confirmed](https://www.consensys.com/careers/software-systems-architect).
+
+### What this sample suggests for a developer
+
+Three expectations appear in different combinations: **connecting decisions to business needs, working across teams and carrying decisions into implementation**. Integration, cloud, modernization and reliability also occur across several postings. This does not establish that a particular technology dominates the entire market.
+
+The environment matters. At technology vendors, solution architecture can involve demonstrations, customer guidance and sales support. On product teams, the focus may be continuous system evolution. In consulting, understanding the contract and delivery responsibility is essential. A title alone cannot resolve that distinction.
+
+Tech Leads commonly guide a team’s technical execution. Staff Engineers may solve problems spanning teams, as Pagaleve illustrates. Principal Engineer can also indicate broad technical reach, but equivalence between titles varies by company; this sample contains no Principal Engineer posting. None of these titles guarantees people management or specific architectural authority.
+
+In an interview, ask for examples: what was the role’s last important decision? How much time goes to code, design, operations and customers? Who owns the outcome after deployment? How is success measured? These answers tell you more than a tool list.
+
+## Practice: what would you decide?
+
+The real starting point is the Kérastase integration described above: Sitecore and VTEX remained separate platforms connected to support shopping. [AWS case source](https://aws.amazon.com/partners/success/loreal-vtex-valtech/).
+
+**Fictional adaptation for this exercise:** all requirements, incidents and alternatives below are invented. They are not a reconstruction of Kérastase’s implementation. Imagine advising a commerce group facing similar integration questions. Answer using only each question’s conditions, not assumptions about those vendors’ APIs.
+
+Select an alternative in each question to see the result and explanation directly below. Classification questions ask for the main focus, not exclusive ownership.
+
+### 1. A decision spanning brands
+
+<Questao
+  id="arquitetura-questao-1"
+  enunciado="The fictional group must choose which commerce capabilities brands will share and how to fund the migration sequence. What is the main focus?"
+  alternativas={["Enterprise: connect capabilities, platforms and investment.", "Solution: detail one brand’s purchasing journey.", "Systems: size message consumers.", "Software: define discount modules."]}
+  correta="A"
+>
+
+**Answer: A.** The decision spans the portfolio and guides several initiatives. B details a later initiative; C addresses runtime; D addresses software structure. All can contribute constraints to enterprise planning, but none replaces the investment decision. Developers encounter its outcome as priorities and platforms to integrate.
+
+</Questao>
+
+### 2. Who confirms the purchase?
+
+<Questao
+  id="arquitetura-questao-2"
+  enunciado="One brand’s journey must be designed while retaining its platforms. It must cover cart, payment, confirmation and support. Which deliverable best addresses this?"
+  alternativas={["An inventory of every group application, without journey details.", "A diagram of cart classes alone.", "A solution design with responsibilities, integrations and confirmation criteria.", "A capacity plan for the database alone."]}
+  correta="C"
+>
+
+**Answer: C.** The focus is solution architecture: connecting the parts to deliver the journey. A provides context but leaves the flow unresolved; B details only one component; D checks an operational constraint. Developers need to know which system confirms each stage, including when customers contact support.
+
+</Questao>
+
+### 3. The response never arrived
+
+<Questao
+  id="arquitetura-questao-3"
+  enunciado="In the fictional adaptation, the provider accepted an operation but the connection failed before the response arrived. It supports status lookup by identifier. Which criterion should guide systems design?"
+  alternativas={["Treat every timeout as a definitive rejection.", "Look up the result by identifier and prevent duplicate effects on repetition.", "Create a new identifier on every attempt without checking the previous one.", "Display success as soon as the request leaves the browser."]}
+  correta="B"
+>
+
+**Answer: B.** A missing response does not reveal the outcome. B uses the lookup capability stated in the question and requires repetition control. A can deny an accepted operation; C can create another operation; D confirms without evidence. This must become a contract and recovery test, alongside interface error handling.
+
+</Questao>
+
+### 4. The supplier changed
+
+<Questao
+  id="arquitetura-questao-4"
+  enunciado="Cart rules import commerce SDK types across several files. The exercise requires supporting another supplier while preserving those rules. Which software change is most appropriate?"
+  alternativas={["Copy all rules for each supplier.", "Turn every class into a network service.", "Rename folders only.", "Define an application contract and supplier adapters."]}
+  correta="D"
+>
+
+**Answer: D.** D translates external details at the boundary and allows separate testing of rules. A duplicates behavior and maintenance; B adds distribution without resolving the boundary; C changes location, not dependency. There is a concrete reason for this abstraction: two suppliers. Adapters still require testing against real integrations.
+
+</Questao>
+
+### 5. The systems/software boundary
+
+<Questao
+  id="arquitetura-questao-5"
+  enunciado="One order must not create two reservations, even after repetition and process restart. Who needs to participate?"
+  alternativas={["Enterprise architecture alone, because reservation is a business capability.", "Only frontend developers, disabling the button after a click.", "Systems and software contributors, including developers, integration owners and operations.", "Software alone, keeping identifiers in an in-memory variable."]}
+  correta="C"
+>
+
+**Answer: C.** C covers contracts, durable storage, concurrency and implementation. A can guide the capability but does not establish the guarantee; B misses network retries and other clients; D loses history on restart and does not address multiple instances. The perspectives overlap because the guarantee crosses components and must exist in code.
+
+</Questao>
+
+### 6. Does a queue solve everything?
+
+<Questao
+  id="arquitetura-questao-6"
+  enunciado="In this exercise, the order is already confirmed and the business accepts that customer notification may arrive later. What consequence should accompany choosing a queue?"
+  alternativas={["Persist the work, handle repetitions and monitor delay and delivery failures.", "Assume the queue eliminates duplicates and any need for monitoring.", "Tell customers they received the message as soon as it enters the queue.", "Also postpone order confirmation without revisiting the requirement."]}
+  correta="A"
+>
+
+**Answer: A.** A combines tolerance for delay with operational responsibilities. B promises guarantees that merely adopting a queue does not provide; C confuses enqueueing with delivery; D changes the customer commitment. Developers must define retries, recovery and failure signals; product must agree on waiting. The answer would differ if the flow required immediate delivery confirmation.
+
+</Questao>
+
+Take one decision from your own project and write down the problem, alternatives, consequences and a testable acceptance condition. Use the exercise to guide that discussion rather than as a fixed taxonomy of job titles.
+
+## References
+
+### Concepts and communication
+
+- [The Open Group — Understanding the TOGAF Standard](https://help.opengroup.org/hc/en-us/articles/32726995273362-Understanding-the-TOGAF-Standard).
+- [Carnegie Mellon SEI — Software Architecture](https://www.sei.cmu.edu/software-architecture/).
+- [Simon Brown — C4 model](https://c4model.com/).
+
+### Real cases
+
+- [SAP LeanIX — Haworth and enterprise architecture](https://www.leanix.net/en/blog/enterprise-architecture-case-study-merger-acquisitions-with-haworth) — vendor account.
+- [AWS — L’Oréal, VTEX and Valtech](https://aws.amazon.com/partners/success/loreal-vtex-valtech/) — vendor account.
+- [Nubank — Microservices at Nubank, an overview](https://building.nu.com/microservices-at-nubank-an-overview/) — engineering, 2019.
+- [Shopify — Deconstructing the Monolith](https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity) — engineering, 2019.
+
+### Job postings consulted on December 23, 2026
+
+- [AWS — Solutions Architect, Brazil Solutions Architecture](https://www.amazon.jobs/pt/jobs/10604193/solutions-architect-brazil-solutions-architecture) — unavailable on direct check; indexed description.
+- [Ailos — Arquiteto de Soluções III](https://centralailos.gupy.io/jobs/13021577).
+- [Fadami — Arquiteto de Software](https://fadami.gupy.io/jobs/12377740).
+- [Pagaleve — Staff Engineer](https://pagaleve.gupy.io/jobs/11743910).
+- [Spread — Tech Lead .NET + React](https://spread.gupy.io/jobs/12871602).
+- [EY — Enterprise Technology - Enterprise Architect](https://careers.ey.com/ey/job/Hoboken-Enterprise-Technology-Enterprise-Architect-NJ-07030/1467428033/).
+- [Consensys — Software / Systems Architect](https://www.consensys.com/careers/software-systems-architect) — indexed description; direct access not confirmed.

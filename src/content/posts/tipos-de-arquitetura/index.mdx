@@ -1,0 +1,325 @@
+---
+titulo: Arquitetura corporativa, de soluções, de sistemas e de software
+subtitulo: O que muda no escopo, nas decisões e no trabalho de quem faz arquitetura
+descricao: Entenda quatro tipos de arquitetura, seus escopos e entregas, com casos reais, exemplos didáticos e vagas para arquitetos, Tech Leads e Staff Engineers.
+data: 2026-12-23
+atualizado: 2026-12-23
+categorias: [arquitetura, carreira]
+tags: [Engenharia de software]
+---
+
+import Decisoes from './imagens/decisoes.svg';
+
+Você abre uma vaga de arquiteto de soluções e encontra integração, cloud e reuniões com clientes. Em outra, com o mesmo título, aparecem estratégia corporativa e modernização de sistemas. Uma terceira pede decisões parecidas, mas chama o profissional de Staff Engineer. Afinal, quem faz o quê?
+
+A diferença fica mais clara quando olhamos para **a pergunta que precisa ser respondida, o alcance da decisão e suas consequências**. O título do cargo vem depois. Este guia usa quatro recortes para organizar a conversa; empresas e referências podem traçar essas fronteiras de outras maneiras.
+
+## Comece com um cliente no balcão
+
+**Caso fictício para fins didáticos — Aurora.** Um cliente compra um produto online, recebe a confirmação de retirada e vai à loja. O atendente procura na prateleira: a última unidade foi vendida no balcão. Agora alguém precisa pedir desculpas e devolver o dinheiro.
+
+A Aurora comprou outra rede recentemente. As lojas usam sistemas de estoque diferentes, o site recebe atualizações atrasadas e a confirmação não garante uma reserva. Essas condições são inventadas para o exemplo; não descrevem as empresas dos casos reais adiante.
+
+O mesmo incidente abre quatro conversas. A diretoria pergunta quais plataformas de estoque o grupo deve manter. Produto pergunta como oferecer uma retirada confiável. Engenharia pergunta como duas compras disputam a última unidade. Os devs perguntam onde fica a regra de reserva e como testá-la. As perspectivas abaixo ajudam a organizar essas conversas.
+
+## As quatro arquiteturas em uma primeira leitura
+
+| Arquitetura | Pergunta central                                                                      | Escopo típico                                                     | Exemplos de entregas                                                |
+| ----------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Corporativa | Que capacidades a organização precisa desenvolver e como sua tecnologia deve evoluir? | Negócio, dados, aplicações e tecnologia em vários domínios        | Mapa de capacidades, portfólio de aplicações e plano de evolução    |
+| Soluções    | Como resolver este problema de negócio de ponta a ponta?                              | Uma iniciativa que pode atravessar vários sistemas e fornecedores | Alternativas, desenho da solução, integrações e plano de transição  |
+| Sistemas    | Como as partes deste sistema funcionam juntas, inclusive sob falha?                   | Fronteiras, componentes, interfaces, infraestrutura e operação    | Visões de execução e implantação, contratos e cenários de qualidade |
+| Software    | Como estruturar o software para entregar e evoluir suas capacidades?                  | Módulos, serviços, dependências, dados e comportamento            | Limites de módulos, regras de dependência e decisões arquiteturais  |
+
+“Capacidade” significa algo que a empresa precisa conseguir fazer, como conceder crédito, entregar pedidos ou atender clientes. “Portfólio” é o conjunto de aplicações e investimentos que ela mantém. Um plano de evolução, frequentemente chamado de _roadmap_, descreve como sair da situação atual e chegar à desejada.
+
+As quatro linhas **não são degraus de senioridade**. Também não correspondem automaticamente a quatro profissionais. Em uma equipe pequena, a mesma pessoa pode participar de todas, em parceria com negócio, produto e operação.
+
+## Arquitetura corporativa: a organização como unidade de decisão
+
+Uma empresa compra outra e descobre que tem três sistemas de cadastro, dois contratos de CRM e definições diferentes de cliente ativo. Escolher um framework não resolve esse problema. É preciso entender quais capacidades devem ser compartilhadas, quais diferenças fazem sentido e quanto custa a transição.
+
+Esse é um cenário típico de arquitetura corporativa, também chamada de _enterprise architecture_. Seu trabalho conecta objetivos da organização às mudanças necessárias em processos, dados, aplicações e tecnologia. O [TOGAF, do The Open Group](https://help.opengroup.org/hc/en-us/articles/32726995273362-Understanding-the-TOGAF-Standard), oferece um conjunto de métodos e vocabulário para essa prática; ele não é sinônimo da prática inteira.
+
+As decisões podem envolver manter ou retirar aplicações, estabelecer uma plataforma comum e ordenar investimentos. As entregas precisam ajudar alguém a decidir: um mapa que relaciona capacidades a aplicações, por exemplo, permite enxergar duplicações e dependências antes de cortar um sistema aparentemente redundante.
+
+O horizonte costuma atravessar vários projetos. Isso não significa trabalhar longe da realidade: custos de migração, restrições operacionais e aprendizado das equipes precisam corrigir o plano.
+
+### Na Aurora: o que muda na segunda-feira?
+
+A diretoria de operações reúne arquitetura corporativa, finanças, operação das lojas e responsáveis pelas aplicações: “Cada rede adquirida vai continuar com sua plataforma de estoque?” O grupo mapeia capacidades e dependências antes de escolher uma transição. **A decisão fictícia:** manter as duas plataformas temporariamente, padronizar os identificadores de produto e estabelecer uma capacidade compartilhada de consulta de disponibilidade antes de retirar qualquer plataforma.
+
+**Entrega — trecho do plano:** “Primeiro alinhar identificadores e responsáveis; depois integrar disponibilidade; retirar uma plataforma antiga somente após cobrir os processos de loja que ainda dependem dela.” Os devs recebem identificadores comuns e uma ordem de migração, em vez de pedidos isolados de substituição por loja. Verba e prioridades dependem de aprovação do negócio.
+
+**Perceba:** a decisão afeta várias iniciativas e seus investimentos. Ainda não define o endpoint de reserva ou a transação no banco.
+
+### Caso real: Haworth
+
+**Problema:** após aquisições, informações de TI estavam dispersas e dificultavam projetos financeiros.
+
+**O que foi feito:** a Haworth alinhou capacidades financeiras e associou aplicações e usuários a elas no LeanIX. O inventário apoiou planos de transformação.
+
+**O que não foi feito:** o relato não comprova a substituição de todas as aplicações. A entrega descrita é visibilidade para decidir; ferramentas anteriores mais complexas haviam falhado.
+
+**Perceba:** a análise atravessa empresas e aplicações. Seu resultado orienta investimentos e migrações, não a implementação de um endpoint.
+
+[Fonte: SAP LeanIX, 2018](https://www.leanix.net/en/blog/enterprise-architecture-case-study-merger-acquisitions-with-haworth), relato comercial do fornecedor.
+
+## Arquitetura de soluções: resolver uma necessidade de ponta a ponta
+
+Agora imagine a necessidade de permitir que um cliente compre online e retire na loja. A solução pode exigir mudanças no site, estoque, pagamentos, atendimento e operação da loja. Seu limite é a jornada que precisa funcionar, não um repositório.
+
+A arquitetura de soluções compara alternativas e conecta as partes. Comprar uma plataforma ou construir? Integrar diretamente ou criar uma camada intermediária? Qual sistema confirma a disponibilidade? Como migrar sem interromper as vendas?
+
+Além do desenho, são úteis uma lista de restrições, contratos de integração, estimativas de custo e uma estratégia de implantação. Requisitos de qualidade — como tempo de resposta, disponibilidade e recuperação de falhas — precisam ser verificáveis. “Precisa escalar” não define um critério de aceitação.
+
+O arquiteto participa da negociação entre produto, engenharia, segurança, operação e fornecedores. Uma alternativa tecnicamente viável pode ser inadequada se a equipe não consegue operá-la ou se o prazo depende de uma integração que ainda não existe.
+
+### Na Aurora: desenhando a retirada inteira
+
+Produto, arquitetura de soluções, operação das lojas e times de integração perguntam: “O que precisa acontecer antes de mandar o cliente sair de casa?” **A decisão fictícia:** o site solicita uma reserva ao sistema de estoque responsável; a loja separa o item antes de enviar a mensagem de retirada disponível. O tratamento do pagamento precisa acompanhar essa jornada e ser combinado com o time responsável.
+
+**Entrega — trecho do contrato de integração:** “Uma reserva aceita devolve identificador e validade. A retirada fica disponível após a loja confirmar a separação. Reserva vencida exige nova consulta.” Isso define comportamento, não um esquema HTTP final. Os devs sabem quais confirmações a tela pode exibir e quais equipes precisam fornecê-las.
+
+**Perceba:** um endpoint pode funcionar perfeitamente e a jornada falhar porque ninguém separou o produto. A solução inclui essa passagem de responsabilidade.
+
+### Caso real: Kérastase, VTEX e Sitecore
+
+**Problema:** clientes brasileiros saíam do site da marca para comprar; a passagem entre sites podia perder itens do carrinho.
+
+**O que foi feito:** a Valtech conectou Sitecore e VTEX por APIs, aproximando navegação e compra.
+
+**O que não foi feito:** a L’Oréal preservou sua arquitetura headless, que separa apresentação e comércio. Melhorar a jornada não exigiu juntar tudo numa aplicação.
+
+**Perceba:** o foco é fazer plataformas existentes cumprirem uma jornada. Essa classificação é didática; a fonte não informa a divisão de cargos.
+
+[Fonte: AWS](https://aws.amazon.com/partners/success/loreal-vtex-valtech/), relato comercial de integração.
+
+## Arquitetura de sistemas: o conjunto precisa funcionar
+
+“Sistema” é uma palavra ampla. Neste artigo, ela representa um conjunto de partes que colaboram para cumprir um objetivo. Em produtos digitais, isso inclui aplicações, armazenamento, comunicação, infraestrutura e operação. Em outros setores, pode incluir hardware, sensores, pessoas e procedimentos.
+
+Essa definição explica por que arquitetura de sistemas e de software se sobrepõem. Não existe uma fronteira universal em que uma termina e a outra começa. Aqui, usamos sistemas para enfatizar **a composição e o comportamento do conjunto em execução**.
+
+Considere um pagamento: a API responde, uma mensagem entra na fila, um consumidor atualiza o pedido e outro avisa o cliente. O que acontece se a mensagem chegar duas vezes? Se a fila ficar indisponível? Se a resposta do provedor de pagamento se perder depois da cobrança?
+
+Essas perguntas conduzem a decisões sobre interfaces, persistência, capacidade, isolamento de falhas e recuperação. O desenho deve mostrar onde as partes rodam, como se comunicam e o que acontece quando uma delas deixa de responder. Testes de carga e de recuperação verificam se as hipóteses se sustentam.
+
+### Na Aurora: duas compras, uma unidade
+
+Tech Lead, devs de estoque e engenharia de plataforma perguntam: “O que acontece quando o site e o balcão disputam a última unidade?” **A decisão fictícia:** ambos os canais precisam passar por um mecanismo único de autoridade sobre a reserva daquele estoque. Ele aceita apenas uma solicitação; repetições com o mesmo identificador de operação devolvem o resultado original. Uma resposta que não chegou deixa o resultado desconhecido até a consulta, e não comprova uma rejeição.
+
+**Entrega — cenário de recuperação:** “Disparar duas reservas concorrentes para uma unidade: apenas uma deve ter sucesso. Descartar a resposta de sucesso e repetir seu identificador de operação: nenhuma segunda reserva deve surgir.” Se a plataforma da loja não oferece essas garantias, é preciso rever a promessa de disponibilidade ou a integração.
+
+**Perceba:** estamos falando do comportamento observável entre processos, armazenamento e falhas. Escrever um laço de tentativas não garante isso sozinho.
+
+### Caso real: microsserviços no Nubank
+
+**Problema:** coordenar serviços financeiros diante de falhas parciais e de rede.
+
+**O que foi feito:** o Nubank descreve mensageria assíncrona, provisionamento automatizado e evolução da infraestrutura até Kubernetes.
+
+**O que não foi feito:** não começou com um monólito. O relato reconhece que iniciar com microsserviços tornou o começo mais lento e exigiu rever limites de serviços.
+
+**Perceba:** operar componentes distribuídos exige comunicação e recuperação, além de código separado. A escolha tem custo; não é receita para qualquer equipe.
+
+[Fonte: engenharia do Nubank, 2019](https://building.nu.com/microservices-at-nubank-an-overview/). É um retrato histórico.
+
+## Arquitetura de software: estrutura que permite mudar
+
+Arquitetura de software trata das decisões estruturais e de comportamento que influenciam as qualidades do software. O [Software Engineering Institute](https://www.sei.cmu.edu/software-architecture/) destaca que essas decisões permitem avaliar atributos como disponibilidade e facilidade de modificação antes que o custo de mudar fique alto.
+
+Isso inclui organizar módulos, distribuir responsabilidades, definir dependências e decidir como dados atravessam os limites. Pode abranger vários serviços. Reduzi-la a pastas, classes ou padrões de projeto deixa de fora uma parte importante do trabalho.
+
+Em um checkout, por exemplo, uma regra de desconto não deveria precisar conhecer os detalhes do SDK do provedor de pagamentos. Separar essas responsabilidades pode permitir testar regras de negócio sem acessar a rede e trocar um fornecedor com menos mudanças. Mas abstrações têm custo: introduzir uma interface para cada classe sem uma necessidade concreta pode tornar o código mais difícil de acompanhar.
+
+Uma entrega útil é um **ADR**, ou registro de decisão arquitetural: contexto, alternativas consideradas, decisão e consequências. O valor está em explicar por que o caminho foi escolhido e em quais condições ele deve ser revisto.
+
+### Na Aurora: abrindo o pull request
+
+Dentro do serviço de reserva, o dev e o Tech Lead encontram chamadas ao SDK do fornecedor misturadas às regras de validade. **A decisão fictícia:** deixar o caso de uso de reserva independente dos objetos do fornecedor e concentrar a tradução em um adaptador. Isso tem utilidade concreta porque a Aurora precisa atender duas plataformas de estoque.
+
+**Entrega — regra de dependência:** “O módulo de reservas depende de um contrato de estoque. Adaptadores de fornecedores implementam esse contrato; tipos dos SDKs não entram nas regras de reserva.” Testes unitários verificam a validade usando uma implementação de teste. Testes de integração continuam necessários para verificar o estoque real.
+
+**Perceba:** a mudança facilita evoluir o código. Sozinha, ela não impede dois serviços de reservarem a mesma unidade. A garantia de sistemas ainda precisa ser implementada e testada.
+
+### Caso real: monólito modular na Shopify
+
+**Problema:** dependências dificultavam mudanças no código.
+
+**O que foi feito:** a Shopify definiu componentes, interfaces públicas e propriedade de dados. Criou o Wedge para detectar violações de limites. O isolamento ajudou a substituir o cálculo de impostos.
+
+**O que não foi feito:** manteve uma base única, sem transformar tudo em microsserviços. A imposição automática de todos os limites ainda era um objetivo.
+
+**Perceba:** modularizar é controlar dependências; distribuir acrescenta decisões de execução e operação. Uma coisa não exige a outra.
+
+[Fonte: engenharia da Shopify, 2019](https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity). É um retrato histórico.
+
+## Como as quatro perspectivas se encontram
+
+**Caso fictício para fins didáticos:** a rede de lojas Aurora quer oferecer retirada de compras online. Todos os nomes, decisões e detalhes desta seção são inventados; não representam os casos reais anteriores.
+
+A perspectiva corporativa identifica que as lojas mantêm cadastros incompatíveis e define a evolução para uma visão compartilhada de estoque. A de soluções desenha a jornada entre loja virtual, estoque e operação da retirada. A de sistemas detalha reserva, confirmação, comunicação e tratamento de falhas. A de software organiza as regras e dependências dentro dos componentes envolvidos.
+
+<Figura
+  larguraMinima={720}
+  legenda="Caso fictício Aurora: decisões se conectam e precisam ser revistas com o aprendizado da implementação. As setas não representam uma hierarquia de cargos."
+>
+  <Decisoes />
+</Figura>
+
+O fluxo também volta. Se o estoque só atualiza uma vez por dia, a implementação revela que prometer disponibilidade imediata é arriscado. Isso pode exigir rever a solução e o investimento corporativo. Arquitetura não é uma passagem de documentos em que uma área decide e desaparece.
+
+| Situação na Aurora                                                | Perspectivas envolvidas | Quem costuma participar                                                 |
+| ----------------------------------------------------------------- | ----------------------- | ----------------------------------------------------------------------- |
+| Consolidar os cadastros das lojas                                 | Corporativa e soluções  | Arquitetura corporativa, negócio, dados e responsáveis pelas aplicações |
+| Escolher entre adaptar o sistema atual e contratar uma plataforma | Soluções e corporativa  | Arquiteto de soluções, produto, engenharia, compras e operação          |
+| Continuar recebendo pedidos quando a notificação falha            | Sistemas e software     | Arquitetos, Tech Lead, devs e engenharia de plataforma/SRE              |
+| Evitar que uma repetição de mensagem reserve duas vezes o estoque | Sistemas e software     | Devs, Tech Lead e responsáveis pelas integrações                        |
+| Isolar regras de reserva de detalhes de fornecedores              | Software                | Devs, Tech Lead, Staff Engineer ou arquiteto de software                |
+
+SRE significa _Site Reliability Engineering_: engenharia voltada à confiabilidade de serviços. Participar da decisão não implica ter a palavra final sobre todos os seus aspectos. A organização precisa deixar claro quem aprova gastos, quem aceita riscos e quem sustenta a operação.
+
+O [modelo C4](https://c4model.com/) ajuda a desenhar visões de contexto, contêineres, componentes e código. Seus quatro níveis **não são** as quatro arquiteturas deste artigo. São recursos para comunicar software em diferentes níveis de detalhe.
+
+## O que as vagas reais mostram
+
+A amostra abaixo foi consultada em **23 de dezembro de 2026**. São sete anúncios selecionados por suas responsabilidades, com prioridade para o Brasil. Não é uma pesquisa estatística de demanda, salários ou volume de vagas. Os títulos permanecem no idioma original para facilitar a busca.
+
+Os links podem expirar. A vaga da AWS já retornou indisponível na checagem direta; sua descrição estava indexada na busca. A página da Consensys apareceu indexada, mas não foi recuperada diretamente. Esses dois exemplos servem como registros de descrições, sem confirmação de candidatura disponível. Nas demais páginas, ler o anúncio também não garante que o recrutamento continue ativo.
+
+### Brasil: títulos diferentes, responsabilidades próximas
+
+- **AWS — Solutions Architect, Brazil Solutions Architecture, ID 10604193.** A descrição associa desenho de soluções cloud à orientação de clientes e colaboração com vendas. Mostra o contexto de fornecedor e adoção de plataforma, diferente de cuidar exclusivamente de um produto interno. Localização indicada no título: Brasil. [Anúncio original, indisponível na checagem](https://www.amazon.jobs/pt/jobs/10604193/solutions-architect-brazil-solutions-architecture).
+- **Ailos — Arquiteto de Soluções III- Arquitetura Corporativa e Engenharia de Software.** Reúne estratégia, modernização e dependências entre aplicações, dados e plataformas. Um mesmo título cobre várias perspectivas. Brasil; cidade e modalidade não confirmadas nesta leitura. [Descrição na Gupy](https://centralailos.gupy.io/jobs/13021577).
+- **Fadami — Arquiteto de Software.** Pede modularização, contratos de API, mensageria e apoio a capacidade e testes de carga. Software e sistemas aparecem juntos. Brasil; cidade e modalidade não confirmadas nesta leitura. [Descrição na Gupy](https://fadami.gupy.io/jobs/12377740).
+- **Pagaleve — Staff Engineer.** Inclui decisões de construir ou comprar, alinhamento entre equipes e investigação de problemas sistêmicos. A responsabilidade arquitetural aparece sem “arquiteto” no título. Brasil; cidade e modalidade não confirmadas nesta leitura. [Descrição na Gupy](https://pagaleve.gupy.io/jobs/11743910).
+- **Spread — TECH LEAD .NET + REACT | MERCADO FINANCEIRO - RHA4565.** Combina evolução de aplicações, integrações, mentoria e participação no código. Brasil; cidade e modalidade não confirmadas nesta leitura. [Descrição na Gupy](https://spread.gupy.io/jobs/12871602).
+
+### Exterior: dois contrastes úteis
+
+- **EY — Enterprise Technology - Enterprise Architect.** Hoboken, Estados Unidos, com outras localidades no país. O anúncio envolve estratégia de portfólio, planos de vários anos e padrões corporativos. Ajuda a reconhecer um escopo que atravessa produtos e plataformas. [Descrição na EY](https://careers.ey.com/ey/job/Hoboken-Enterprise-Technology-Enterprise-Architect-NJ-07030/1467428033/).
+- **Consensys — Software / Systems Architect.** Remoto na Europa. A descrição indexada combina composição da plataforma e atuação prática com engenharia. O próprio nome junta software e sistemas. [Página de carreira, acesso direto não confirmado](https://www.consensys.com/careers/software-systems-architect).
+
+### O que essa amostra sugere para um dev
+
+Três exigências aparecem em diferentes combinações: **conectar decisões ao negócio, trabalhar entre equipes e sustentar decisões na implementação**. Integração, cloud, modernização e confiabilidade também aparecem em vários anúncios. Isso não demonstra que uma tecnologia específica domina todo o mercado.
+
+Há uma diferença importante entre ambientes. Em fornecedores de tecnologia, arquitetura de soluções pode envolver demonstrações, orientação a clientes e apoio comercial. Em equipes de produto, o foco pode estar na evolução contínua do sistema. Em consultorias, é preciso entender o contrato e a responsabilidade sobre a entrega. O título sozinho não resolve essa distinção.
+
+Tech Leads costumam orientar a execução técnica de uma equipe. Staff Engineers podem resolver problemas que atravessam equipes, como mostra a Pagaleve. Principal Engineer também pode indicar alcance técnico amplo, mas a equivalência entre esses títulos varia por empresa; a amostra não inclui uma vaga desse cargo. Nenhum desses nomes garante gestão de pessoas ou uma autoridade arquitetural específica.
+
+Na entrevista, peça exemplos: qual foi a última decisão importante dessa função? Quanto tempo vai para código, desenho, operação e clientes? Quem responde pelo resultado depois da implantação? Como o sucesso é medido? Essas respostas dizem mais que uma lista de ferramentas.
+
+## Pratique: o que você decidiria?
+
+O ponto de partida real é a integração da Kérastase descrita acima: Sitecore e VTEX permaneceram plataformas separadas, conectadas para atender à compra. [Fonte do caso: AWS](https://aws.amazon.com/partners/success/loreal-vtex-valtech/).
+
+**Adaptação fictícia para este exercício:** todos os requisitos, incidentes e alternativas abaixo são inventados. Não são uma reconstrução da implementação da Kérastase. Imagine que você assessora um grupo de comércio com dúvidas semelhantes de integração. Responda pelas condições de cada enunciado, sem presumir capacidades das APIs desses fornecedores.
+
+Selecione uma alternativa em cada questão para conferir o resultado e a explicação logo abaixo. Nas classificações, procure o foco principal, não uma responsabilidade exclusiva.
+
+### 1. Uma decisão para várias marcas
+
+<Questao
+  id="arquitetura-questao-1"
+  enunciado="O grupo fictício quer decidir quais capacidades de comércio serão compartilhadas entre marcas e em que ordem financiar a migração. Qual é o foco principal?"
+  alternativas={["Corporativa: relacionar capacidades, plataformas e investimentos.", "Soluções: detalhar a jornada de compra de uma única marca.", "Sistemas: dimensionar os consumidores de mensagens.", "Software: definir os módulos de desconto."]}
+  correta="A"
+>
+
+**Resposta: A.** A decisão atravessa o portfólio e orienta várias iniciativas. B detalha uma iniciativa posterior; C trata de execução; D trata da estrutura do software. Todas podem fornecer restrições ao plano corporativo, mas nenhuma substitui a decisão de investimento. Para o dev, isso aparece como prioridades e plataformas a integrar.
+
+</Questao>
+
+### 2. Quem confirma a compra?
+
+<Questao
+  id="arquitetura-questao-2"
+  enunciado="É preciso desenhar a jornada de uma marca, mantendo suas plataformas. Ela deve cobrir carrinho, pagamento, confirmação e atendimento. Qual entrega responde melhor ao problema?"
+  alternativas={["Mapa de todas as aplicações do grupo, sem detalhar a jornada.", "Diagrama apenas das classes do carrinho.", "Desenho de solução com responsabilidades, integrações e critérios de confirmação.", "Plano de capacidade apenas do banco de dados."]}
+  correta="C"
+>
+
+**Resposta: C.** O foco é soluções: conectar as partes para cumprir a jornada. A ajuda a dar contexto, mas não fecha o fluxo; B detalha somente um componente; D verifica uma restrição operacional. O dev precisa saber qual sistema confirma cada etapa, inclusive quando o cliente procura atendimento.
+
+</Questao>
+
+### 3. A resposta não chegou
+
+<Questao
+  id="arquitetura-questao-3"
+  enunciado="Na adaptação fictícia, o provedor aceitou a operação, mas a conexão caiu antes da resposta. Ele oferece consulta de status por identificador. Qual critério deve orientar o desenho de sistemas?"
+  alternativas={["Tratar qualquer timeout como rejeição definitiva.", "Consultar o resultado pelo identificador e impedir efeitos duplicados ao repetir.", "Criar um novo identificador a cada tentativa, sem consultar a anterior.", "Exibir sucesso assim que a requisição sair do navegador."]}
+  correta="B"
+>
+
+**Resposta: B.** A ausência de resposta não revela o resultado. B usa a capacidade de consulta informada no enunciado e exige controlar repetições. A pode negar uma operação aceita; C pode criar outra operação; D confirma sem evidência. Isso precisa virar contrato e teste de recuperação, além de tratamento de erro na interface.
+
+</Questao>
+
+### 4. O fornecedor mudou
+
+<Questao
+  id="arquitetura-questao-4"
+  enunciado="As regras de carrinho importam tipos do SDK comercial em vários arquivos. O exercício exige suportar outro fornecedor preservando essas regras. Qual mudança de software é mais adequada?"
+  alternativas={["Copiar todas as regras para cada fornecedor.", "Separar cada classe em um serviço de rede.", "Trocar apenas os nomes das pastas.", "Definir um contrato da aplicação e adaptadores para os fornecedores."]}
+  correta="D"
+>
+
+**Resposta: D.** D permite traduzir detalhes externos na fronteira e testar as regras separadamente. A duplica comportamento e manutenção; B acrescenta distribuição sem resolver o limite; C muda localização, não dependência. A abstração tem uma razão concreta: dois fornecedores. Ainda será necessário testar os adaptadores contra as integrações reais.
+
+</Questao>
+
+### 5. A fronteira entre sistemas e software
+
+<Questao
+  id="arquitetura-questao-5"
+  enunciado="Um mesmo pedido não pode gerar duas reservas, mesmo após repetição e reinício do processo. Quem precisa participar?"
+  alternativas={["Apenas arquitetura corporativa, porque reserva é capacidade de negócio.", "Somente o frontend, bloqueando o botão após o clique.", "Sistemas e software, com devs, responsáveis pela integração e operação.", "Somente software, mantendo os identificadores numa variável em memória."]}
+  correta="C"
+>
+
+**Resposta: C.** C cobre contrato, armazenamento durável, concorrência e implementação. A pode orientar a capacidade, mas não estabelece a garantia; B não cobre repetição de rede ou outros clientes; D perde o histórico no reinício e não resolve múltiplas instâncias. As perspectivas se sobrepõem porque a garantia atravessa componentes e precisa existir no código.
+
+</Questao>
+
+### 6. Uma fila resolve tudo?
+
+<Questao
+  id="arquitetura-questao-6"
+  enunciado="Neste exercício, o pedido já está confirmado e o negócio aceita que a notificação ao cliente chegue depois. Qual consequência deve acompanhar a escolha de uma fila?"
+  alternativas={["Persistir o trabalho, tratar repetições e monitorar atraso e falhas de entrega.", "Considerar que a fila elimina mensagens duplicadas e qualquer necessidade de monitoramento.", "Avisar ao cliente que recebeu a mensagem assim que ela entrar na fila.", "Mover também a confirmação do pedido para depois, sem rever o requisito."]}
+  correta="A"
+>
+
+**Resposta: A.** A combina a tolerância ao atraso com responsabilidades operacionais. B promete garantias que a simples adoção de uma fila não fornece; C confunde enfileirar com entregar; D altera o compromisso com o cliente. O dev precisa definir repetição, recuperação e sinais de falha; produto precisa concordar com a espera. A resposta seria diferente se o fluxo exigisse confirmação imediata da entrega.
+
+</Questao>
+
+Leve uma decisão do seu projeto para essa conversa: registre problema, alternativas, consequências e um critério verificável de aceitação. Use o exercício para orientar a discussão, sem transformar as classificações em uma divisão rígida de cargos.
+
+## Referências
+
+### Conceitos e comunicação
+
+- [The Open Group — Understanding the TOGAF Standard](https://help.opengroup.org/hc/en-us/articles/32726995273362-Understanding-the-TOGAF-Standard).
+- [Carnegie Mellon SEI — Software Architecture](https://www.sei.cmu.edu/software-architecture/).
+- [Simon Brown — C4 model](https://c4model.com/).
+
+### Casos reais
+
+- [SAP LeanIX — Haworth e arquitetura corporativa](https://www.leanix.net/en/blog/enterprise-architecture-case-study-merger-acquisitions-with-haworth) — relato de fornecedor.
+- [AWS — L’Oréal, VTEX e Valtech](https://aws.amazon.com/partners/success/loreal-vtex-valtech/) — relato de fornecedor.
+- [Nubank — Microservices at Nubank, an overview](https://building.nu.com/microservices-at-nubank-an-overview/) — engenharia, 2019.
+- [Shopify — Deconstructing the Monolith](https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity) — engenharia, 2019.
+
+### Vagas consultadas em 23/12/2026
+
+- [AWS — Solutions Architect, Brazil Solutions Architecture](https://www.amazon.jobs/pt/jobs/10604193/solutions-architect-brazil-solutions-architecture) — indisponível na checagem direta; descrição indexada.
+- [Ailos — Arquiteto de Soluções III](https://centralailos.gupy.io/jobs/13021577).
+- [Fadami — Arquiteto de Software](https://fadami.gupy.io/jobs/12377740).
+- [Pagaleve — Staff Engineer](https://pagaleve.gupy.io/jobs/11743910).
+- [Spread — Tech Lead .NET + React](https://spread.gupy.io/jobs/12871602).
+- [EY — Enterprise Technology - Enterprise Architect](https://careers.ey.com/ey/job/Hoboken-Enterprise-Technology-Enterprise-Architect-NJ-07030/1467428033/).
+- [Consensys — Software / Systems Architect](https://www.consensys.com/careers/software-systems-architect) — descrição indexada; acesso direto não confirmado.

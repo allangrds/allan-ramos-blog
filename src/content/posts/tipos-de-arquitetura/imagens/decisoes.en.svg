@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" role="img" aria-labelledby="decisoes.en-title decisoes.en-desc">
+<title id="decisoes.en-title">Aurora: connected decisions</title>
+<desc id="decisoes.en-desc">Enterprise direction informs the solution, system behavior and software boundaries; implementation learning feeds back into enterprise decisions.</desc>
+<defs><marker id="decisoes.en-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111111"/></marker></defs>
+<rect width="720" height="620" fill="#fbf8f2"/>
+<text x="32" y="40" fill="#111111" font-size="24" style="font-family:var(--fonte-letreiro)">Aurora: connected decisions</text>
+<text x="32" y="68" fill="#55504a" font-size="15" style="font-family:var(--fonte-texto)">Fictional teaching case · not an organizational chart</text>
+<path d="M 300 172 V 208" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#decisoes.en-arrow)"/>
+<path d="M 300 292 V 328" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#decisoes.en-arrow)"/>
+<path d="M 300 412 V 448" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#decisoes.en-arrow)"/>
+<path d="M 560 492 H 624 Q 632 492 632 484 V 140 Q 632 132 624 132 H 560" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#decisoes.en-arrow)"/>
+<rect x="40" y="92" width="520" height="80" rx="4" fill="#ff6a13" stroke="#111111" stroke-width="2"/>
+<text x="60" y="122" fill="#111111" font-size="22" style="font-family:var(--fonte-letreiro)">Enterprise</text>
+<text x="60" y="150" fill="#111111" font-size="17" style="font-family:var(--fonte-texto)">Align product IDs before stock migration</text>
+<rect x="40" y="212" width="520" height="80" rx="4" fill="#f4efe6" stroke="#111111" stroke-width="2"/>
+<text x="60" y="242" fill="#111111" font-size="22" style="font-family:var(--fonte-letreiro)">Solution</text>
+<text x="60" y="270" fill="#111111" font-size="17" style="font-family:var(--fonte-texto)">Reserve, separate in store, allow collection</text>
+<rect x="40" y="332" width="520" height="80" rx="4" fill="#f4efe6" stroke="#111111" stroke-width="2"/>
+<text x="60" y="362" fill="#111111" font-size="22" style="font-family:var(--fonte-letreiro)">Systems</text>
+<text x="60" y="390" fill="#111111" font-size="17" style="font-family:var(--fonte-texto)">One item: only one reservation can succeed</text>
+<rect x="40" y="452" width="520" height="80" rx="4" fill="#f4efe6" stroke="#111111" stroke-width="2"/>
+<text x="60" y="482" fill="#111111" font-size="22" style="font-family:var(--fonte-letreiro)">Software</text>
+<text x="60" y="510" fill="#111111" font-size="17" style="font-family:var(--fonte-texto)">Isolate rules from inventory SDKs</text>
+<text x="40" y="564" fill="#111111" font-size="17" style="font-family:var(--fonte-texto)">Dashed return: implementation learning revises the direction.</text>
+<text x="40" y="592" fill="#55504a" font-size="15" style="font-family:var(--fonte-texto)">Perspectives overlap; decisions are made collaboratively.</text>
+</svg>
