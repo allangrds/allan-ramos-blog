@@ -4,6 +4,9 @@ import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
 import { temaCodigo, transformerTitulo } from './src/lib/codigo.ts';
+import { mapaDoSite } from './src/lib/mapa-do-site.ts';
+
+const site = 'https://www.allanramos.com.br';
 
 // Fontes servidas do próprio domínio, só o subset latin, a partir dos pacotes @fontsource.
 const local = fontProviders.local();
@@ -11,12 +14,12 @@ const local = fontProviders.local();
 const fontsource = (pacote, arquivo) => `./node_modules/${pacote}/files/${arquivo}.woff2`;
 
 export default defineConfig({
-  site: 'https://portfolio.allanramos.com.br',
+  site,
   trailingSlash: 'never',
   compressHTML: true,
   build: { inlineStylesheets: 'always' },
-  // lastmod: a data do build, para os buscadores saberem quando o site mudou.
-  integrations: [sitemap({ lastmod: new Date() }), mdx()],
+  // Sitemap com a data real de cada post e o par pt-BR/en de cada página (ver src/lib/mapa-do-site.ts).
+  integrations: [sitemap({ serialize: mapaDoSite(site) }), mdx()],
   vite: { plugins: [tailwindcss()] },
   // Dois idiomas: pt-BR na raiz (/, /blog) e inglês em /en (ver src/i18n/).
   i18n: {

@@ -6,7 +6,6 @@ export const perfil = {
   email: 'allangrds@gmail.com',
   github: { usuario: '@allangrds', url: 'https://github.com/allangrds' },
   linkedin: { usuario: 'in/allangabrielrds', url: 'https://www.linkedin.com/in/allangabrielrds/' },
-  blog: { endereco: 'allanramos.com.br', url: 'https://www.allanramos.com.br/' },
   /** Ano do primeiro emprego em desenvolvimento, para o "há mais de N anos". */
   inicioCarreira: 2015,
 };

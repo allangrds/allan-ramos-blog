@@ -1,7 +1,7 @@
 <!-- diagram-design-profile
 name: Allan Ramos
 slug: allan-ramos
-source-url: https://portfolio.allanramos.com.br
+source-url: https://www.allanramos.com.br
 created: 2026-12-22
 updated: 2026-12-22
 notes: Tokens do portfolio (papel, tinta, laranja/ferrugem)

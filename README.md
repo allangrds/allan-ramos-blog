@@ -1,6 +1,6 @@
 # Allan Ramos · portfolio
 
-Portfolio em [Astro](https://astro.build), publicado em https://portfolio.allanramos.com.br.
+Portfolio em [Astro](https://astro.build), publicado em https://www.allanramos.com.br.
 Site estático, mobile first, quase sem JavaScript no navegador (só no post e no filtro do blog), em português e inglês.
 
 ## Rodando
@@ -225,6 +225,8 @@ O site existe em português (padrão, na raiz) e em inglês (em `/en`):
 - **SEO:**
   - Título e descrição gerados dos dados, `canonical`, Open Graph e Twitter card.
   - Imagem de compartilhamento gerada no build, JSON-LD `Person`, `sitemap-index.xml` e `robots.txt`.
+  - O domínio sai do `site` do `astro.config.mjs`: o `robots.txt` (`src/pages/robots.txt.ts`) e o sitemap seguem ele.
+  - O sitemap usa a data real de cada post (`atualizado` ou `data`) e liga as versões pt-BR e inglês com `hreflang` (`src/lib/mapa-do-site.ts`).
 - **Posts:**
   - Em MDX, com tema de código próprio (`src/lib/codigo.ts`) nas cores do site.
   - O JavaScript do site fica na página de post (`src/scripts/post.ts`) e no `/blog` (`src/scripts/blog.ts`).
